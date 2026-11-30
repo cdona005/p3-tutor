@@ -55,8 +55,8 @@ The lesson was better than c2's lesson. It was easier to read, had better visual
 Which components did `final` keep and which did it drop, and what rule did you use to decide?
 Then name one change anywhere on the ladder that did not pay off: what you expected, what you measured, and what you did about it.
 
-TODO: your answer to prompt 4.
-
+I removed the reference-finder, lesson-designer, and lessor-writer subagents from the final snapshot. They drastically increased token consumtion and time, and I could not tell a difference between the lessons with and without these subagents. 
+The rule I used to decide to remove these is cost vs. improvement. I did not notice any increase in quality from any of these subagents, and the cost went up a lot, so I removed all three.
 ---
 
 ## 5. The ablation
@@ -64,7 +64,7 @@ TODO: your answer to prompt 4.
 Which component did you remove, and what did you predict would happen to quality and to cost before you ran it?
 Then the result, with the numbers of the ablation's run beside `final`'s, and what one run lets you claim and what it does not.
 
-TODO: your answer to prompt 5.
+I removed the grade-reviewer subagent. I think a single agent can handle grading well and the review is not important to the outcome of the grading. I think the quality of the feedback will drop a small amount, but the cost to grade a quiz will drop by roughly half, which is a large cost for a small decrease in quality if any. I expect grade_verdict_agreement to stay the same.
 
 ---
 
