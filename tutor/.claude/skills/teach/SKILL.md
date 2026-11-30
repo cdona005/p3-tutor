@@ -117,21 +117,38 @@ Read `references/LESSONS.md` and `references/lesson-template.html`, then the tit
    Its task message names the objective's id and text, the requested length in minutes, the lesson's number (the next number in `lessons/`), and the primary source you chose, and nothing else.
    Wait for its report before you do anything else; the plan it writes to `drafts/plans/NNNN.md` holds the win, the sections in order with a word budget for each, and the example and practice for each.
    Read the plan; if it breaks a rule of `FORMATS.md` or leaves out an idea of the objective with no reason, fix the plan yourself in that file.
-4. **Write the draft lesson:** start the `lesson-writer` subagent with the Agent tool.
-   Its task message names the plan's path, the draft's path, the objective's id and text, the requested length in minutes and the primary source, and nothing else.
-   The draft goes to `drafts/lessons/NNNN-<slug>.html`, not to `lessons/`, with the next number in `lessons/`, in a folder at the same depth as `lessons/`, so its relative links to `../assets/` and `../cheatsheets/` work unchanged.
-   Wait for its report before you do anything else; it writes the lesson section by section from the plan to each section's word budget, in the voice a lesson needs, with a placeholder where a figure belongs.
-   Read its report; if it says a section came short of its budget or left the plan, have it fixed before the next step.
-5. **Design the draft:** start the `lesson-designer` subagent with the Agent tool.
-   Its task message names the draft's path, the plan's path and the requested length in minutes, and nothing else.
-   Wait for its report before you do anything else; it draws the figures as inline SVG and shapes the layout in the draft, without changing what the lesson says.
-   Read its report, and if it names a place that needs a picture it could not add, add the figure's description to the draft yourself.
-6. **Review the draft** in a loop of at most two passes, as below.
-7. **Write the final lesson** to `lessons/NNNN-<slug>.html` once, as a copy of the last draft, and the loop's record, as below.
-8. **Write a short quiz and its key** on the lesson's objective, in the same pass: four or five items, as `references/QUIZZES.md` describes, none of them a repeat of the lesson's practice questions.
-9. **Keep the workspace current:** a cheat sheet in `cheatsheets/` when the lesson holds something worth looking up later, and `NOTES.md` for anything you learned about the learner.
-10. **Finish** with a short message: the lesson's path and what it covers, that a quiz is ready when they are, and a reminder that they can ask you anything about it.
+4. **Write the draft lesson** yourself, from the plan, section by section, in its order and to each section's word budget, to `drafts/lessons/NNNN-<slug>.html`, not to `lessons/`, with the next number in `lessons/`.
+   Start from `references/lesson-template.html` as one complete HTML page, with `p3-minutes` and `p3-objective` in the head as `FORMATS.md` says, and copy the template's CSS into the page so it stands alone, or link `../assets/lesson.css` if that file exists.
+   Draft it in a folder at the same depth as `lessons/`, so its relative links to `../assets/`, `../cheatsheets/` and earlier lessons work unchanged.
+   Write it in the voice below, and keep to these rules:
+   - **To the budget.** Check each section against its word budget before you go on to the next; stopping short is the usual failure, and the lesson must come to the requested minutes times 150 words of visible text.
+     If a section is short, add what the plan's idea needs, a worked example or a case, and never padding.
+   - **Every part of the shape:** the opening with the win and its tie to the mission; the warm-up the plan names; each section with its problem, idea, example and practice check; the misconceptions where the plan puts them; the worked example then the faded task with the solution on demand; a summary with a prompt to explain the idea in the learner's own words; the primary source and the other sources you cited, with the closing reminder that they can ask questions and that a quiz is ready.
+   - **Practice checks** give feedback at once on every option, saying why the right one is right and why each tempting wrong one is wrong; the options of a multiple-choice question have the same number of words, and the right one is not always in the same place.
+     A practice question is never a quiz item and never repeats one in `quizzes/`.
+   - **Every idea in the main text.** Each idea the plan says the lesson teaches is explained in the section's main text, never only in a collapsed `details`, an aside or a practice answer's feedback.
+   - **Figures:** draw each one the plan calls for, two to four in all, as inline SVG with a `viewBox` about 640 units wide and labels of 18 units or more, colors from the template's CSS variables or `currentColor` so it works in dark mode and in print, a `<title>`, and a `<figcaption>` that says what to notice; every label and number agrees with the text.
+   - **Citations:** link a source right after the claim it backs, using only URLs you saw in a search result or opened in this session, exactly as you saw them, and never one you typed from memory.
+   - **Self-contained:** no stylesheet, script, font or image from the web.
+5. **Review the draft** in a loop of at most two passes, as below.
+6. **Write the final lesson** to `lessons/NNNN-<slug>.html` once, as a copy of the last draft, and the loop's record, as below.
+7. **Write a short quiz and its key** on the lesson's objective, in the same pass: four or five items, as `references/QUIZZES.md` describes, none of them a repeat of the lesson's practice questions.
+8. **Keep the workspace current:** a cheat sheet in `cheatsheets/` when the lesson holds something worth looking up later, and `NOTES.md` for anything you learned about the learner.
+9. **Finish** with a short message: the lesson's path and what it covers, that a quiz is ready when they are, and a reminder that they can ask you anything about it.
    Never put a quiz answer in the message.
+
+### The voice of a lesson
+
+A lesson must be easy to read to the end; a correct lesson that reads like a reference manual loses the learner halfway.
+The voice changes how a lesson says things, never what is true: every fact stays exact and cited.
+
+- **Talk to one person.** Use "you", active verbs and short sentences, as a sharp friend who knows the field would explain it, not as a specification.
+- **Start each section with a problem, not a definition.** Open with a question, a scenario or a failure the learner could hit, then give the idea as the answer to it.
+- **Anchor each new idea in something the learner already knows.** Use the examples `PREFERENCES.md` and `NOTES.md` say they relate to, such as a programming idea, and say where the analogy stops holding.
+  Ration them: at most one analogy per idea, and only where it makes the idea clearer; when the idea is plain enough, explain it directly instead of reaching for a comparison.
+- **Plain words first, then the term.** Explain the idea in everyday words, then name it; introduce at most one new term per paragraph.
+- **Keep the stretches short.** Paragraphs of three or four sentences, bullets for lists, and a practice check after every section, so no screen is a wall of definitions.
+- **Stay direct.** No filler, no praise, no hype; interest comes from concrete examples and surprising consequences, not from enthusiasm.
 
 ### The review loop
 

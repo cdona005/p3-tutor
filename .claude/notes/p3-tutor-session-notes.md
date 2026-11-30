@@ -32,6 +32,10 @@ Updated 2026-11-16. Written by the Builder session.
 
 - final: built subagent grader (tutor/.claude/agents/grader.md, tools Read/Glob/Grep/Write/Edit): the only agent the keys guard allows. Grade skill step 1 starts it to write drafts/grades/NNNN-sN.json; main reads only the draft; grade-reviewer can no longer read the key (guard) so its checks use the draft's rationale and the lessons; verdict/key findings go back to the grader. Still unbuilt: tests/test_guard.py, and a live check that grade-s1 verdict agreement is back to 1.00. Inventory entry 'grader' has With and without as TODO (no round yet in reviews/final.md).
 
+- final: REMOVED subagent lesson-designer (file deleted) at the student's request. lesson-writer now draws the figures itself (inline SVG, per LESSONS.md); teach step 5 (design) gone, steps renumbered. Teach pipeline: planner -> writer (figures included) -> lesson-reviewer loop -> final lesson. Its entry in reviews/components.md stays for the student (Kept in final). configs/c3-split still holds the designer.
+
+- final: REMOVED subagent lesson-writer (file deleted) at the student's request; the teach skill writes the draft lesson itself again (step 4 now holds the writer's rules and a restored 'The voice of a lesson' section). Teach pipeline in tutor/: lesson-planner -> teach writes the draft (figures included) -> lesson-reviewer loop -> final lesson. configs/c3-split still holds writer and designer. The lesson-writer entry in reviews/components.md stays for the student.
+
 ## Open points
 - The student's PREFERENCES.md asks for concise feedback; their c1 review says short feedback on missed items was not enough. The checklist in grade-reviewer.md (check 11) encodes the c1 review's wish. PREFERENCES.md is the student's to edit.
 - reviews/components.md: the grade entry says Round 8 (with) but c1-skills.md has only Round 7; the student owns that line.
