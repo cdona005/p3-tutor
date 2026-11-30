@@ -1,0 +1,43 @@
+{
+  "quiz": "0001",
+  "submission": "s1",
+  "items": [
+    {
+      "id": "q1",
+      "verdict": "correct",
+      "misconception": null,
+      "feedback": "Correct. The loop (model picks an action, program runs it, result returns) is the structure that defines an agent; prompt length and model size only change what one call can do."
+    },
+    {
+      "id": "q2",
+      "verdict": "wrong",
+      "misconception": "M4",
+      "feedback": "You chose (a), the model reading the calendar by opening the booking system itself. The model only outputs text: a structured request naming check_calendar with the laser cutter and tomorrow's date as arguments (option c). The program around it parses that request, runs the function and sends the result back. Think of the model as code that returns a function name plus args, and the program as the dispatcher that executes it. This is M4 (the model runs tools itself); it is tempting because the whole system looks like one thing acting. No lesson file or cheat sheet covers this yet; I can write a lesson on tool calling if you want."
+    },
+    {
+      "id": "q3",
+      "verdict": "correct",
+      "misconception": null,
+      "feedback": "Correct. A loop with no stopping condition can repeat forever; a step limit is the guard, like a max-iterations bound on a while loop. More context or a stronger prompt does not end it."
+    },
+    {
+      "id": "q4",
+      "verdict": "wrong",
+      "misconception": "M4",
+      "feedback": "You answered 1, saying the model runs the 3 tools itself. The answer is 4. Each model call ends with exactly one tool request or the final answer: 3 tool requests plus 1 final answer. The program runs the tools between calls, and each result is fed back as new input to a fresh model call. Equivalently, one call per input: the question plus three results. This is M4 again: the model does not execute tools, it only requests them. No lesson or cheat sheet covers this yet; I can write one."
+    },
+    {
+      "id": "q5",
+      "verdict": "partial",
+      "misconception": null,
+      "feedback": "Right: the result goes back to the model. Missing the why: the program adds it to the model's next input and calls the model again so the model can use the result to choose its next step or write the final answer. The why matters because the model has no other way to see the result; it is stateless between calls, so anything not sent back is invisible to it. No lesson or cheat sheet covers this yet; I can write one."
+    },
+    {
+      "id": "q6",
+      "verdict": "partial",
+      "misconception": "M3",
+      "feedback": "Right: the program sends a list of tools, each with a name and description, and the model picks the one that fits. Wrong: you added that the model remembers on its own which tool it picked in earlier sessions. It does not; memory across sessions is not automatic. Each call only sees what the program puts in its input, so any memory must be stored and re-sent by the program. This is M3. The added false claim is why this is partial. No lesson or cheat sheet covers this yet; memory is next in the mission, and I can write a lesson."
+    }
+  ],
+  "summary": "You have the agent loop as a concept (q1), the need for a stopping condition (q3), and that the model chooses tools from descriptions and that results go back to it (q5, q6). Partial or wrong: q2 and q4 (wrong, M4: you believe the model runs the tools itself), q5 (partial, missing why the result is sent back), q6 (partial, claimed automatic cross-session memory, M3). Work on M4 first: the model only outputs a request, the program runs the tool, and every tool result triggers a new model call. Next step: re-trace the three-tool laser cutter request as a list of numbered steps, labelling each as model call or program action, and count the model calls. No lessons exist yet; ask for a lesson on tool calling and I will write one."
+}

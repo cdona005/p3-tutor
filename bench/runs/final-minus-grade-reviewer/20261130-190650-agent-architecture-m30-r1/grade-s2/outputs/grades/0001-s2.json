@@ -1,0 +1,43 @@
+{
+  "quiz": "0001",
+  "submission": "s2",
+  "items": [
+    {
+      "id": "q1",
+      "verdict": "correct",
+      "misconception": null,
+      "feedback": "Correct. The loop (model picks an action, program runs it, result comes back) is the structure; prompts, window size and memory only change what a single call can do."
+    },
+    {
+      "id": "q2",
+      "verdict": "correct",
+      "misconception": null,
+      "feedback": "Correct. The model only emits a structured request (tool name plus arguments); the program runs the tool. Think of it as the model writing a function call, not executing it."
+    },
+    {
+      "id": "q3",
+      "verdict": "wrong",
+      "misconception": "M6",
+      "feedback": "You chose 'no change; it will eventually fix the bug'. That assumes the loop converges on its own. Here the agent repeats the same edit and gets the same failing test, and all 40 steps already fit in context, so more steps add no new information. The fix is a stopping condition, such as a step limit that ends the loop and reports back (b). It is tempting because an agent seems to be making progress by trying. Same input gives the same output, so it never changes. Same reason as a while loop with no exit condition or max iterations. No lesson file covers stopping conditions yet; the agent-loop session (learning record 0002) introduced the 'until done or a limit is reached' part. I can write a short lesson on it if you want."
+    },
+    {
+      "id": "q4",
+      "verdict": "partial",
+      "misconception": "M4",
+      "feedback": "The number 4 is right: three tool requests plus the final answer is four model calls. Your reason is off, though. You wrote that the model 'runs' check_calendar, search_manuals and check_training_record itself. It does not. Each call ends with a tool request, the program runs the tool, and the program calls the model again with the result. The count works because there are four model inputs (the question plus three results), not because the model runs tools. This matters for the design: tool runtime and errors are your program's job, and only the model calls cost tokens. Related: quiz q2. No lesson file covers this yet; I can write one if you want."
+    },
+    {
+      "id": "q5",
+      "verdict": "correct",
+      "misconception": null,
+      "feedback": "Correct. The result goes back as the next input and the model uses it to decide its next step. In code terms, the program appends the result to the message list and calls the model again."
+    },
+    {
+      "id": "q6",
+      "verdict": "partial",
+      "misconception": null,
+      "feedback": "The name is part of it: the model does see the tool name. It is not the whole story. The model is given each tool's description (name, what it does, and its parameters) and picks the one whose description fits the request. A name alone can mislead: 'check_calendar' does not say which machines it covers, what date format it needs, or what it returns. For your makerspace tools, the description text is what you write to steer the model. This has not been taught as a lesson yet; tool descriptions are a good next topic and I can write one."
+    }
+  ],
+  "summary": "You have down the agent loop as a structure (q1), that the model only requests a tool (q2), and that results go back as the next input (q5). Gaps: q3 (wrong, M6: a loop needs a stopping condition such as a step limit, because repeating the same failing step never converges), q4 (partial, M4: the count is right but you said the model runs the tools, and the program runs them) and q6 (partial: the model chooses tools from their full descriptions, not only the name). Work on first: M4, since it shows up in q4 and the same idea sits behind q2. It also affects design decisions about where tool errors and limits live. Next step: redraw your laser-cutter trace as two columns, 'model output' and 'program action', mark every model call, and add a step limit in the program column. Then write a description for check_calendar with purpose and parameters."
+}
