@@ -143,3 +143,12 @@ An example of a finished entry:
 - With and without: reviews/c3-split.md, Round 7 (without) and Round 8 (with)
 - Review: TODO
 - Kept in final: TODO
+
+### grader
+
+- Kind: subagent
+- Step added: final
+- Purpose: TODO
+- With and without: TODO
+- Review: TODO
+- Kept in final: TODO

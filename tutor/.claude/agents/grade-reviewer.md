@@ -16,7 +16,7 @@ The task message names the draft and the files it belongs to.
 Read all of these, and tell the writer in your report if one is missing:
 
 - the draft grades file, and `FORMATS.md` for the shape it must have;
-- the quiz, its key and the learner's submission, to know what each item asked and what the learner wrote;
+- the quiz and the learner's submission, to know what each item asked and what the learner wrote; the answer key is closed to you, so judge the feedback by its own rationale and by the lessons, and report a verdict or a claim you doubt as a finding for the grader;
 - `PREFERENCES.md`, `MISSION.md`, `NOTES.md` and the files in `learning-records/`, to know this learner;
 - what the feedback could point to: every file in `lessons/` and `cheatsheets/`, and `RESOURCES.md`.
 
@@ -39,7 +39,7 @@ For each finding give the item id (or `summary`), a short quote from the draft, 
 6. For each `partial` item, the feedback names the part that was right, the part that was missing or off, and why the missing part matters for what the question asks.
 7. A misconception named in an item's `misconception` field is also named and explained in its feedback, with why it is tempting.
 8. Depth follows the verdict: a missed item gets a fuller explanation than a correct one, and no missed item gets one line.
-9. Every claim in the feedback is true and agrees with the key and the lessons; a claim that contradicts them is a finding.
+9. Every claim in the feedback is true and agrees with the lessons and is consistent with the draft's own verdicts; a claim that contradicts them is a finding.
 
 ### Personalized: does it fit how this learner likes things explained?
 

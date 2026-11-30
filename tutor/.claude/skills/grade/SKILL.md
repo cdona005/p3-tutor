@@ -34,7 +34,8 @@ This skill reads the grading guide kept with the teach skill, at `.claude/skills
 | `NOTES.md` | what the learner knows and does not, and your working notes | you |
 | `learning-records/` | what the learner has shown they learned | you |
 | `lessons/` | the lessons the learner has been given | you |
-| `quizzes/`, `keys/` | the quiz and its answer key | the quiz skill |
+| `quizzes/` | the quiz | the quiz skill |
+| `keys/` | the answer keys | closed to you: only the grader subagent reads them |
 | `submissions/` | the learner's answers to a quiz | the bench, or you from the chat |
 | `grades/` | your verdicts and feedback on a submission | you |
 
@@ -43,13 +44,16 @@ Any of these may be missing; create a folder the first time you need it.
 ## Read first, every time
 
 Before you grade, read `FORMATS.md`, `MISSION.md`, `PREFERENCES.md`, `NOTES.md` and every file in `learning-records/` (they are short), then `.claude/skills/teach/references/GRADING.md`.
-Then read the quiz, its key, the submission, and the lesson on the quiz's objective if there is one.
-Use Read, Glob and Grep to look around and Write to create files; no part of this job needs the shell.
+Then read the quiz, the submission, and the lesson on the quiz's objective if there is one.
+Never read `keys/` yourself: a guard blocks it for you, and the grader reads the key for you.
+Use Read, Glob, Grep and Edit to look around and change files, and Write to create them; no part of this job needs the shell.
 
 ## Grade
 
-1. Grade every item, including those left unanswered: a verdict judged on what the answer means and not on its wording, the misconception it shows if any (never an id you invented), and feedback written for this learner in the way `PREFERENCES.md` asks.
-2. Write the draft to `drafts/grades/NNNN-sN.json`, not to `grades/`, exactly as `FORMATS.md` shows, with a summary that says what the learner has down, the one thing to work on next, and a concrete next step.
+1. Start the `grader` subagent with the Agent tool.
+   Its task message names the quiz, the submission and `drafts/grades/NNNN-sN.json`, the path to write the draft to, and nothing else.
+   Wait for its report before you do anything else; it reads the key, grades every item including those left unanswered, and writes the draft with a verdict, the misconception if any and feedback for each item, and a summary.
+2. Read the draft it wrote, and the grader's report; if the grader says the key itself looks wrong, say so in your message.
 3. Review the draft in a loop of at most two passes, as below.
 4. Write the final `grades/NNNN-sN.json` once, as a copy of the last draft, and the loop's record, as below.
 5. Write a learning record for what the grades show, an understanding or a misconception to work on, in the format in `.claude/skills/teach/references/LEARNING-RECORD-FORMAT.md`, and update `NOTES.md`.
@@ -60,10 +64,11 @@ Use Read, Glob and Grep to look around and Write to create files; no part of thi
 A fresh reviewer reads the draft the way the learner will, which you cannot do with your own reasoning still in view.
 
 1. Start the `grade-reviewer` subagent with the Agent tool.
-   Its task message names these paths and nothing else: the draft, `FORMATS.md`, the quiz, its key, the submission, `PREFERENCES.md`, `MISSION.md`, `NOTES.md`, `learning-records/`, `lessons/`, `cheatsheets/` and `RESOURCES.md`.
+   Its task message names these paths and nothing else: the draft, `FORMATS.md`, the quiz, the submission, `PREFERENCES.md`, `MISSION.md`, `NOTES.md`, `learning-records/`, `lessons/`, `cheatsheets/` and `RESOURCES.md`.
    Do not describe your reasoning or what you think of the draft.
 2. Wait for its report before you do anything else: do not revise, write the final file or finish until it has come back.
 3. Fix every finding in the draft, or say in the record why you did not; a finding about a missing pointer is fixed by reading the lessons and cheat sheets and naming the section, not by guessing.
+   A finding about a verdict, a misconception id or the key is not yours to fix, since you cannot read the key: start the `grader` again with the draft's path and the finding, and wait for its report.
 4. When the report said `FINDINGS: 0`, stop.
    Otherwise, if this was the first pass, review the revised draft once more; after the second pass, stop whatever it found.
 5. Write `review-records/NNNN-sN-grade.md`: for each pass, the number of findings and one line for each, what you changed for it, and what you left and why.
