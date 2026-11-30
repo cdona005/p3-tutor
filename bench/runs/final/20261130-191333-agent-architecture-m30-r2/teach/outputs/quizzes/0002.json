@@ -1,0 +1,50 @@
+{
+  "id": "0002",
+  "objective": "O3",
+  "title": "Context and memory in an agent",
+  "items": [
+    {
+      "id": "q1",
+      "type": "mcq",
+      "objective": "O3",
+      "stem": "Your assistant's program calls the model four times to answer one request. Between call 2 and call 3, what carries the result of call 2's tool into call 3?",
+      "options": [
+        {"id": "a", "text": "The model keeps it in its own memory between calls"},
+        {"id": "b", "text": "Your program sends it again inside the message history"},
+        {"id": "c", "text": "The model re-reads it from the tool's own server"},
+        {"id": "d", "text": "It is saved into the model's weights after use"}
+      ]
+    },
+    {
+      "id": "q2",
+      "type": "numeric",
+      "objective": "O3",
+      "stem": "A run has three model calls. The system prompt and tool definitions are 1,000 tokens and the question is 100 tokens. Each tool request the model writes is 50 tokens, and the first tool result is 400 tokens. Call 1 has just the prompt, definitions and question; call 2 adds the first tool request and result; call 3 adds a second tool request (50 tokens) and a second result (250 tokens). Counting input only, how many input tokens are sent across all three calls in total?",
+      "unit": "tokens"
+    },
+    {
+      "id": "q3",
+      "type": "mcq",
+      "objective": "O3",
+      "stem": "A makerspace student finishes 3D printer training on Tuesday. On Thursday they start a new chat and the assistant has no idea. Which change fixes this?",
+      "options": [
+        {"id": "a", "text": "Use a model with a context window that is ten times larger"},
+        {"id": "b", "text": "Wait, because the model will learn it from Tuesday's chat"},
+        {"id": "c", "text": "Write the training status to a stored note and load it"},
+        {"id": "d", "text": "Add a longer system prompt that tells it to remember"}
+      ]
+    },
+    {
+      "id": "q4",
+      "type": "short",
+      "objective": "O3",
+      "stem": "Your 600 pages of manuals could be pasted into every request, or searched so that only a few chunks enter the context. Give two reasons the search design is better for your project."
+    },
+    {
+      "id": "q5",
+      "type": "short",
+      "objective": "O3",
+      "stem": "An agent's retrieval step returns the wrong chunk from the manual, and the assistant answers fluently from it. Name one change that makes this failure easier to catch or recover from."
+    }
+  ]
+}

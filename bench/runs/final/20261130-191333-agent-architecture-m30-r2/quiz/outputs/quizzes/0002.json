@@ -1,0 +1,74 @@
+{
+  "id": "0002",
+  "objective": "O4",
+  "title": "Workflows, agents and who owns the control flow",
+  "items": [
+    {
+      "id": "q1",
+      "type": "mcq",
+      "objective": "O4",
+      "stem": "A teammate says: \"Our makerspace assistant makes four model calls and uses two tools on every request, so it is an agent.\" As a test of whether a system is an agent, what is wrong with that reasoning?",
+      "options": [
+        {"id": "a", "text": "Agents never use more than one tool, so two tools rule it out"},
+        {"id": "b", "text": "Only a model call that writes the final answer counts as agentic"},
+        {"id": "c", "text": "The number of calls or tools is irrelevant; the deciding factor is who steers"},
+        {"id": "d", "text": "Any system that uses tools is a workflow, and agents only exchange text"}
+      ]
+    },
+    {
+      "id": "q2",
+      "type": "mcq",
+      "objective": "O4",
+      "stem": "Your team must keep model cost per request low and behaviour predictable. Which task is the strongest candidate to build as a fixed workflow rather than an agent?",
+      "options": [
+        {"id": "a", "text": "Planning a project that needs several machines, with training and slots to juggle"},
+        {"id": "b", "text": "Confirming a booking: look up training, check the slot, write the booking, send a receipt"},
+        {"id": "c", "text": "Working out why a student's 3D print failed from their photos and a description"},
+        {"id": "d", "text": "Finding alternatives for a student when the machine they asked for is out of order"}
+      ]
+    },
+    {
+      "id": "q3",
+      "type": "numeric",
+      "objective": "O4",
+      "stem": "Your sponsor's budget covers 600 model calls per week, and every model call costs the same. A fixed workflow for answering a manual question always makes 3 model calls per request. An agent doing the same job averages 5 model calls per request. How many more requests per week can the workflow serve than the agent, within the budget?",
+      "unit": "requests"
+    },
+    {
+      "id": "q4",
+      "type": "mcq",
+      "objective": "O4",
+      "stem": "A makerspace assistant sends each question to the model with one instruction: reply with either \"manual\" or \"booking\". The program then runs a set sequence of steps for each label: manual search for \"manual\", calendar check and booking for \"booking\". Who owns the control flow of this system?",
+      "options": [
+        {"id": "a", "text": "The model, because its one-word label chooses which branch runs"},
+        {"id": "b", "text": "Neither, because routing makes the system a mix of both kinds"},
+        {"id": "c", "text": "The student, because the wording of their question picks the route"},
+        {"id": "d", "text": "The program, because it defines every branch and runs each step"}
+      ]
+    },
+    {
+      "id": "q5",
+      "type": "mcq",
+      "objective": "O4",
+      "stem": "A makerspace assistant must (1) route each message as a manual question or a booking request, (2) confirm bookings, always with the same four steps, and (3) help with open-ended \"plan my project\" requests. With a small model budget, which design is best?",
+      "options": [
+        {"id": "a", "text": "One agent handles all three, with the model picking the steps each time"},
+        {"id": "b", "text": "Agents for routing and bookings, with a fixed workflow for project planning"},
+        {"id": "c", "text": "Fixed workflows for routing and bookings, with an agent for project planning"},
+        {"id": "d", "text": "Fixed workflows for all three, with a new branch for every possible project"}
+      ]
+    },
+    {
+      "id": "q6",
+      "type": "mcq",
+      "objective": "O4",
+      "stem": "A student asks: \"I must cut 40 acrylic parts by Friday. Work out which machine, whether I am trained on it, and which slots fit, and if that fails, find another way.\" Which design suits requests like this one?",
+      "options": [
+        {"id": "a", "text": "An agent, because the model must choose each next lookup from earlier results"},
+        {"id": "b", "text": "A fixed workflow, because its cost per request is lowest and most predictable"},
+        {"id": "c", "text": "An agent, because the model's own choices make its answers more accurate"},
+        {"id": "d", "text": "A fixed workflow, because a request with many steps can be coded in advance"}
+      ]
+    }
+  ]
+}

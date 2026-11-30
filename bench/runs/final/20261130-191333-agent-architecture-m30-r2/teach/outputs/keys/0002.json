@@ -1,0 +1,33 @@
+{
+  "id": "0002",
+  "items": [
+    {
+      "id": "q1",
+      "answer": "b",
+      "rationale": "Each call is separate and the model is stateless between calls; the program keeps the message list and re-sends it. Option a shows the belief that the model remembers by itself."
+    },
+    {
+      "id": "q2",
+      "answer": 4500,
+      "tolerance": 0.5,
+      "rationale": "Call 1 = 1,000 + 100 = 1,100. Call 2 = 1,100 + 50 + 400 = 1,550. Call 3 = 1,550 + 50 + 250 = 1,850. Total = 1,100 + 1,550 + 1,850 = 4,500. An answer of 1,850 (or 1,850 as the final size only) shows the history was not counted as re-sent on each call."
+    },
+    {
+      "id": "q3",
+      "answer": "c",
+      "rationale": "A new session starts with an empty window, so the fact must be stored outside it and loaded in. A larger window holds more of one session, not across sessions; the model does not learn from chats; an instruction to remember has nothing to remember from."
+    },
+    {
+      "id": "q4",
+      "answer": "Lower cost per call and better focus, because only relevant text is sent",
+      "accepted": ["cheaper and less context rot", "fewer tokens so lower cost, and the answer is not buried in irrelevant text", "cost and accuracy", "lower token cost and less context rot", "cheaper and the manuals might not fit in the window"],
+      "rationale": "Any two of: fewer tokens sent on every call (cost), less irrelevant text diluting attention (context rot), and the full manuals may not fit the window. A single reason is partial."
+    },
+    {
+      "id": "q5",
+      "answer": "Return the manual and page number with each chunk and cite it, or let the model search again",
+      "accepted": ["cite the source page", "show the page number so it can be checked", "let the model re-search with another query", "return source citations with the chunks", "include the source in the answer"],
+      "rationale": "Retrieval can return the wrong chunk, and fluent text hides it. Citing the source page lets a person check; allowing a second search lets the agent recover. Claiming a bigger model or longer prompt fixes it shows the belief that retrieved text is always right."
+    }
+  ]
+}

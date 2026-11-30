@@ -1,0 +1,111 @@
+{
+  "duration_api_ms": 114135,
+  "stop_reason": "end_turn",
+  "session_id": "0c994f8f-4434-4c35-875e-9db44eeabfd5",
+  "total_cost_usd": 0.5126113999999999,
+  "usage": {
+    "input_tokens": 10,
+    "cache_creation_input_tokens": 7506,
+    "cache_read_input_tokens": 188567,
+    "output_tokens": 3805,
+    "output_tokens_details": {
+      "thinking_tokens": 82
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 7506,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 532,
+        "cache_read_input_tokens": 49228,
+        "cache_creation_input_tokens": 3056,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 3056
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 54,
+      "outputTokens": 16131,
+      "cacheReadInputTokens": 613264,
+      "cacheCreationInputTokens": 91180,
+      "webSearchRequests": 0,
+      "costUSD": 0.5126113999999999,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 2141,
+      "cacheCreationEphemeral5mInputTokens": 49902,
+      "cacheCreationEphemeral1hInputTokens": 41278,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "origin": {
+    "kind": "task-notification",
+    "producer": "session-task",
+    "runId": "0mx3nremd-e608a89c"
+  },
+  "subagent_stats": {
+    "spawned": 3,
+    "requested": {
+      "background": 0,
+      "foreground": 0,
+      "unset": 3
+    },
+    "started_in_background": 3,
+    "max_depth": 1,
+    "spawned_by_subagents": 0,
+    "completed": 3,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {
+      "grader": 1,
+      "grade-reviewer": 2
+    }
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 8,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "I graded s1 and wrote `grades/0001-s1.json`. The grader found no error in the key. The review loop ran two passes, with 7 findings and then 2, and I fixed all of them. The record is in `review-records/0001-s1-grade.md`.\n\n**Results**\n- **q1, correct:** you identified the loop as what makes an agent.\n- **q2, wrong (M4):** you picked option a, which has the model reading the calendar itself. The model only outputs text, here a request naming the tool with arguments. The program runs the tool.\n- **q3, correct:** a step limit is the right safeguard.\n- **q4, wrong (M4):** you answered 1, but the model makes a separate call at every step, with the program running the tools between calls. The grades file works through the count.\n- **q5, partial:** \"sends it back to the model\" is right, but you left out why. The model needs the result to choose its next step or write the final answer.\n- **q6, partial (M3):** you were right that the model is sent a list of tools with names and descriptions. It does not remember its earlier tool picks across sessions, though. Anything carried over has to be saved and put into the model's input by the program.\n\n**Also written:** learning record `0003-model-does-not-run-tools.md`, and `NOTES.md` is updated. `submissions/s2.json` is still ungraded.\n\n**Next step:** take the q4 request and write a two-column list, \"model output\" and \"program does\", for each step. Then count the model calls.\n\nDo you want a short practice quiz on the model versus the program (who runs tools, and what is one model call), plus why results go back to the model and the model's lack of memory between sessions?",
+  "ttft_ms": 1203,
+  "type": "result",
+  "duration_ms": 25419,
+  "uuid": "b249c282-9196-42f4-86ab-2c7a7a162fb4",
+  "ttft_stream_ms": 739,
+  "time_to_request_ms": 10,
+  "first_content_frame_ms": 739,
+  "queued_turn_count": 0,
+  "result_index": 3,
+  "model_usage_since_last_result": {},
+  "credential_expires_at": "2026-12-19T03:41:15.356Z"
+}

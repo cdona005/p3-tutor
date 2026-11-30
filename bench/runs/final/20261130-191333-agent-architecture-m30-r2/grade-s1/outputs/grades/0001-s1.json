@@ -1,0 +1,43 @@
+{
+  "quiz": "0001",
+  "submission": "s1",
+  "items": [
+    {
+      "id": "q1",
+      "verdict": "correct",
+      "misconception": null,
+      "feedback": "Correct. The loop (model picks an action, program runs it, result comes back) is what makes it an agent. A longer prompt or bigger model only changes what one call can do."
+    },
+    {
+      "id": "q2",
+      "verdict": "wrong",
+      "misconception": "M4",
+      "feedback": "- You picked a: the model opens the booking system and reads the calendar itself.\n- Wrong: the model only outputs text. Here that is a structured request naming check_calendar with arguments (laser cutter, tomorrow's date), which is option c. The program around the model runs the function and sends the result back.\n- Why M4 (the model runs tools itself) is tempting: the whole system looks like one thing that just knows the calendar. The execution step is plain code you write.\n- CS view: the model returns a function name and args; your Python does the dispatch.\n- No lesson on tool calling exists in the workspace yet; I can write one if you want."
+    },
+    {
+      "id": "q3",
+      "verdict": "correct",
+      "misconception": null,
+      "feedback": "Correct. Repeating the same failing step means more steps add nothing, so the fix is a stopping condition in the program. Same idea as a max-iterations guard on a while loop."
+    },
+    {
+      "id": "q4",
+      "verdict": "wrong",
+      "misconception": "M4",
+      "feedback": "- You answered 1: the model runs the 3 tools itself inside one call.\n- Wrong: each model call ends with one tool request or the final answer, and the program runs the tools between calls. Calls: (1) question in, check_calendar requested; (2) calendar result in, search_manuals requested; (3) manual result in, check_training_record requested; (4) training result in, final answer. That is the question plus 3 tool results = 4 inputs, so 4 calls.\n- This is M4 again. It is tempting because from outside you send one question and get one answer, so the program/model boundary is invisible. The model never executes anything, so tool runs cannot happen inside a call.\n- Budget link: each step is a separate, paid call.\n- No lesson covers this yet; I can write one."
+    },
+    {
+      "id": "q5",
+      "verdict": "partial",
+      "misconception": null,
+      "feedback": "- Right: the result goes back to the model.\n- Missing: the why. The program adds the result to the model's next input and calls the model again, so the model can use it to pick its next step or write the final answer.\n- The why is the point of the step: the model cannot decide its next action or write the answer without seeing the result.\n- Fix: give both parts, what happens and what it is for.\n- No lesson in the workspace covers this step in detail (record 0002 covers the loop at a high level); I can write one."
+    },
+    {
+      "id": "q6",
+      "verdict": "partial",
+      "misconception": "M3",
+      "feedback": "- Right: the program sends a list of tools with names and descriptions, and the model picks the one that fits.\n- Wrong: the claim that it remembers on its own which tool it picked in earlier sessions. The model has no automatic memory between sessions; it knows only what is in its input right now, so any carry-over must be built and put into that input by the program. That is M3 (automatic memory of earlier conversations).\n- Why it is tempting: chat apps appear to remember you, but that is the app re-sending history.\n- It matters twice: tool choice rests on the descriptions you write (your lever for the makerspace tools), and any memory of past tool picks would exist only if your program saved it and put it in the input.\n- No lesson on tool descriptions or memory exists yet; memory is next in your mission and I can write one."
+    }
+  ],
+  "summary": "- Correct: q1 (the loop) and q3 (stopping condition).\n- Fix first, M4: the model only outputs text (a tool request or a final answer); the program runs every tool; each step is a separate model call. This cost you q2 and q4.\n- q5: add the why (the result goes back so the model can decide the next step).\n- q6: drop the claim of memory across sessions (M3).\n- Next step: take the q4 request and write a two-column list, 'model output' and 'program does', for each step, then count the model calls."
+}

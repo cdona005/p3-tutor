@@ -1,0 +1,37 @@
+{
+  "id": "0002",
+  "items": [
+    {
+      "id": "q1",
+      "answer": "a",
+      "rationale": "The model picks each next tool call and when to stop, so it owns the control flow: this is an agent. b is the belief that whoever runs the tool owns the flow (the program only carries out what the model asks); c confuses supplying tools with deciding the order; d treats rules in the prompt as control flow."
+    },
+    {
+      "id": "q2",
+      "answer": "c",
+      "rationale": "In a routing workflow the model makes one classification but code owns what runs next. In a, b and d the model still chooses its own steps; a prompt instruction or a step cap does not move control to the code."
+    },
+    {
+      "id": "q3",
+      "answer": "A fixed workflow, because the steps are known in advance and always the same, so code is cheaper and more predictable.",
+      "accepted": ["workflow", "a fixed workflow", "fixed workflow", "workflow because the steps are known in advance", "workflow, since the steps are predictable and always the same order"],
+      "rationale": "When the steps are known and repeat, fixed code gives predictability and lower cost and latency. Answering agent, or giving no reason, shows the belief that agents are always the better choice."
+    },
+    {
+      "id": "q4",
+      "answer": "b",
+      "rationale": "Most requests are cheap and predictable, so fixed code serves them; only the rare open-ended cases need an agent's flexibility, so the cost is paid only there. a and d pay agent cost on every request; c drops the hard cases."
+    },
+    {
+      "id": "q5",
+      "answer": "d",
+      "rationale": "Open-ended diagnosis has steps that cannot be predicted, so the model needs to direct its own process. a, b and c are the same steps each time and belong in fixed code."
+    },
+    {
+      "id": "q6",
+      "answer": 21.6,
+      "tolerance": 0.05,
+      "rationale": "900 requests x 6 calls x $0.004 = $21.60, which is over the $20 budget; the workflow would cost 900 x 2 x $0.004 = $7.20. Cost is one reason to prefer a fixed workflow where the steps are predictable."
+    }
+  ]
+}

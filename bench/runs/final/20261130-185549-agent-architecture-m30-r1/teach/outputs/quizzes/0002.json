@@ -1,0 +1,56 @@
+{
+  "id": "0002",
+  "objective": "O3",
+  "title": "Context and memory in the makerspace assistant",
+  "items": [
+    {
+      "id": "q1",
+      "type": "mcq",
+      "objective": "O3",
+      "stem": "The assistant offered a student the laser cutter at 2 pm. The student replies, \"Yes, book that one.\" Your program calls the model with only that one sentence, plus the system prompt and tool definitions. What is the most likely result?",
+      "options": [
+        {"id": "a", "text": "It recalls which slot was meant from its memory of the earlier call"},
+        {"id": "b", "text": "It cannot tell which slot is meant, since the earlier messages were missing"},
+        {"id": "c", "text": "It reads the booking calendar by itself to work out the slot"},
+        {"id": "d", "text": "It reads the student's saved notes by itself to work out the slot"}
+      ]
+    },
+    {
+      "id": "q2",
+      "type": "numeric",
+      "objective": "O3",
+      "stem": "A request takes 5 model calls, and the program resends the whole history each time and never trims it. The first call sends 4,000 input tokens, and each later call sends 600 more than the call before it. How many input tokens does the request use in total across all 5 calls?",
+      "unit": "tokens"
+    },
+    {
+      "id": "q3",
+      "type": "short",
+      "objective": "O3",
+      "stem": "A student's saved notes say \"laser cutter: certified\", but staff revoked that certification yesterday. In one or two sentences, what should the assistant do before relying on the note, and why?"
+    },
+    {
+      "id": "q4",
+      "type": "mcq",
+      "objective": "O3",
+      "stem": "Your assistant needs a safety handbook of about 3,000 tokens that rarely changes and applies to almost every question. The model's window is 200,000 tokens. How should the assistant get this handbook?",
+      "options": [
+        {"id": "a", "text": "Retrieve it by search on every question, because retrieval is always better"},
+        {"id": "b", "text": "Save it in each student's notes file and load it at session start"},
+        {"id": "c", "text": "Fetch it with a live tool call on every step of every request"},
+        {"id": "d", "text": "Keep it in the context, because a small stable text fits easily"}
+      ]
+    },
+    {
+      "id": "q5",
+      "type": "mcq",
+      "objective": "O3",
+      "stem": "A teammate proposes saving every full chat transcript into the student's notes \"so nothing is lost\". Which is the strongest objection?",
+      "options": [
+        {"id": "a", "text": "Saved text cannot be read by the model in a later session"},
+        {"id": "b", "text": "Notes files may hold only short numbers and never any text"},
+        {"id": "c", "text": "Reloading transcripts adds cost, buries key facts and stores extra private data"},
+        {"id": "d", "text": "Saving a transcript changes the model so that it behaves differently later"}
+      ]
+    }
+  ]
+}

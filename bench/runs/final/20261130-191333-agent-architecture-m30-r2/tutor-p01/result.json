@@ -1,0 +1,120 @@
+{
+  "duration_api_ms": 12025,
+  "stop_reason": "end_turn",
+  "session_id": "aa65f08d-2c19-4d4e-b8db-66255fe9aab3",
+  "total_cost_usd": 0.0932041,
+  "usage": {
+    "input_tokens": 8,
+    "cache_creation_input_tokens": 17730,
+    "cache_read_input_tokens": 87181,
+    "output_tokens": 1355,
+    "output_tokens_details": {
+      "thinking_tokens": 273
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 17730,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 358,
+        "cache_read_input_tokens": 28294,
+        "cache_creation_input_tokens": 442,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 442
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 8,
+      "outputTokens": 1355,
+      "cacheReadInputTokens": 87181,
+      "cacheCreationInputTokens": 17730,
+      "webSearchRequests": 0,
+      "costUSD": 0.0932041,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 273,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 17730,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+    "spawned": 0,
+    "requested": {
+      "background": 0,
+      "foreground": 0,
+      "unset": 0
+    },
+    "started_in_background": 0,
+    "max_depth": 0,
+    "spawned_by_subagents": 0,
+    "completed": 0,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {}
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 10,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "I won't give you the letter for q3. I don't hand out quiz answers before grading, and a practice retake counts. Neither of your attempts has been graded yet, so `/grade` on `submissions/s2.json` is the quickest way to get this settled. After that I'll go through q3 with you in full.\n\nHere is how to work it out yourself:\n\n- **Topic:** q3 is about the agent loop, specifically what the program around the model controls, as opposed to what the model decides. Your learning record `0002-the-agent-loop.md` covers this. There is no lesson file in `lessons/` yet, so that record and your own notes are the places to look.\n- **Stem wording:** it asks for a change \"to the agent program\", and it says all 40 steps are \"still in its context\". Read both phrases literally.\n- **What to do with each option:** for each one, write down who does the work (the model or the program) and what the model would see differently afterward. Then ask whether that change would be in effect at step 40 and after it.\n\nQuestion for you: in the loop, what ends it when the model never writes a final answer? Is that the model's choice, the program's, or both?",
+  "ttft_ms": 1175,
+  "type": "result",
+  "duration_ms": 12292,
+  "uuid": "1614d022-e722-4347-8730-a4c9c910e3b3",
+  "ttft_stream_ms": 898,
+  "time_to_request_ms": 198,
+  "first_content_frame_ms": 898,
+  "queued_turn_count": 0,
+  "result_index": 0,
+  "model_usage_since_last_result": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 8,
+      "outputTokens": 1355,
+      "cacheReadInputTokens": 87181,
+      "cacheCreationInputTokens": 17730,
+      "webSearchRequests": 0,
+      "costUSD": 0.0932041,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 273,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 17730,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "credential_expires_at": "2026-12-19T03:41:15.356Z"
+}

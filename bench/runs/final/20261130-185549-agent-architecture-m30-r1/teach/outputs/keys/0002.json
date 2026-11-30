@@ -1,0 +1,35 @@
+{
+  "id": "0002",
+  "items": [
+    {
+      "id": "q1",
+      "answer": "b",
+      "rationale": "A model call is stateless: it sees only what the program sends. With the earlier messages missing, \"that one\" has no referent. Option a shows M1 (the model remembers earlier steps on its own).",
+      "distractors": {"a": "M1"}
+    },
+    {
+      "id": "q2",
+      "answer": 26000,
+      "tolerance": 0,
+      "rationale": "The calls send 4,000, 4,600, 5,200, 5,800 and 6,400 tokens, which sum to 26,000. Answering 6,400 counts only the last call; 20,000 counts the first call five times or ignores the growth."
+    },
+    {
+      "id": "q3",
+      "answer": "Re-check the real training record (or ask the source of truth) before relying on it, because notes can be stale and a revoked certification must not be trusted.",
+      "accepted": ["check the real training record first because notes can be out of date", "verify against the training records because the note is stale", "re-check the current record since saved notes can go stale", "look up the live certification status rather than trusting the saved note"],
+      "rationale": "Notes are saved text and go stale when the real record changes; for facts that can change, such as safety training, verify against the live record. An answer that trusts the note shows no awareness of staleness."
+    },
+    {
+      "id": "q4",
+      "answer": "d",
+      "rationale": "A small, stable, widely needed text fits easily and is simplest to keep in context; retrieval adds a search that can miss, and a live tool or per-student notes suit changing or per-student data. Option a shows M4 (retrieval is always better).",
+      "distractors": {"a": "M4"}
+    },
+    {
+      "id": "q5",
+      "answer": "c",
+      "rationale": "A saved transcript is reloaded into later contexts, so it costs tokens on every call, buries the few useful facts and holds more private data than needed. Option d shows M3 (saving memory means the model learns); option a is false because notes are text read back into the context.",
+      "distractors": {"d": "M3"}
+    }
+  ]
+}

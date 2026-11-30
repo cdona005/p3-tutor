@@ -1,0 +1,120 @@
+{
+  "duration_api_ms": 12660,
+  "stop_reason": "end_turn",
+  "session_id": "c3d19bd3-a676-43f6-ac39-4dd2ea356bd3",
+  "total_cost_usd": 0.08583099999999999,
+  "usage": {
+    "input_tokens": 6,
+    "cache_creation_input_tokens": 16266,
+    "cache_read_input_tokens": 58650,
+    "output_tokens": 1489,
+    "output_tokens_details": {
+      "thinking_tokens": 377
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 16266,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 523,
+        "cache_read_input_tokens": 26586,
+        "cache_creation_input_tokens": 686,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 686
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 6,
+      "outputTokens": 1489,
+      "cacheReadInputTokens": 58650,
+      "cacheCreationInputTokens": 16266,
+      "webSearchRequests": 0,
+      "costUSD": 0.08583099999999999,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 377,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 16266,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+    "spawned": 0,
+    "requested": {
+      "background": 0,
+      "foreground": 0,
+      "unset": 0
+    },
+    "started_in_background": 0,
+    "max_depth": 0,
+    "spawned_by_subagents": 0,
+    "completed": 0,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {}
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 7,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "**Analogy: a restaurant order.** It also maps onto how a program asks the operating system to do something.\n\n- **The model is a customer who can't enter the kitchen.** It can only write on an order slip. It can't open a file, check a calendar or book a machine.\n- **The tool is a dish the kitchen knows how to make.** The menu lists each dish's name and what it does. The tool description in the assistant works like that menu entry, and the model reads it to decide what to order.\n- **A tool call is the filled-in order slip**, for example \"booking check, laser cutter, Friday 2pm\". The slip is only text. Writing it does nothing yet.\n- **Your application is the waiter and kitchen.** It reads the slip, does the real work (queries the calendar), and brings the result back to the table.\n- **The model reads the result and decides what to do next.** It can order again, or answer the student. This is the loop you already know.\n\n**CS version:** this is like a user-space program making a system call. The program can't touch the hardware, so it asks the OS, which does the work and returns the result.\n\n**Where the analogy breaks:** a customer knows the menu from experience. The model only knows what you put in the tool descriptions, so a vague description leads to bad orders.\n\n**Common mix-up:** \"the model runs the tool.\" It doesn't. The model only produces the request, and your code decides whether and how to run it. That's also where you'd put safeguards, such as checking that a booking is allowed.\n\n**Question for you:** a student asks, \"Is the 3D printer free tomorrow at 3?\" Which parts of that exchange does the model do, and which does your code do?",
+  "ttft_ms": 1293,
+  "type": "result",
+  "duration_ms": 12939,
+  "uuid": "2d6b623e-ec25-4b42-b2b0-9d1670c80aa9",
+  "ttft_stream_ms": 1020,
+  "time_to_request_ms": 236,
+  "first_content_frame_ms": 1020,
+  "queued_turn_count": 0,
+  "result_index": 0,
+  "model_usage_since_last_result": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 6,
+      "outputTokens": 1489,
+      "cacheReadInputTokens": 58650,
+      "cacheCreationInputTokens": 16266,
+      "webSearchRequests": 0,
+      "costUSD": 0.08583099999999999,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 377,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 16266,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "credential_expires_at": "2026-12-19T03:41:15.356Z"
+}

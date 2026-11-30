@@ -1,0 +1,43 @@
+{
+  "quiz": "0001",
+  "submission": "s2",
+  "items": [
+    {
+      "id": "q1",
+      "verdict": "correct",
+      "misconception": null,
+      "feedback": "Correct: the loop (model picks an action, program runs it, result comes back) is what makes it an agent. Prompt length and window size only change what a single call can do."
+    },
+    {
+      "id": "q2",
+      "verdict": "correct",
+      "misconception": null,
+      "feedback": "Correct: the model only outputs a structured request (tool name plus arguments), like writing a function call as text. The program executes it."
+    },
+    {
+      "id": "q3",
+      "verdict": "wrong",
+      "misconception": "M6",
+      "feedback": "- You chose c, 'it will eventually fix the bug'. The agent already repeated the same edit and got the same failing test, so more steps add nothing new.\n- Right answer: b, a step limit that ends the loop and reports what happened. The stopping condition must live in the program, not depend on the model deciding to stop.\n- Why not a or d: the agent already sees all 40 failed attempts in its context, so a bigger window or a 'try harder' prompt gives it no new information and does not force a stop.\n- M6 (an agent needs no stopping condition) is tempting because a loop that ends when the task is done looks self-terminating. Nothing guarantees it gets there. Think of a while loop with no max-iterations guard.\n- No lesson or cheat sheet exists in the workspace yet, and there is no RESOURCES.md. Ask for a lesson on stopping conditions if you want one."
+    },
+    {
+      "id": "q4",
+      "verdict": "partial",
+      "misconception": "M4",
+      "feedback": "- Right: 4 calls; the 4th writes the final answer.\n- Wrong: you wrote 'The model can only run one tool itself each time it's called'. The model does not run tools. Each call ends with one tool request; the program runs the tool and then calls the model again with the result (like a caller executing a function the model only named).\n- This is M4 (the model runs the tools itself). It is tempting because the model 'decides' and the result appears to flow straight back, so the program's step is invisible. Your count came out right only because each call requests one tool.\n- Tool runs are ordinary program code and cost no model calls: 3 tool requests + 1 final answer = 4 calls. That matters for your budget.\n- No lesson exists yet. Ask for one on who does what in the loop."
+    },
+    {
+      "id": "q5",
+      "verdict": "correct",
+      "misconception": null,
+      "feedback": "Correct: the result goes back in as the next input and the model picks its next step from it. Your group-chat comparison fits: each call is a new turn, and the model sees only what the program sends it."
+    },
+    {
+      "id": "q6",
+      "verdict": "partial",
+      "misconception": null,
+      "feedback": "- Right: the name is part of what the model uses.\n- Missing: the model relies on the whole tool description the program supplies: name, what the tool does and its parameters. It picks the tool whose description fits the request, like reading a function signature plus docstring.\n- Why it matters: a name alone can mislead. check_calendar does not say whether it takes a machine, a person or a room. For your makerspace tools, the description you write decides whether the model picks the right one.\n- No lesson exists yet. Ask for one on writing tool descriptions."
+    }
+  ],
+  "summary": "Correct: q1, q2, q5. Partial: q4 (right count, but you said the model runs the tools, M4) and q6 (name only; the model uses the full description). Wrong: q3 (M6: you assumed an agent needs no stopping condition; it needs a step limit in the program). Work on first: who does what in the loop. The model only requests actions and the program runs them, and q4 stated the opposite even though q2 was right. Next step: trace the q4 request on paper and label each step 'model output' or 'program action', then write a check_calendar description with name, purpose and parameters, and add a step limit to your sketch."
+}

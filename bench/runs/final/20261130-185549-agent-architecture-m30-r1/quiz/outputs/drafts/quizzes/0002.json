@@ -1,0 +1,68 @@
+{
+  "id": "0002",
+  "objective": "O4",
+  "title": "Workflows, agents and who owns the control flow",
+  "items": [
+    {
+      "id": "q1",
+      "type": "mcq",
+      "objective": "O4",
+      "stem": "Your assistant's program gives the model the tools search_manuals and check_calendar, runs whichever tool the model requests, and repeats until the model writes a final answer. Who owns the control flow, meaning the choice of what happens next?",
+      "options": [
+        {"id": "a", "text": "The model, which chooses each next tool call and when to stop"},
+        {"id": "b", "text": "The program, because it is the part that actually runs each tool"},
+        {"id": "c", "text": "The program, because it fixed the list of tools before any request"},
+        {"id": "d", "text": "The system prompt, because it holds the rules the model must follow"}
+      ]
+    },
+    {
+      "id": "q2",
+      "type": "mcq",
+      "objective": "O4",
+      "stem": "In which design does the code, not the model, decide what runs next?",
+      "options": [
+        {"id": "a", "text": "The model has three tools and loops until it decides to write an answer"},
+        {"id": "b", "text": "The model has a calendar tool and a prompt saying to check it twice"},
+        {"id": "c", "text": "The model only labels each request; code runs the fixed steps for that label"},
+        {"id": "d", "text": "The model chooses every tool call, but the code stops the loop after five steps"}
+      ]
+    },
+    {
+      "id": "q3",
+      "type": "short",
+      "objective": "O4",
+      "stem": "To book a machine, the assistant must collect the machine, date and time, check the calendar for that slot, book it if it is free, and send a confirmation. In one sentence, should this part be a fixed workflow or an agent, and why?"
+    },
+    {
+      "id": "q4",
+      "type": "mcq",
+      "objective": "O4",
+      "stem": "About 95% of manual questions are answered by one search of the right manual, and about 5% need several searches across manuals. Your budget is small and each model call costs money. Which design best balances answering every question against cost per request?",
+      "options": [
+        {"id": "a", "text": "An agent for every question, so that the rare hard ones are handled"},
+        {"id": "b", "text": "A fixed one-search workflow, with only the hard cases passed to an agent"},
+        {"id": "c", "text": "A fixed one-search workflow only, and hard questions are left unanswered"},
+        {"id": "d", "text": "An agent for every question, because a loop is always more accurate"}
+      ]
+    },
+    {
+      "id": "q5",
+      "type": "mcq",
+      "objective": "O4",
+      "stem": "Which part of the makerspace assistant is the strongest candidate to be left as an agent, because its steps cannot be listed in advance?",
+      "options": [
+        {"id": "a", "text": "Booking a slot once the student has confirmed machine, date and time"},
+        {"id": "b", "text": "Sending the confirmation message after a booking has been made"},
+        {"id": "c", "text": "Checking a student's training status before each booking request"},
+        {"id": "d", "text": "Diagnosing an open-ended problem, such as a print that keeps failing"}
+      ]
+    },
+    {
+      "id": "q6",
+      "type": "numeric",
+      "objective": "O4",
+      "stem": "Each model call costs $0.004. For manual questions, a fixed workflow makes 2 model calls per request and an agent averages 6. The sponsor's budget is $20 a month and the assistant gets 900 manual questions a month. How many dollars a month would the agent version cost?",
+      "unit": "dollars"
+    }
+  ]
+}

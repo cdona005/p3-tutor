@@ -1,0 +1,43 @@
+{
+  "quiz": "0001",
+  "submission": "s1",
+  "items": [
+    {
+      "id": "q1",
+      "verdict": "correct",
+      "misconception": null,
+      "feedback": "Correct. The loop (model picks an action, program runs it, result comes back) is the structure that defines an agent; prompt length or model size only changes what a single call can do."
+    },
+    {
+      "id": "q2",
+      "verdict": "wrong",
+      "misconception": "M4",
+      "feedback": "- You chose a: the model reads the calendar by opening the booking system itself. It cannot. The model only outputs text.\n- Right answer is c: a structured request naming check_calendar with the laser cutter and tomorrow's date as arguments. The program around the model runs the tool and sends the result back.\n- M4 (the model runs tools itself) is tempting because the final answer appears to come straight from the calendar. Think of the model as writing a function call, and the program as the interpreter that executes it.\n- No lesson or cheat sheet exists yet on tool calling mechanics; ask for a lesson on it."
+    },
+    {
+      "id": "q3",
+      "verdict": "correct",
+      "misconception": null,
+      "feedback": "Correct. Repeating the same failing step means more steps add nothing, so the fix is a stopping condition. A larger window does not help because all 40 steps already fit."
+    },
+    {
+      "id": "q4",
+      "verdict": "wrong",
+      "misconception": "M4",
+      "feedback": "- You answered 1, saying the model runs the 3 tools itself inside one call. Correct answer is 4.\n- Each model call ends with one tool request or the final answer: 3 tool requests + 1 final answer = 4 calls. The program runs the tools between calls, and each result goes back in as new input for the next call.\n- Same M4 as q2: it is tempting to treat the model as the thing that does the work. Count it like a loop in code: one iteration per model call, tool execution happens outside the model.\n- The loop was covered only at a high level, and no lesson file covers this mechanic (program runs the tool, one model call per step); ask for one."
+    },
+    {
+      "id": "q5",
+      "verdict": "partial",
+      "misconception": null,
+      "feedback": "- Right: the program sends the result back to the model.\n- Missing: the why. It goes into the model's next input and the model is called again so it can use the result to choose its next step or write the final answer.\n- The why matters because the model has no other way to see the result; it only knows what is in its input.\n- No lesson file covers this mechanic (the program feeds each result back into the next model call); ask for one."
+    },
+    {
+      "id": "q6",
+      "verdict": "partial",
+      "misconception": "M3",
+      "feedback": "- Right: the model is sent a list of tools with names and short descriptions, and picks the one that fits the request.\n- Wrong addition: that it remembers on its own which tool it picked in earlier sessions. Nothing carries over between sessions automatically; the model sees only what the program puts in its input each time. Any memory has to be built and supplied by the program.\n- M3 (memory is automatic) is tempting because chatbots seem to remember you. Tool choice comes from the descriptions in the current input, not from remembered history.\n- No lesson exists yet on tool descriptions or on memory between sessions (the next topic in your mission); ask for a lesson on either."
+    }
+  ],
+  "summary": "- Solid: what defines an agent (the loop), the need for a stopping condition, and that the model picks tools from descriptions it is given.\n- Wrong: q2 and q4 (M4: you think the model runs tools itself).\n- Partial: q5 (missing the why: the result goes into the model's next input) and q6 (extra wrong claim of automatic memory, M3).\n- Fix first: the program, not the model, runs every tool, and each step is a separate model call.\n- Next step: redo q4 on paper by listing every input the model receives (question, then each tool result) and counting one call per input; then ask for a lesson on tool calling mechanics."
+}

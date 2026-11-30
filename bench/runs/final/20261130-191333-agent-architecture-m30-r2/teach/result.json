@@ -1,0 +1,128 @@
+{
+  "duration_api_ms": 514443,
+  "stop_reason": "end_turn",
+  "session_id": "bfc6818b-9506-4a34-b13b-eb3aa0baa882",
+  "total_cost_usd": 1.7121176799999998,
+  "usage": {
+    "input_tokens": 10,
+    "cache_creation_input_tokens": 8015,
+    "cache_read_input_tokens": 451471,
+    "output_tokens": 4277,
+    "output_tokens_details": {
+      "thinking_tokens": 450
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 8015,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 658,
+        "cache_read_input_tokens": 115489,
+        "cache_creation_input_tokens": 1422,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 1422
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 94,
+      "outputTokens": 60509,
+      "cacheReadInputTokens": 2821791,
+      "cacheCreationInputTokens": 245704,
+      "webSearchRequests": 0,
+      "costUSD": 1.6605746,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 15823,
+      "cacheCreationEphemeral5mInputTokens": 139799,
+      "cacheCreationEphemeral1hInputTokens": 105905,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    },
+    "claude-haiku-5-5": {
+      "inputTokens": 74917,
+      "outputTokens": 16017,
+      "cacheReadInputTokens": 20288,
+      "cacheCreationInputTokens": 46720,
+      "webSearchRequests": 3,
+      "costUSD": 0.051543079999999984,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 6718,
+      "cacheCreationEphemeral5mInputTokens": 46720,
+      "cacheCreationEphemeral1hInputTokens": 0,
+      "canonicalModel": "claude-haiku-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "origin": {
+    "kind": "task-notification",
+    "producer": "session-task",
+    "runId": "0mx3njfft-585436b8"
+  },
+  "subagent_stats": {
+    "spawned": 7,
+    "requested": {
+      "background": 0,
+      "foreground": 0,
+      "unset": 7
+    },
+    "started_in_background": 3,
+    "max_depth": 1,
+    "spawned_by_subagents": 0,
+    "completed": 7,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {
+      "web-fetch": 4,
+      "lesson-planner": 1,
+      "lesson-reviewer": 2
+    }
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 16,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "The lesson is written to `lessons/0001-context-and-memory-in-an-agent.html`. It's a 30-minute lesson on O3, and the quiz (0002) is ready.\n\n- **What it covers:** the context window and tokens, and why the history is re-sent on every call, with a worked cost table. It then covers curating context (filter in the tool, clear spent results, compact), notes as memory between sessions, and retrieval over long manuals. It ends with a worked example (booking the 3D printer) and a faded task (a CNC router question). It has three figures, a recall warm-up, a practice check in each section and a summary.\n- **Sources:** the primary source is Anthropic's context engineering post. I also cited the Claude context-window and memory-tool docs, and one set of RAG course notes. Those are personal notes with no verified affiliation, so the lesson flags them as orientation only. All four are in `RESOURCES.md`.\n- **Review:** the two review passes found errors. I fixed an arithmetic slip, a miscount, a missing `<style>` tag and the section time labels. I left some things as they were, and `review-records/0001-lesson.md` explains why. The lesson runs longer than your preferred concise-bullet style, and it is still dense in Sections 4 and 5. Tell me if you want it shortened.\n- **No community listed:** I didn't find a well-moderated one I could vouch for. The lesson suggests defending the three choices at your design review instead.\n\nI couldn't run a word counter on the visible text. The raw count of the lesson body is about 5,660 words, tag text included, so the visible count should be under that and inside the 2,700–6,750 range.\n\nThe quiz has five items. I deliberately kept its questions different from the lesson's practice checks. I didn't write a cheat sheet or a learning record, because nothing has been graded yet.\n\nAsk me anything about the lesson, and say when you want to take the quiz.\n\nQuestion: do you want a shorter, bullet-first version of Sections 4 and 5?",
+  "ttft_ms": 2708,
+  "type": "result",
+  "duration_ms": 28897,
+  "uuid": "8c80cccb-f1f8-4dd8-ae93-9b7e17a7fd51",
+  "ttft_stream_ms": 537,
+  "time_to_request_ms": 12,
+  "first_content_frame_ms": 537,
+  "queued_turn_count": 0,
+  "result_index": 3,
+  "model_usage_since_last_result": {},
+  "credential_expires_at": "2026-12-19T03:41:15.356Z"
+}

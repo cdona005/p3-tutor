@@ -1,0 +1,127 @@
+{
+  "duration_api_ms": 213981,
+  "stop_reason": "end_turn",
+  "session_id": "51995cd9-ec85-498a-991a-34e4b25c567c",
+  "total_cost_usd": 0.6152240449999999,
+  "usage": {
+    "input_tokens": 6,
+    "cache_creation_input_tokens": 6833,
+    "cache_read_input_tokens": 116315,
+    "output_tokens": 4350,
+    "output_tokens_details": {
+      "thinking_tokens": 140
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 6833,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 392,
+        "cache_read_input_tokens": 59442,
+        "cache_creation_input_tokens": 4264,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 4264
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 42,
+      "outputTokens": 27088,
+      "cacheReadInputTokens": 599073,
+      "cacheCreationInputTokens": 80883,
+      "webSearchRequests": 0,
+      "costUSD": 0.6121287999999999,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 9123,
+      "cacheCreationEphemeral5mInputTokens": 28183,
+      "cacheCreationEphemeral1hInputTokens": 52700,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    },
+    "claude-haiku-5-5": {
+      "inputTokens": 4,
+      "outputTokens": 3200,
+      "cacheReadInputTokens": 3172,
+      "cacheCreationInputTokens": 11705,
+      "webSearchRequests": 0,
+      "costUSD": 0.003095245,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 1412,
+      "cacheCreationEphemeral5mInputTokens": 11705,
+      "cacheCreationEphemeral1hInputTokens": 0,
+      "canonicalModel": "claude-haiku-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "origin": {
+    "kind": "task-notification",
+    "producer": "session-task",
+    "runId": "0mx3nojsh-1b1a5c76"
+  },
+  "subagent_stats": {
+    "spawned": 3,
+    "requested": {
+      "background": 0,
+      "foreground": 0,
+      "unset": 3
+    },
+    "started_in_background": 2,
+    "max_depth": 1,
+    "spawned_by_subagents": 0,
+    "completed": 3,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {
+      "web-fetch": 1,
+      "quiz-reviewer": 2
+    }
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 5,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "The quiz is written to `quizzes/0002.json`, with its answer key alongside. It covers objective O4 and has 6 items: five multiple-choice and one numeric.\n\n**It is ahead of the lessons.** No lesson on workflows versus agents exists yet, and Riley hasn't met these terms. I built the items from Anthropic's \"Building effective agents\" article.\n\n**Review.** I ran the quiz reviewer twice, which is the limit.\n- **Key access:** The reviewer couldn't open the key, so it didn't check the key against its own answers.\n- **Fixes:** After the first pass I replaced a free-text question with a multiple-choice one on a mixed design. I also removed a stem that gave its answer away.\n- **Left unfixed:** I left some second-pass findings. These include one arithmetic item and some overlap between items. The reasons are in `review-records/0002-quiz.md`.\n\n**Misconception ids.** The workspace had no misconception ids for O4, and I couldn't open the first quiz's key. I used M20 to M27 for this quiz and listed them in `NOTES.md`. If quiz 0001's key already uses any of those ids, they will clash, so please check.",
+  "ttft_ms": 2165,
+  "type": "result",
+  "duration_ms": 25507,
+  "uuid": "27e19a47-778c-4690-aabc-3d25ea3ab444",
+  "ttft_stream_ms": 653,
+  "time_to_request_ms": 10,
+  "first_content_frame_ms": 653,
+  "queued_turn_count": 0,
+  "result_index": 2,
+  "model_usage_since_last_result": {},
+  "credential_expires_at": "2026-12-19T03:41:15.356Z"
+}

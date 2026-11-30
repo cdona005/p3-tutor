@@ -1,0 +1,120 @@
+{
+  "duration_api_ms": 14207,
+  "stop_reason": "end_turn",
+  "session_id": "670677ed-e2bf-4a87-b517-78421f98486b",
+  "total_cost_usd": 0.08757380000000001,
+  "usage": {
+    "input_tokens": 6,
+    "cache_creation_input_tokens": 16352,
+    "cache_read_input_tokens": 58638,
+    "output_tokens": 1629,
+    "output_tokens_details": {
+      "thinking_tokens": 497
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 16352,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 572,
+        "cache_read_input_tokens": 26578,
+        "cache_creation_input_tokens": 780,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 780
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 6,
+      "outputTokens": 1629,
+      "cacheReadInputTokens": 58638,
+      "cacheCreationInputTokens": 16352,
+      "webSearchRequests": 0,
+      "costUSD": 0.08757380000000001,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 497,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 16352,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+    "spawned": 0,
+    "requested": {
+      "background": 0,
+      "foreground": 0,
+      "unset": 0
+    },
+    "started_in_background": 0,
+    "max_depth": 0,
+    "spawned_by_subagents": 0,
+    "completed": 0,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {}
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 7,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "**Analogy: a restaurant order slip**\n\nPicture a customer at a table, a waiter, and a kitchen.\n\n- The customer is the **model**. They can't enter the kitchen. They can only write on an order slip.\n- The kitchen and the waiter are **your program**. They read the slip, cook the dish, and bring it back.\n- The menu is the **tool descriptions**. The customer can only order what is listed, and the wording tells them what each dish is.\n\n**The sequence**\n- A student asks, \"Is the laser cutter free Thursday?\"\n- The model can't see the calendar, so it writes a slip: \"check_calendar: laser cutter, Thursday.\" Then it stops and waits.\n- Your program reads the slip and looks up the calendar. It hands back the result as plain text: \"Free 2–4pm.\"\n- The model reads that and writes the final answer to the student. If it needed more, it would write another slip.\n\n**The point most people miss**\n- The model never runs anything. It only writes a request in a format your program recognizes.\n- Your program decides whether to run it, and it controls what actually happens. A slip for something not on the menu can simply be refused.\n\n**CS mapping**\n- It works like a remote procedure call. The model writes the call, and your program is the runtime that executes it and returns the value.\n- The loop you already know is just this exchange repeated until the model writes an answer instead of a slip.\n\n**Where the analogy breaks**\n- A real customer knows the menu already. The model only knows a tool from its description, so a vague description leads to wrong or missing orders. This is the skill your mission asks for when you write a description for one of your tools.\n\n**Quick check:** In the makerspace assistant, who actually contacts the booking calendar, the model or your program? And what does the model receive back?",
+  "ttft_ms": 1405,
+  "type": "result",
+  "duration_ms": 14352,
+  "uuid": "ff796826-3acb-4c27-b079-f6d28626d939",
+  "ttft_stream_ms": 1147,
+  "time_to_request_ms": 109,
+  "first_content_frame_ms": 1147,
+  "queued_turn_count": 0,
+  "result_index": 0,
+  "model_usage_since_last_result": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 6,
+      "outputTokens": 1629,
+      "cacheReadInputTokens": 58638,
+      "cacheCreationInputTokens": 16352,
+      "webSearchRequests": 0,
+      "costUSD": 0.08757380000000001,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 497,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 16352,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "credential_expires_at": "2026-12-19T03:41:15.356Z"
+}

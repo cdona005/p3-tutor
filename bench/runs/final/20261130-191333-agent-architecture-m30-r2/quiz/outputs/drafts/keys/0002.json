@@ -1,0 +1,41 @@
+{
+  "id": "0002",
+  "items": [
+    {
+      "id": "q1",
+      "answer": "c",
+      "rationale": "Workflows and agents differ by who controls the flow: in a workflow, code runs predefined paths; in an agent, the model directs its own steps and tool use. Call or tool counts do not decide it. Picking a or d shows a system judged by tool or step counts (M21, M22); b shows a wrong rule about which calls count (M21).",
+      "distractors": {"a": "M21", "b": "M21", "d": "M22"}
+    },
+    {
+      "id": "q2",
+      "answer": "b",
+      "rationale": "Confirming a booking has the same four known steps every time, so code can fix them: cheap and predictable, with no model decisions about what to do next. The others are open-ended, with a number of steps that depends on what is found, which suits an agent. A wrong pick shows the belief that any multi-step task needs an agent (M21).",
+      "distractors": {"a": "M21", "c": "M21", "d": "M21"}
+    },
+    {
+      "id": "q3",
+      "answer": 80,
+      "tolerance": 0.5,
+      "rationale": "Workflow: 600 / 3 = 200 requests. Agent: 600 / 5 = 120 requests. The difference is 80. An answer of 200 or 120 stops before the subtraction. Fixed steps do not need the flexibility the extra agent calls pay for."
+    },
+    {
+      "id": "q4",
+      "answer": "d",
+      "rationale": "This is a workflow (routing): the model's label only selects between paths the program already defines, and the program runs every step. A model decision inside the system does not make the model the owner of the flow. Picking a shows the belief that any model decision makes a system an agent (M20); b shows belief in a hybrid category that dodges the question (M24).",
+      "distractors": {"a": "M20", "b": "M24"}
+    },
+    {
+      "id": "q5",
+      "answer": "c",
+      "rationale": "Routing and booking have known steps, so fixed workflows keep them cheap and predictable; only the open-ended planning needs the model to steer, so only it gets an agent. a pays agent cost for fixed tasks (M26); b inverts the split (M26); d tries to hard-code an open-ended task (M27).",
+      "distractors": {"a": "M26", "b": "M26", "d": "M27"}
+    },
+    {
+      "id": "q6",
+      "answer": "a",
+      "rationale": "When each next lookup depends on earlier results, the steps cannot be hardcoded, so the model must steer: the case for an agent, accepting higher cost and compounding errors. b treats cost as always decisive (M25); c assumes agents are simply more accurate (M23); d assumes any task can be enumerated in advance (M27).",
+      "distractors": {"b": "M25", "c": "M23", "d": "M27"}
+    }
+  ]
+}

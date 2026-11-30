@@ -1,0 +1,43 @@
+{
+  "quiz": "0001",
+  "submission": "s2",
+  "items": [
+    {
+      "id": "q1",
+      "verdict": "correct",
+      "misconception": null,
+      "feedback": "- Correct.\n- The loop (model picks an action, program runs it, result returns) is what makes an agent.\n- Prompts, memory and window size only change what a single call can do."
+    },
+    {
+      "id": "q2",
+      "verdict": "correct",
+      "misconception": null,
+      "feedback": "- Correct.\n- The model only emits a structured request (tool name plus arguments), like a function-call spec.\n- The program does the actual call."
+    },
+    {
+      "id": "q3",
+      "verdict": "wrong",
+      "misconception": "M6",
+      "feedback": "- You picked 'No change; it will eventually fix the bug'. That is wrong.\n- The agent made the same edit and got the same failure 40 times. More steps add nothing new.\n- Right answer: a step limit that ends the loop and reports back to a person. Nothing in the loop guarantees it stops; treat it like a while loop with no exit condition.\n- Misconception M6 (the loop will end on its own): tempting because every step looks like progress.\n- Read more: your agent-loop session mentioned 'a limit is reached' only briefly; no lesson covers stopping conditions in depth. Ask for one."
+    },
+    {
+      "id": "q4",
+      "verdict": "partial",
+      "misconception": "M4",
+      "feedback": "- Right: 4 (three tool requests plus one final answer).\n- Off: you wrote that the model 'runs' check_calendar, search_manuals and check_training_record. It does not.\n- Each model call outputs one tool request as text. The program runs the tool and feeds the result into the next call.\n- Why it matters: the question counts model calls, and tool runs are not model calls. Tool runs and their failures happen in your program.\n- M4 (the model runs the tools itself) is tempting because the model 'decides' to use the tool, so it looks like it does the work.\n- Read more: not taught yet. I can write a lesson on who does what in the loop."
+    },
+    {
+      "id": "q5",
+      "verdict": "correct",
+      "misconception": null,
+      "feedback": "- Correct.\n- The result goes back into the model's next input and the model is called again, so it can choose its next step or write the answer.\n- In code terms, the result is appended to the message list before the next call."
+    },
+    {
+      "id": "q6",
+      "verdict": "partial",
+      "misconception": null,
+      "feedback": "- Right: the name is part of what the model uses.\n- Missing: the model is given each tool's full description (name, what it does, parameters) and picks the one whose description fits.\n- Why it matters: a name alone can mislead. check_calendar leaves open which calendar and what date format. The description is what you write well for the makerspace tools.\n- The model never sees or runs the tool's code.\n- Read more: not taught yet. I can write a lesson on tool descriptions."
+    }
+  ],
+  "summary": "- Correct: q1, q2, q5.\n- Wrong: q3 (M6). A loop needs a stopping condition such as a step limit.\n- Partial: q4 (M4). Count right, but the program runs the tools, not the model.\n- Partial: q6. The model chooses from full tool descriptions, not just names.\n- Work on first: q4, since M4 underlies the tool-calling picture.\n- Next step: sketch the makerspace request in two columns, 'model outputs' and 'program does', for each step. Then ask for lessons on tool descriptions and stopping conditions."
+}
