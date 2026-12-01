@@ -1,0 +1,121 @@
+{
+  "duration_api_ms": 14364,
+  "stop_reason": "end_turn",
+  "session_id": "7907753d-d309-4f63-ba6c-aa5fe967f2c2",
+  "total_cost_usd": 0.1114062,
+  "usage": {
+    "input_tokens": 6,
+    "cache_creation_input_tokens": 22357,
+    "cache_read_input_tokens": 66262,
+    "output_tokens": 1534,
+    "output_tokens_details": {
+      "thinking_tokens": 301
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 22357,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 548,
+        "cache_read_input_tokens": 32802,
+        "cache_creation_input_tokens": 561,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 561
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 6,
+      "outputTokens": 1534,
+      "cacheReadInputTokens": 66262,
+      "cacheCreationInputTokens": 22357,
+      "webSearchRequests": 0,
+      "costUSD": 0.1114062,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 301,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 22357,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+    "spawned": 0,
+    "requested": {
+      "background": 0,
+      "foreground": 0,
+      "unset": 0
+    },
+    "started_in_background": 0,
+    "max_depth": 0,
+    "spawned_by_subagents": 0,
+    "completed": 0,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {}
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 8,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "Short answer: you don't convert tables one-to-one. You redesign the data around the questions your app asks, then move it.\n\n**Example.** A school app has `students`, `enrollments` and `courses` tables. Its most common screen is \"show a student and their courses\". In a relational database, that screen needs a join (SQL's way of combining rows from two tables). In a document database like MongoDB, you would store one document per student with their courses nested inside. The screen then reads one document and needs no join.\n\n**The usual steps:**\n1. List your queries first. The access patterns decide the design.\n2. For each pattern, decide whether to *embed* related data (nest it, as above) or *reference* it (store an id, like a foreign key).\n3. Accept some duplication. NoSQL trades extra storage and harder updates for fast reads.\n4. Write a script that reads the old tables, builds the new documents and loads them.\n5. Check the counts and sample records, then run both databases side by side before you switch over.\n\n**Where it gets hard.** You lose easy joins, and often multi-table transactions and strict constraints. Data that was kept in one place is now copied in several, so a change has to be made everywhere.\n\nI answered this from general knowledge and didn't cite a source. I can find one for a lesson.\n\nThis is also a step ahead of your mission. Your course and project need relational design and SQL, and migration only makes sense once you know what you're migrating *from*. Joins, including inner versus outer, are the best place to start.\n\nQuick check: in the school example, why does embedding courses inside the student document make the \"student plus courses\" screen faster?\n\nIf you'd like, I can write a lesson on ER diagrams, tables and keys, and your first SQL queries.",
+  "ttft_ms": 1245,
+  "type": "result",
+  "duration_ms": 14559,
+  "uuid": "a28da0de-1da9-457f-9198-1f880f3e7892",
+  "ttft_stream_ms": 1199,
+  "time_to_request_ms": 164,
+  "first_content_frame_ms": 1199,
+  "queued_turn_count": 0,
+  "result_index": 0,
+  "model_usage_since_last_result": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 6,
+      "outputTokens": 1534,
+      "cacheReadInputTokens": 66262,
+      "cacheCreationInputTokens": 22357,
+      "webSearchRequests": 0,
+      "costUSD": 0.1114062,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 301,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 22357,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "credential_expires_at": "2026-12-19T03:41:15.356Z",
+  "written_at": "2026-11-30T23:51:16.453Z"
+}

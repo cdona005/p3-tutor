@@ -1,0 +1,522 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="p3-minutes" content="30">
+  <meta name="p3-objective" content="O2">
+  <title>Your first SQL queries: SELECT, FROM, WHERE and the four JOINs</title>
+  <style>
+    :root {
+      --bg: #fffdf8; --text: #1f1d1a; --muted: #6b665e; --rule: #e4dfd4;
+      --accent: #9a4517; --accent-soft: #f7ede4; --warn: #8c2f39; --warn-soft: #f9eaec;
+      --ok: #2f6b3a; --ok-soft: #e7f2e9; --code-bg: #f3efe6;
+      --serif: Charter, "Bitstream Charter", "Iowan Old Style", "Sitka Text", Cambria, Georgia, serif;
+      --sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      --mono: ui-monospace, "Cascadia Code", "SF Mono", Menlo, Consolas, monospace;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #171614; --text: #e9e5dc; --muted: #a49e93; --rule: #36332e;
+        --accent: #eaa77a; --accent-soft: #2c231d; --warn: #f0a3ac; --warn-soft: #2f1f22;
+        --ok: #9fd3a8; --ok-soft: #1c2a1f; --code-bg: #23211e;
+      }
+    }
+    * { box-sizing: border-box; }
+    html { font-size: 19px; -webkit-text-size-adjust: 100%; }
+    body { margin: 0; background: var(--bg); color: var(--text); font-family: var(--serif); line-height: 1.6; }
+    main { max-width: 40rem; margin: 0 auto; padding: 3rem 1.25rem 4rem; }
+    p, li { hyphens: auto; }
+    a { color: var(--accent); text-decoration-thickness: 1px; text-underline-offset: 2px; }
+    h1, h2, h3 { line-height: 1.25; font-weight: 600; }
+    h1 { font-size: 2.1rem; margin: 0.25rem 0 1rem; }
+    h2 { font-size: 1.45rem; margin: 3rem 0 0.75rem; }
+    h3 { font-size: 1.1rem; margin: 2rem 0 0.5rem; }
+    .kicker, .label, .meta, .section-time, figcaption, summary, th, nav.toc, footer.closing { font-family: var(--sans); }
+    .kicker { font-size: 0.78rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
+    .lead { font-size: 1.15rem; }
+    .meta { display: flex; flex-wrap: wrap; gap: 0.5rem 1.25rem; font-size: 0.85rem; color: var(--muted);
+            border-top: 1px solid var(--rule); border-bottom: 1px solid var(--rule); padding: 0.5rem 0; margin: 1.5rem 0; }
+    nav.toc { font-size: 0.9rem; margin: 1.5rem 0 2rem; }
+    nav.toc ol { padding-left: 1.2rem; margin: 0.4rem 0 0; }
+    .section-time { font-size: 0.8rem; font-weight: 400; color: var(--muted); margin-left: 0.4rem; white-space: nowrap; }
+    dfn { font-style: normal; font-weight: 600; }
+    aside.note { font-size: 0.9rem; color: var(--muted); border-left: 2px solid var(--rule); padding-left: 1rem; margin: 1.25rem 0; }
+    .box { border-radius: 6px; padding: 1rem 1.25rem; margin: 1.75rem 0; }
+    .box > :first-child { margin-top: 0; }
+    .box > :last-child { margin-bottom: 0; }
+    .label { display: block; font-size: 0.72rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; margin-bottom: 0.4rem; }
+    .mission { background: var(--accent-soft); }
+    .mission .label { color: var(--accent); }
+    .misconception { background: var(--warn-soft); border-left: 4px solid var(--warn); }
+    .misconception .label { color: var(--warn); }
+    .worked { border: 1px solid var(--rule); }
+    .worked ol { padding-left: 1.3rem; }
+    .summary { border: 1px solid var(--rule); }
+    figure { margin: 2rem 0; }
+    figure svg { display: block; width: 100%; height: auto; }
+    figcaption { font-size: 0.85rem; color: var(--muted); margin-top: 0.5rem; }
+    table { width: 100%; border-collapse: collapse; font-size: 0.92rem; margin: 1.5rem 0; }
+    th, td { text-align: left; vertical-align: top; padding: 0.45rem 0.6rem; border-bottom: 1px solid var(--rule); }
+    th { font-size: 0.78rem; letter-spacing: 0.05em; text-transform: uppercase; color: var(--muted); }
+    code, pre { font-family: var(--mono); font-size: 0.85em; background: var(--code-bg); border-radius: 4px; }
+    code { padding: 0.1em 0.3em; }
+    pre { padding: 1rem; overflow-x: auto; line-height: 1.45; }
+    pre code { padding: 0; background: none; font-size: 1em; }
+    .check { border: 1px solid var(--rule); border-radius: 6px; padding: 1rem 1.25rem; margin: 1.75rem 0; }
+    .check .label { color: var(--accent); }
+    .check p { margin: 0.25rem 0; }
+    .choices { list-style: none; padding: 0; margin: 0.75rem 0 0; display: grid; gap: 0.5rem; }
+    .choices button { width: 100%; text-align: left; font: inherit; font-size: 0.95rem; color: inherit; background: transparent;
+                      border: 1px solid var(--rule); border-radius: 6px; padding: 0.55rem 0.8rem; cursor: pointer; }
+    .choices button:hover { border-color: var(--accent); }
+    .choices button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+    .choices button.right { border-color: var(--ok); background: var(--ok-soft); }
+    .choices button.wrong { border-color: var(--warn); background: var(--warn-soft); }
+    .feedback { font-size: 0.95rem; margin: 0.6rem 0 0; }
+    .feedback:empty { margin: 0; }
+    details { margin-top: 0.75rem; }
+    summary { font-size: 0.85rem; color: var(--accent); cursor: pointer; }
+    details > :not(summary) { margin: 0.5rem 0 0; }
+    .go-further li { margin-bottom: 0.6rem; }
+    footer.closing { margin-top: 3rem; padding-top: 1rem; border-top: 1px solid var(--rule); font-size: 0.9rem; color: var(--muted); }
+    @media (max-width: 32rem) { html { font-size: 17px; } h1 { font-size: 1.75rem; } main { padding-top: 2rem; } }
+    @media print {
+      :root { --bg: #fff; --text: #000; --muted: #444; --rule: #ccc; --accent: #000; --accent-soft: #f2f2f2;
+              --warn: #000; --warn-soft: #f2f2f2; --ok: #000; --ok-soft: #fff; --code-bg: #f2f2f2; }
+      html { font-size: 11.5pt; }
+      main { max-width: none; padding: 0; }
+      nav.toc { display: none; }
+      a[href^="http"]::after { content: " (" attr(href) ")"; font-size: 0.8em; word-break: break-all; }
+      .box, .check, figure, table, pre { break-inside: avoid; }
+    }
+  </style>
+</head>
+<body>
+<main>
+
+  <header>
+    <div class="kicker">Lesson 1 &middot; 30 minutes</div>
+    <h1>Your first SQL queries: SELECT, FROM, WHERE and the four JOINs</h1>
+    <p class="lead">By the end of this lesson you can write a query that pulls chosen columns and rows from one table, combine two tables with a JOIN, and say which of INNER, LEFT, RIGHT or FULL JOIN a question needs.</p>
+    <div class="meta">
+      <span>Objective O2: write basic SQL queries and understand the types of JOIN</span>
+      <span>About 30 minutes</span>
+      <span>Builds on your first session: tables, rows, primary and foreign keys</span>
+    </div>
+    <div class="box mission">
+      <span class="label">Why this matters for you</span>
+      <p>Your mission is to extract data from your course-project database and to know when to use an inner or an outer join. This lesson is exactly that skill. A good schema stores data across several tables; a JOIN is how you put it back together.</p>
+    </div>
+  </header>
+
+  <nav class="toc" aria-label="In this lesson">
+    <strong>In this lesson</strong>
+    <ol>
+      <li><a href="#warm-up">Warm-up</a></li>
+      <li><a href="#select-from">SELECT and FROM: choosing columns</a></li>
+      <li><a href="#where">WHERE: choosing rows</a></li>
+      <li><a href="#inner">JOIN: combining two tables</a></li>
+      <li><a href="#outer">LEFT, RIGHT and FULL joins</a></li>
+      <li><a href="#practice">Worked example and practice</a></li>
+      <li><a href="#summary">Summary</a></li>
+      <li><a href="#further">Go further</a></li>
+    </ol>
+  </nav>
+
+  <section id="warm-up">
+    <h2>Warm-up <span class="section-time">2 min</span></h2>
+    <div class="check">
+      <span class="label">Recall</span>
+      <p>From your first session: what is the difference between a primary key and a foreign key? Answer from memory, in one sentence, before you open the answer.</p>
+      <details>
+        <summary>Check your answer</summary>
+        <p>A primary key uniquely identifies each row in its own table. A foreign key is a column that holds the primary key value of a row in another table, which links the two. Today this matters a lot: a JOIN almost always matches a foreign key in one table to a primary key in another.</p>
+      </details>
+    </div>
+  </section>
+
+  <section id="select-from">
+    <h2>SELECT and FROM: choosing columns <span class="section-time">5 min</span></h2>
+    <p>We will use one small example for the whole lesson: a coffee shop that keeps its data in two tables. Here is the first one, <code>customers</code>. Each row is one customer.</p>
+
+    <table>
+      <caption class="label" style="text-align:left">customers</caption>
+      <thead><tr><th>id</th><th>name</th><th>city</th></tr></thead>
+      <tbody>
+        <tr><td>1</td><td>Ana</td><td>Austin</td></tr>
+        <tr><td>2</td><td>Ben</td><td>Boston</td></tr>
+        <tr><td>3</td><td>Cara</td><td>Austin</td></tr>
+        <tr><td>4</td><td>Dev</td><td>Denver</td></tr>
+      </tbody>
+    </table>
+
+    <p>Suppose you want only the names. You ask for them like this:</p>
+    <pre><code>SELECT name
+FROM customers;</code></pre>
+    <p>The result is a new table with one column and four rows: Ana, Ben, Cara, Dev.</p>
+    <p>That is the whole idea. <dfn>SQL</dfn> (Structured Query Language) is the language you use to ask a database for data. A <dfn>query</dfn> is one such request. Two clauses (a <dfn>clause</dfn> is one labelled part of a statement) do the basic work:</p>
+    <ul>
+      <li><code>FROM</code> names the table to read.</li>
+      <li><code>SELECT</code> lists the columns you want in the result.</li>
+    </ul>
+    <p>Notice the order. You <em>write</em> SELECT first, but the database <em>thinks</em> about FROM first: it picks the table, then picks columns from it. The PostgreSQL tutorial introduces queries in the same shape: <code>SELECT</code> followed by a column list, then <code>FROM</code> a table (<a href="https://www.postgresql.org/docs/18/tutorial-join.html">PostgreSQL tutorial, section 2.6</a>).</p>
+
+    <h3>More than one column, or all of them</h3>
+    <p>Separate columns with commas. A star means "every column":</p>
+    <pre><code>SELECT name, city FROM customers;
+SELECT * FROM customers;</code></pre>
+    <p><code>SELECT *</code> is fine for exploring. In real work, name the columns you need: the result is easier to read and does not break if someone adds a column later.</p>
+
+    <aside class="note">SQL keywords are not case sensitive, so <code>select</code> works too. Writing keywords in capitals and each clause on its own line is a habit that makes queries easy to read. The semicolon ends the statement.</aside>
+
+    <div class="check" data-check>
+      <span class="label">Check yourself</span>
+      <p>You want each customer's city, and nothing else. Which query does that?</p>
+      <ul class="choices">
+        <li><button type="button" data-correct="false" data-why="This reads the city column but from a table called city. FROM must name a table, not a column.">SELECT customers FROM city;</button></li>
+        <li><button type="button" data-correct="false" data-why="The star returns every column (id, name and city), so you would get more than the city.">SELECT * FROM customers;</button></li>
+        <li><button type="button" data-correct="true" data-why="SELECT names the one column you want, and FROM names the table that holds it.">SELECT city FROM customers;</button></li>
+      </ul>
+      <p class="feedback" aria-live="polite"></p>
+      <details>
+        <summary>Show the answer</summary>
+        <p><code>SELECT city FROM customers;</code> is right: SELECT lists the column, FROM names the table. Swapping them, or using the star, gives the wrong shape of result.</p>
+      </details>
+    </div>
+  </section>
+
+  <section id="where">
+    <h2>WHERE: choosing rows <span class="section-time">4 min</span></h2>
+    <p>SELECT chooses columns. To choose <em>rows</em>, add a <code>WHERE</code> clause. It holds a <dfn>condition</dfn>, a test that is true or false for each row. Only rows where it is true stay in the result.</p>
+    <pre><code>SELECT name
+FROM customers
+WHERE city = 'Austin';</code></pre>
+    <p>The result is Ana and Cara. The database reads <code>customers</code>, throws away every row whose city is not Austin, and only then picks the name column.</p>
+
+    <p>Three details trip beginners up:</p>
+    <ul>
+      <li>Text goes in <strong>single quotes</strong>: <code>'Austin'</code>. Numbers do not: <code>WHERE id = 3</code>.</li>
+      <li>A single <code>=</code> means "is equal to" in SQL. It is not an assignment as in Java or Python.</li>
+      <li>You can combine conditions with <code>AND</code>, <code>OR</code> and <code>NOT</code>, and compare with <code>&lt;</code>, <code>&gt;</code>, <code>&lt;=</code>, <code>&gt;=</code> and <code>&lt;&gt;</code> (not equal).</li>
+    </ul>
+
+    <p>Now the second table, <code>orders</code>. Each order records which customer placed it in the column <code>customer_id</code>. That column is a <strong>foreign key</strong> pointing at <code>customers.id</code>.</p>
+
+    <table>
+      <caption class="label" style="text-align:left">orders</caption>
+      <thead><tr><th>id</th><th>customer_id</th><th>item</th><th>price</th></tr></thead>
+      <tbody>
+        <tr><td>101</td><td>1</td><td>latte</td><td>4</td></tr>
+        <tr><td>102</td><td>1</td><td>bagel</td><td>3</td></tr>
+        <tr><td>103</td><td>2</td><td>tea</td><td>3</td></tr>
+        <tr><td>104</td><td><em>NULL</em></td><td>cookie</td><td>2</td></tr>
+      </tbody>
+    </table>
+    <p>Look at order 104. Its <code>customer_id</code> is <dfn>NULL</dfn>, which means "no value". Maybe it was a walk-up sale with no account. Also look at Cara and Dev: they have no orders at all. These two oddities are what make the join types differ later, so keep them in mind.</p>
+
+    <div class="box misconception">
+      <span class="label">A common mix-up</span>
+      <p>It is tempting to test for missing values with <code>= NULL</code>, because that is how <code>== null</code> works in Java. In SQL it never matches anything: NULL means "unknown", and nothing is equal to an unknown. Write <code>WHERE customer_id IS NULL</code> instead. On the orders table that returns order 104; <code>WHERE customer_id = NULL</code> returns no rows at all.</p>
+    </div>
+
+    <div class="check" data-check>
+      <span class="label">Check yourself</span>
+      <p>Which query returns the items that cost more than 2 in the orders table?</p>
+      <ul class="choices">
+        <li><button type="button" data-correct="true" data-why="The condition price &gt; 2 is true for the latte, bagel and tea rows, so the item column of those three comes back.">SELECT item FROM orders WHERE price &gt; 2;</button></li>
+        <li><button type="button" data-correct="false" data-why="Putting the number in quotes makes it text, and this also returns the price column rather than the item names.">SELECT price FROM orders WHERE price &gt; '2';</button></li>
+        <li><button type="button" data-correct="false" data-why="The condition belongs in WHERE, and a bare SELECT item price list would also need a comma between the columns.">SELECT item, price WHERE orders &gt; 2;</button></li>
+      </ul>
+      <p class="feedback" aria-live="polite"></p>
+      <details>
+        <summary>Show the answer</summary>
+        <p>The first one. SELECT picks the item column, FROM picks the orders table, and WHERE keeps only rows where price is above 2: latte, bagel and tea.</p>
+      </details>
+    </div>
+  </section>
+
+  <section id="inner">
+    <h2>JOIN: combining two tables <span class="section-time">6 min</span></h2>
+    <p>Here is a question neither table can answer alone: <em>what did each customer buy?</em> The names are in <code>customers</code> and the items are in <code>orders</code>. Why are they separate? Because storing the customer's name and city again on every order would repeat data, and a repeated value can get out of step. So a good design splits them and links them with a key. A <dfn>JOIN</dfn> puts the pieces back together for one query.</p>
+
+    <pre><code>SELECT customers.name, orders.item
+FROM customers
+INNER JOIN orders
+  ON orders.customer_id = customers.id;</code></pre>
+
+    <p>Read it in plain words: "Take customers. Join each one to the orders whose <code>customer_id</code> equals the customer's <code>id</code>. Show the name and item." The result:</p>
+    <table>
+      <thead><tr><th>name</th><th>item</th></tr></thead>
+      <tbody>
+        <tr><td>Ana</td><td>latte</td></tr>
+        <tr><td>Ana</td><td>bagel</td></tr>
+        <tr><td>Ben</td><td>tea</td></tr>
+      </tbody>
+    </table>
+
+    <p>Three pieces to learn:</p>
+    <ul>
+      <li><code>INNER JOIN orders</code> names the second table.</li>
+      <li><code>ON ...</code> is the <dfn>join condition</dfn>: the rule for which rows of the two tables pair up. It is nearly always <em>foreign key = primary key</em>.</li>
+      <li><code>customers.name</code> is a <dfn>qualified</dfn> column name: table, dot, column. Both tables have a column called <code>id</code>, so a bare <code>id</code> would be ambiguous. The PostgreSQL tutorial recommends qualifying column names in join queries for this reason (<a href="https://www.postgresql.org/docs/18/tutorial-join.html">PostgreSQL tutorial, section 2.6</a>).</li>
+    </ul>
+
+    <figure>
+      <svg viewBox="0 0 640 300" role="img" aria-labelledby="fig1-title">
+        <title id="fig1-title">Rows of customers on the left and orders on the right, joined by lines where customer_id equals id</title>
+        <g fill="none" stroke="currentColor" stroke-width="1.5">
+          <rect x="20" y="30" width="190" height="40" rx="6"/>
+          <rect x="20" y="85" width="190" height="40" rx="6"/>
+          <rect x="20" y="140" width="190" height="40" rx="6"/>
+          <rect x="20" y="195" width="190" height="40" rx="6"/>
+          <rect x="430" y="30" width="190" height="40" rx="6"/>
+          <rect x="430" y="85" width="190" height="40" rx="6"/>
+          <rect x="430" y="140" width="190" height="40" rx="6"/>
+          <rect x="430" y="195" width="190" height="40" rx="6"/>
+          <g style="stroke: var(--accent)" stroke-width="2">
+            <line x1="210" y1="50" x2="430" y2="50"/>
+            <line x1="210" y1="50" x2="430" y2="105"/>
+            <line x1="210" y1="105" x2="430" y2="160"/>
+          </g>
+        </g>
+        <g fill="currentColor" font-family="system-ui, sans-serif" font-size="18" text-anchor="middle">
+          <text x="115" y="56">1 Ana</text>
+          <text x="115" y="111">2 Ben</text>
+          <text x="115" y="166" style="fill: var(--muted)">3 Cara</text>
+          <text x="115" y="221" style="fill: var(--muted)">4 Dev</text>
+          <text x="525" y="56">101 latte (cust 1)</text>
+          <text x="525" y="111">102 bagel (cust 1)</text>
+          <text x="525" y="166">103 tea (cust 2)</text>
+          <text x="525" y="221" style="fill: var(--muted)">104 cookie (NULL)</text>
+          <text x="115" y="20">customers</text>
+          <text x="525" y="20">orders</text>
+          <text x="320" y="275" style="fill: var(--accent)">three matches: that is the INNER JOIN result</text>
+        </g>
+      </svg>
+      <figcaption>Figure 1. Each line is a pair of rows where <code>orders.customer_id = customers.id</code>. Cara, Dev and order 104 (grey) have no line. An INNER JOIN keeps only the lines.</figcaption>
+    </figure>
+
+    <p>That is the key behaviour. An <dfn>inner join</dfn> returns only the rows that have a match on both sides. Cara and Dev vanish because they have no orders. The cookie vanishes because it has no customer. If a row matches several rows on the other side, it appears once per match: Ana appears twice (<a href="https://www.datacamp.com/tutorial/introduction-to-sql-joins">DataCamp: introduction to SQL joins</a>).</p>
+
+    <aside class="note">You can write plain <code>JOIN</code> instead of <code>INNER JOIN</code>; they mean the same thing. Writing INNER makes your intention obvious to the next reader, so this lesson keeps it.</aside>
+
+    <h3>Combine JOIN with WHERE</h3>
+    <p>The clauses stack. The database joins first, then WHERE filters the joined rows:</p>
+    <pre><code>SELECT customers.name, orders.item
+FROM customers
+INNER JOIN orders
+  ON orders.customer_id = customers.id
+WHERE orders.price &gt;= 4;</code></pre>
+    <p>The result is one row: Ana, latte.</p>
+
+    <div class="check" data-check>
+      <span class="label">Check yourself</span>
+      <p>Using the INNER JOIN above, how many rows come back if you remove the WHERE clause and select every pairing?</p>
+      <ul class="choices">
+        <li><button type="button" data-correct="false" data-why="Four is the number of customers, and also the number of orders. An inner join counts matching pairs, not rows of either table.">Four rows</button></li>
+        <li><button type="button" data-correct="false" data-why="Eight would be every customer paired with every order. The ON condition keeps only the pairs that match.">Eight rows</button></li>
+        <li><button type="button" data-correct="true" data-why="Ana matches two orders and Ben matches one. Cara, Dev and the cookie have no partner, so three pairs remain.">Three rows</button></li>
+      </ul>
+      <p class="feedback" aria-live="polite"></p>
+      <details>
+        <summary>Show the answer</summary>
+        <p>Three rows: Ana with latte, Ana with bagel, Ben with tea. Count the lines in Figure 1.</p>
+      </details>
+    </div>
+  </section>
+
+  <section id="outer">
+    <h2>LEFT, RIGHT and FULL joins <span class="section-time">7 min</span></h2>
+    <p>Sometimes the unmatched rows are exactly what you want. "Which customers have <em>never</em> ordered?" cannot be answered by an inner join, because it throws those customers away. This is why outer joins exist.</p>
+    <p>An <dfn>outer join</dfn> keeps the rows that have no match, and fills the missing side with NULL. There are three kinds, and the difference is which side is protected. In a join, the table written <em>before</em> the word JOIN is the <dfn>left table</dfn>; the one after is the <dfn>right table</dfn>.</p>
+
+    <h3>LEFT JOIN: keep every row of the left table</h3>
+    <pre><code>SELECT customers.name, orders.item
+FROM customers
+LEFT JOIN orders
+  ON orders.customer_id = customers.id;</code></pre>
+    <table>
+      <thead><tr><th>name</th><th>item</th></tr></thead>
+      <tbody>
+        <tr><td>Ana</td><td>latte</td></tr>
+        <tr><td>Ana</td><td>bagel</td></tr>
+        <tr><td>Ben</td><td>tea</td></tr>
+        <tr><td>Cara</td><td><em>NULL</em></td></tr>
+        <tr><td>Dev</td><td><em>NULL</em></td></tr>
+      </tbody>
+    </table>
+    <p>Every customer appears. Cara and Dev have no order, so the right-hand column is NULL. The PostgreSQL tutorial describes exactly this: the join keeps the left table's row and substitutes empty (null) values for the right table's columns (<a href="https://www.postgresql.org/docs/18/tutorial-join.html">PostgreSQL tutorial, section 2.6</a>). The cookie is still missing, because it belongs to the right table and the right table is not protected.</p>
+
+    <h3>RIGHT JOIN: keep every row of the right table</h3>
+    <p>This is the mirror image. Change <code>LEFT</code> to <code>RIGHT</code> in the query above and you get Ana/latte, Ana/bagel, Ben/tea and <em>NULL</em>/cookie: every order appears, and the unmatched one gets a NULL name. Cara and Dev disappear this time.</p>
+
+    <h3>FULL JOIN: keep every row of both</h3>
+    <p><code>FULL JOIN</code> (also written <code>FULL OUTER JOIN</code>) keeps the unmatched rows from both sides: the three matches, plus Cara and Dev with NULL items, plus the cookie with a NULL name. That is six rows.</p>
+
+    <figure>
+      <svg viewBox="0 0 640 330" role="img" aria-labelledby="fig2-title">
+        <title id="fig2-title">Four overlapping-circle diagrams showing which part of the left and right tables each join keeps</title>
+        <defs>
+          <clipPath id="fig2-clip-a"><circle cx="85" cy="85" r="55"/></clipPath>
+          <clipPath id="fig2-clip-b"><circle cx="135" cy="85" r="55"/></clipPath>
+        </defs>
+        <g stroke="currentColor" stroke-width="1.5" fill="none">
+          <!-- INNER: overlap only -->
+          <g transform="translate(40,10)">
+            <circle cx="85" cy="85" r="55"/><circle cx="135" cy="85" r="55"/>
+            <g clip-path="url(#fig2-clip-a)"><circle cx="135" cy="85" r="55" style="fill: var(--accent); fill-opacity: 0.6" stroke="none"/></g>
+          </g>
+          <!-- LEFT: left circle all -->
+          <g transform="translate(380,10)">
+            <circle cx="85" cy="85" r="55" style="fill: var(--accent); fill-opacity: 0.6"/>
+            <circle cx="135" cy="85" r="55"/>
+            <g clip-path="url(#fig2-clip-a)"><circle cx="135" cy="85" r="55" style="fill: var(--accent); fill-opacity: 0.6" stroke="none"/></g>
+          </g>
+          <!-- RIGHT -->
+          <g transform="translate(40,175)">
+            <circle cx="85" cy="85" r="55"/>
+            <circle cx="135" cy="85" r="55" style="fill: var(--accent); fill-opacity: 0.6"/>
+            <g clip-path="url(#fig2-clip-a)"><circle cx="135" cy="85" r="55" style="fill: var(--accent); fill-opacity: 0.6" stroke="none"/></g>
+          </g>
+          <!-- FULL -->
+          <g transform="translate(380,175)">
+            <circle cx="85" cy="85" r="55" style="fill: var(--accent); fill-opacity: 0.6"/>
+            <circle cx="135" cy="85" r="55" style="fill: var(--accent); fill-opacity: 0.6"/>
+          </g>
+        </g>
+        <g fill="currentColor" font-family="system-ui, sans-serif" font-size="18" text-anchor="middle">
+          <text x="165" y="22">INNER JOIN: matches only</text>
+          <text x="505" y="22">LEFT JOIN: all of left</text>
+          <text x="165" y="187">RIGHT JOIN: all of right</text>
+          <text x="505" y="187">FULL JOIN: everything</text>
+          <text x="105" y="100">left</text><text x="205" y="100">right</text>
+          <text x="445" y="100">left</text><text x="545" y="100">right</text>
+          <text x="105" y="265">left</text><text x="205" y="265">right</text>
+          <text x="445" y="265">left</text><text x="545" y="265">right</text>
+        </g>
+      </svg>
+      <figcaption>Figure 2. The left circle is the left table, the right circle is the right table, and the overlap is the matching rows. Shaded is what each join returns. Treat it as a memory aid: it shows <em>which rows</em> survive, not how they are paired.</figcaption>
+    </figure>
+
+    <table>
+      <thead><tr><th>Join</th><th>Keeps</th><th>Rows on the coffee shop data</th></tr></thead>
+      <tbody>
+        <tr><td>INNER</td><td>matches only</td><td>3</td></tr>
+        <tr><td>LEFT</td><td>matches + unmatched left rows</td><td>5</td></tr>
+        <tr><td>RIGHT</td><td>matches + unmatched right rows</td><td>4</td></tr>
+        <tr><td>FULL</td><td>matches + unmatched rows from both</td><td>6</td></tr>
+      </tbody>
+    </table>
+
+    <aside class="note">Not every database supports every type. For example, SQLite historically lacked RIGHT and FULL joins and MySQL has no FULL JOIN, so people combine a LEFT and a RIGHT join with <code>UNION</code>, as <a href="https://www.baeldung.com/sql/join-types">Baeldung's guide to join types</a> and similar tutorials mention. Check your own database's documentation. In practice, LEFT JOIN covers nearly every need: instead of a RIGHT JOIN you can swap the table order.</aside>
+
+    <h3>Finding the rows with no match</h3>
+    <p>A very useful pattern: do a LEFT JOIN, then keep only the rows where the right side came back NULL.</p>
+    <pre><code>SELECT customers.name
+FROM customers
+LEFT JOIN orders
+  ON orders.customer_id = customers.id
+WHERE orders.id IS NULL;</code></pre>
+    <p>The result is Cara and Dev, the customers who have never ordered. We test <code>orders.id</code>, the other table's primary key, because a real order can never have a NULL id, so a NULL there can only mean "no match".</p>
+
+    <div class="box misconception">
+      <span class="label">A common mix-up</span>
+      <p>It is tempting to think that LEFT versus RIGHT is about which table is "more important" or listed first in the schema. It is only about the order you write them in this one query. <code>customers LEFT JOIN orders</code> and <code>orders RIGHT JOIN customers</code> return the same rows. If you swap the tables and keep the word LEFT, you protect the other table and get a different answer: <code>orders LEFT JOIN customers</code> keeps all four orders, including the cookie.</p>
+    </div>
+
+    <div class="check" data-check>
+      <span class="label">Check yourself</span>
+      <p>The query is <code>orders LEFT JOIN customers ON orders.customer_id = customers.id</code>. How many rows come back?</p>
+      <ul class="choices">
+        <li><button type="button" data-correct="false" data-why="Three is the inner join count. The word LEFT keeps unmatched rows of the left table, so there are more than three.">Three rows</button></li>
+        <li><button type="button" data-correct="false" data-why="Five is the answer when customers is on the left. Here orders is on the left, and orders has only four rows.">Five rows</button></li>
+        <li><button type="button" data-correct="true" data-why="Orders is the left table, so all four orders survive. The cookie gets a NULL customer. Each order matches at most one customer, so nothing is duplicated.">Four rows</button></li>
+      </ul>
+      <p class="feedback" aria-live="polite"></p>
+      <details>
+        <summary>Show the answer</summary>
+        <p>Four. The left table is whichever you write first, here orders, and every one of its rows is kept.</p>
+      </details>
+    </div>
+  </section>
+
+  <section id="practice">
+    <h2>Worked example and practice <span class="section-time">4 min</span></h2>
+    <div class="box worked">
+      <span class="label">Worked example</span>
+      <p>Question: <em>list every order's item together with the customer's name, including orders with no customer.</em></p>
+      <ol>
+        <li><strong>Find the tables.</strong> Items are in <code>orders</code>, names are in <code>customers</code>, so we need a JOIN.</li>
+        <li><strong>Find the link.</strong> <code>orders.customer_id</code> is the foreign key to <code>customers.id</code>. That is the ON condition.</li>
+        <li><strong>Pick the join type.</strong> "Including orders with no customer" means unmatched <em>orders</em> must stay. If orders is the left table, that is a LEFT JOIN.</li>
+        <li><strong>Write it.</strong>
+<pre><code>SELECT orders.item, customers.name
+FROM orders
+LEFT JOIN customers
+  ON orders.customer_id = customers.id;</code></pre></li>
+        <li><strong>Predict the result before running it.</strong> Four rows: latte/Ana, bagel/Ana, tea/Ben, cookie/NULL.</li>
+      </ol>
+    </div>
+    <div class="check">
+      <span class="label">Your turn</span>
+      <p>Question: <em>list the name of every customer in Austin together with the items they ordered, but keep Austin customers who ordered nothing.</em> Step 1 is done for you: the tables are <code>customers</code> and <code>orders</code>, linked by <code>orders.customer_id = customers.id</code>. Do the rest: the join type, the query, and the rows you expect.</p>
+      <details>
+        <summary>Show a solution</summary>
+        <p><strong>Join type:</strong> customers who ordered nothing must stay, so protect <code>customers</code>: put it on the left and use LEFT JOIN.</p>
+<pre><code>SELECT customers.name, orders.item
+FROM customers
+LEFT JOIN orders
+  ON orders.customer_id = customers.id
+WHERE customers.city = 'Austin';</code></pre>
+        <p><strong>Expected rows:</strong> Ana/latte, Ana/bagel, Cara/NULL. Ben (Boston) and Dev (Denver) are removed by WHERE, which filters after the join.</p>
+      </details>
+    </div>
+  </section>
+
+  <section id="summary">
+    <h2>Summary <span class="section-time">2 min</span></h2>
+    <div class="box summary">
+      <ul>
+        <li><code>SELECT</code> picks columns, <code>FROM</code> names the table, <code>WHERE</code> keeps the rows whose condition is true.</li>
+        <li>A JOIN pairs rows of two tables using an <code>ON</code> condition, usually foreign key = primary key.</li>
+        <li>INNER keeps matches only. LEFT keeps all left rows, RIGHT keeps all right rows, FULL keeps both, filling gaps with NULL.</li>
+        <li>To find rows with no match, LEFT JOIN and then test the other table's key with <code>IS NULL</code>.</li>
+      </ul>
+      <p><strong>Say it in your own words:</strong> without looking, explain to an imaginary teammate why Cara disappears in an inner join but stays in a left join, and what you would write to list only customers with no orders.</p>
+    </div>
+    <p>Next lesson idea: sorting and summarising results (<code>ORDER BY</code>, <code>GROUP BY</code> and counting), which builds directly on the joins you just learned.</p>
+  </section>
+
+  <section id="further" class="go-further">
+    <h2>Go further</h2>
+    <p><strong>Read next:</strong> <a href="https://www.postgresql.org/docs/18/tutorial-join.html">PostgreSQL documentation, tutorial section 2.6, "Joins Between Tables"</a>. It is the official documentation of a real database, short, and it covers inner joins, left outer joins and self joins with worked examples.</p>
+    <ul>
+      <li><a href="https://www.datacamp.com/tutorial/introduction-to-sql-joins">DataCamp: Introduction to SQL joins</a>: the join types with more examples.</li>
+      <li><a href="https://www.baeldung.com/sql/join-types">Baeldung: SQL join types</a>: syntax for each type and notes on database support.</li>
+    </ul>
+    <p><strong>Test it with others:</strong> the beginner-friendly subreddit r/learnSQL is a place to post a query you are stuck on. Search for it on Reddit; look at its rules first and always show what you tried.</p>
+  </section>
+
+  <footer class="closing">
+    <p>Anything unclear? Ask me in the chat; I can explain any part again, another way, or go deeper.</p>
+    <p>A short quiz on this lesson is ready (quiz 0002): ask me for it when you want to check what stuck.</p>
+  </footer>
+
+</main>
+<script>
+  document.querySelectorAll("[data-check]").forEach(function (box) {
+    var buttons = box.querySelectorAll("button[data-correct]");
+    var out = box.querySelector(".feedback");
+    buttons.forEach(function (button) {
+      button.addEventListener("click", function () {
+        buttons.forEach(function (b) { b.classList.remove("right", "wrong"); });
+        var right = button.getAttribute("data-correct") === "true";
+        button.classList.add(right ? "right" : "wrong");
+        if (out) { out.textContent = (right ? "Yes. " : "Not quite. ") + (button.getAttribute("data-why") || ""); }
+      });
+    });
+  });
+</script>
+</body>
+</html>

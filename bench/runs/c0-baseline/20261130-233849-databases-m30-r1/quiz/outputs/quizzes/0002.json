@@ -1,0 +1,68 @@
+{
+  "id": "0002",
+  "objective": "O3",
+  "title": "Entity-Relationship Diagrams: Parts, Attributes, and Building One from a Schema",
+  "items": [
+    {
+      "id": "q1",
+      "type": "mcq",
+      "objective": "O3",
+      "stem": "In a Chen-notation ER diagram, what does a rectangle represent?",
+      "options": [
+        {"id": "a", "text": "A property of a thing, such as a name"},
+        {"id": "b", "text": "A type of thing, such as Student"},
+        {"id": "c", "text": "A link between things, such as Enrolls"},
+        {"id": "d", "text": "A limit on how many things link"}
+      ]
+    },
+    {
+      "id": "q2",
+      "type": "mcq",
+      "objective": "O3",
+      "stem": "In a Chen-notation ER diagram, the Student entity has attributes StudentID, Name and Phone. StudentID uniquely identifies each student. How is StudentID drawn?",
+      "options": [
+        {"id": "a", "text": "As an oval with a double outline"},
+        {"id": "b", "text": "As an oval with a dashed outline"},
+        {"id": "c", "text": "As an oval with its name underlined"},
+        {"id": "d", "text": "As a diamond joined to Student"}
+      ]
+    },
+    {
+      "id": "q3",
+      "type": "mcq",
+      "objective": "O3",
+      "stem": "A Person entity stores BirthDate and also Age, where Age can always be calculated from BirthDate and today's date. What kind of attribute is Age?",
+      "options": [
+        {"id": "a", "text": "A derived attribute"},
+        {"id": "b", "text": "A composite attribute"},
+        {"id": "c", "text": "A multivalued attribute"},
+        {"id": "d", "text": "A key attribute"}
+      ]
+    },
+    {
+      "id": "q4",
+      "type": "short",
+      "objective": "O3",
+      "stem": "A schema has Department(DeptID PK, Name) and Employee(EmpID PK, Name, DeptID FK referencing Department). Each employee works in exactly one department, and a department can have many employees. What is the cardinality of the relationship between Department and Employee in the ER diagram (for example 1:1)?"
+    },
+    {
+      "id": "q5",
+      "type": "numeric",
+      "objective": "O3",
+      "stem": "A schema has three tables: Book(ISBN PK, Title), Author(AuthorID PK, Name) and Writes(ISBN FK, AuthorID FK), where Writes has a composite primary key of its two foreign keys and no other columns. You draw the ER diagram so that Writes becomes a relationship. How many entity rectangles does the diagram have?",
+      "unit": "entities"
+    },
+    {
+      "id": "q6",
+      "type": "mcq",
+      "objective": "O3",
+      "stem": "A schema has Student(StudentID PK, Name), Course(CourseID PK, Title) and Enrolls(StudentID FK, CourseID FK, Grade), where Enrolls has a composite primary key of StudentID and CourseID. Which ER diagram matches this schema?",
+      "options": [
+        {"id": "a", "text": "Three entities Student, Course and Enrolls, with Grade inside Course"},
+        {"id": "b", "text": "Student and Course joined one-to-many by Enrolls, with Grade on Student"},
+        {"id": "c", "text": "Student and Course joined many-to-many by Enrolls, with Grade on Course"},
+        {"id": "d", "text": "Student and Course joined many-to-many by Enrolls, with Grade on Enrolls"}
+      ]
+    }
+  ]
+}

@@ -66,6 +66,10 @@ Then the result, with the numbers of the ablation's run beside `final`'s, and wh
 
 I removed the grade-reviewer subagent. I think a single agent can handle grading well and the review is not important to the outcome of the grading. I think the quality of the feedback will drop a small amount, but the cost to grade a quiz will drop by roughly half, which is a large cost for a small decrease in quality if any. I expect grade_verdict_agreement to stay the same.
 
+The final run and final-minus-grade-reviewer both had the same scores on quality (1.00 for both on verdict agreement and misconc, hit, 0.00 on false wrong). However, the cost for grading went from 1.34M-1.40M tokens to 535K tokens without the reviewer. The cost also went down drastically, from $0.97-$1.03 to $0.45 list price. The quality from the report is the same, and the cost went down by over half. 
+
+These results do not let me claim that the grade reviewer did not improve the quality of the grading. Both got a 1.00 on verdict agreement and misconc. hit, so with more testing, there could be a difference in the grading quality that the current tests do not show. I also cannot claim that these results are definite with only one run without the reviewer. I am confident that there is a large difference in tokens because of how far the token usage's were different, but with only one run nothing can be said for sure about the difference.
+
 ---
 
 ## 6. Your blind picks against your open reviews

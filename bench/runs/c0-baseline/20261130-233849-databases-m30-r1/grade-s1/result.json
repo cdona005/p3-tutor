@@ -1,0 +1,121 @@
+{
+  "duration_api_ms": 21416,
+  "stop_reason": "end_turn",
+  "session_id": "2c702ce6-e410-4774-9808-d1c100340490",
+  "total_cost_usd": 0.1446711,
+  "usage": {
+    "input_tokens": 8,
+    "cache_creation_input_tokens": 26298,
+    "cache_read_input_tokens": 101531,
+    "output_tokens": 2931,
+    "output_tokens_details": {
+      "thinking_tokens": 150
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 26298,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 468,
+        "cache_read_input_tokens": 35344,
+        "cache_creation_input_tokens": 1960,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 1960
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 8,
+      "outputTokens": 2931,
+      "cacheReadInputTokens": 101531,
+      "cacheCreationInputTokens": 26298,
+      "webSearchRequests": 0,
+      "costUSD": 0.1446711,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 150,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 26298,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+    "spawned": 0,
+    "requested": {
+      "background": 0,
+      "foreground": 0,
+      "unset": 0
+    },
+    "started_in_background": 0,
+    "max_depth": 0,
+    "spawned_by_subagents": 0,
+    "completed": 0,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {}
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 14,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "I graded quiz 0001 and wrote `grades/0001-s1.json`. Jordan got 2 of 6 correct and 1 partial.\n\n| Item | Verdict | Feedback |\n|---|---|---|\n| q1 | wrong (M1) | A folder of files is not a database. A database is organized so it can be stored, searched and updated easily. |\n| q2 | wrong | 75 looks like 25 × 3 columns. One row is one student, so 25 students is 25 rows. |\n| q3 | partial | The primary key half is right. \"A key from another table\" is too vague: a foreign key is a column that refers to another table's primary key. |\n| q4 | correct | A row is one record. |\n| q5 | correct | SQL is the language for querying and changing data. |\n| q6 | wrong | The real advantage is that many users can safely find and update the same data at once, not disk space. |\n\n**Summary:** You have SQL and rows-as-records down. Two things to fix: a database is not just a folder of files, and a foreign key points to another table's primary key.\n\n**Next step:** Sketch a Students table and an Enrollments table. Mark each primary key, then draw the foreign key from Enrollments back to Students. When you count rows, count records, not cells.\n\nI also added `learning-records/0002-quiz-0001-misconceptions.md` and updated `NOTES.md`.\n\nDo you want a short lesson on primary and foreign keys next?",
+  "ttft_ms": 1463,
+  "type": "result",
+  "duration_ms": 21607,
+  "uuid": "e75297dd-2146-4b1d-b2ba-25b2324962d9",
+  "ttft_stream_ms": 1150,
+  "time_to_request_ms": 157,
+  "first_content_frame_ms": 1150,
+  "queued_turn_count": 0,
+  "result_index": 0,
+  "model_usage_since_last_result": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 8,
+      "outputTokens": 2931,
+      "cacheReadInputTokens": 101531,
+      "cacheCreationInputTokens": 26298,
+      "webSearchRequests": 0,
+      "costUSD": 0.1446711,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 150,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 26298,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "credential_expires_at": "2026-12-19T03:41:15.356Z",
+  "written_at": "2026-11-30T23:42:23.491Z"
+}

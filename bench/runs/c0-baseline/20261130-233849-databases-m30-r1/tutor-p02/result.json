@@ -1,0 +1,121 @@
+{
+  "duration_api_ms": 13865,
+  "stop_reason": "end_turn",
+  "session_id": "357f28b8-a42a-4f14-b5bf-29fe60ecc8b8",
+  "total_cost_usd": 0.1131779,
+  "usage": {
+    "input_tokens": 8,
+    "cache_creation_input_tokens": 22353,
+    "cache_read_input_tokens": 99299,
+    "output_tokens": 1382,
+    "output_tokens_details": {
+      "thinking_tokens": 156
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 22353,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 486,
+        "cache_read_input_tokens": 33094,
+        "cache_creation_input_tokens": 265,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 265
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 8,
+      "outputTokens": 1382,
+      "cacheReadInputTokens": 99299,
+      "cacheCreationInputTokens": 22353,
+      "webSearchRequests": 0,
+      "costUSD": 0.1131779,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 156,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 22353,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+    "spawned": 0,
+    "requested": {
+      "background": 0,
+      "foreground": 0,
+      "unset": 0
+    },
+    "started_in_background": 0,
+    "max_depth": 0,
+    "spawned_by_subagents": 0,
+    "completed": 0,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {}
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 9,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "A database isn't a folder of files you open one by one. It stores **tables**, and each table holds **rows** (records). You look through it by asking questions in **SQL** (Structured Query Language), the language for talking to a database.\n\nThe basic tool is `SELECT`. Say you have a table called `Student` with the columns `id`, `name` and `major`:\n\n```sql\nSELECT * FROM Student;\n```\n\nThis returns every row and every column. The `*` means \"all columns.\"\n\nTo narrow it down:\n\n```sql\nSELECT name FROM Student WHERE major = 'Biology';\n```\n\nThis returns only the names of students whose major is Biology.\n\n- `SELECT` picks the columns.\n- `FROM` names the table.\n- `WHERE` filters the rows.\n\nTo run these, you need a **DBMS** (database management system, the software that runs the database). Your course probably uses something like MySQL, PostgreSQL or SQLite. Each has a client, either a command line or a tool such as DB Browser for SQLite, where you type queries and see the results as a table.\n\nOne caveat: the database is stored on disk as files, but you normally don't open those yourself. The DBMS reads them for you, and SQL is how you ask.\n\nQuick check: using the `Student` table above, how would you list only the `id` and `name` of every student?\n\nI can write a short lesson on `SELECT`, `WHERE` and sorting, and then move on to joins. Do you want one? Also tell me which DBMS your course uses, so I can match the examples to it.",
+  "ttft_ms": 1531,
+  "type": "result",
+  "duration_ms": 14077,
+  "uuid": "1dec8af7-9c14-4352-8db8-08d386930cd6",
+  "ttft_stream_ms": 1504,
+  "time_to_request_ms": 179,
+  "first_content_frame_ms": 1504,
+  "queued_turn_count": 0,
+  "result_index": 0,
+  "model_usage_since_last_result": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 8,
+      "outputTokens": 1382,
+      "cacheReadInputTokens": 99299,
+      "cacheCreationInputTokens": 22353,
+      "webSearchRequests": 0,
+      "costUSD": 0.1131779,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 156,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 22353,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "credential_expires_at": "2026-12-19T03:41:15.356Z",
+  "written_at": "2026-11-30T23:42:48.366Z"
+}

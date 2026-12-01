@@ -1,0 +1,43 @@
+{
+  "quiz": "0001",
+  "submission": "s1",
+  "items": [
+    {
+      "id": "q1",
+      "verdict": "wrong",
+      "misconception": "M1",
+      "feedback": "You picked 'Any folder of files'. That is tempting, because a database does store data, but a folder of files has no structure for searching or updating. A database is an organized collection of data built to be stored, searched, and updated easily (option b)."
+    },
+    {
+      "id": "q2",
+      "verdict": "wrong",
+      "misconception": null,
+      "feedback": "You answered 75, which looks like 25 students times 3 columns. Each row holds one whole student, so 25 students means 25 rows. The 3 columns only say how many facts are stored per row. Count rows as records, not cells."
+    },
+    {
+      "id": "q3",
+      "verdict": "partial",
+      "misconception": null,
+      "feedback": "Your primary key half is right: a unique id for each row in its table. The foreign key half is too vague. 'A key from another table' misses the point. A foreign key is a column in one table that refers to the primary key of another table, and that reference links the two tables. For example, an Enrollments table can hold a student_id column that points to Students.id."
+    },
+    {
+      "id": "q4",
+      "verdict": "correct",
+      "misconception": null,
+      "feedback": "Correct. A row is one record, all the information about one item such as one student. A column is the opposite: one type of information across all records."
+    },
+    {
+      "id": "q5",
+      "verdict": "correct",
+      "misconception": null,
+      "feedback": "Correct. SQL is the language you use to ask a database for data and to change it. It is the main skill your mission is aiming at, and you will use it to write queries."
+    },
+    {
+      "id": "q6",
+      "verdict": "wrong",
+      "misconception": null,
+      "feedback": "Databases do not always use less disk space than files, so 'less space than any file' is not the reason. The real advantage is option c: many users can find and update the same shared data at the same time without overwriting each other's changes. Separate files make that hard to do safely."
+    }
+  ],
+  "summary": "You have SQL and the idea of a row as a record down, and you know a primary key uniquely identifies a row. Two things to work on. First, a database is an organized, searchable collection of data, which is different from a plain folder of files. Second, a foreign key is a column that references another table's primary key, and that is how tables are linked. Next step: sketch two tables, Students and Enrollments, mark the primary key in each, and draw the foreign key from Enrollments to Students. Also count rows by records, not by cells."
+}

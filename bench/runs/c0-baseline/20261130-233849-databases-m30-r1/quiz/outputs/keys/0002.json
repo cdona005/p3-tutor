@@ -1,0 +1,41 @@
+{
+  "id": "0002",
+  "items": [
+    {
+      "id": "q1",
+      "answer": "b",
+      "rationale": "A rectangle is an entity set, a type of thing the database stores. Ovals are attributes, diamonds are relationships. Picking a means confusing entities with attributes; picking c means confusing them with relationships.",
+      "distractors": {"a": "M1", "c": "M2"}
+    },
+    {
+      "id": "q2",
+      "answer": "c",
+      "rationale": "A key attribute, which uniquely identifies each entity, is drawn as an oval with its name underlined. A double oval marks a multivalued attribute and a dashed oval marks a derived attribute.",
+      "distractors": {"a": "M3", "b": "M3"}
+    },
+    {
+      "id": "q3",
+      "answer": "a",
+      "rationale": "An attribute whose value can be calculated from another attribute is derived, drawn with a dashed oval. Composite attributes split into sub-parts, multivalued ones hold several values, and key ones identify the entity."
+    },
+    {
+      "id": "q4",
+      "answer": "one-to-many",
+      "accepted": ["1:n", "1:m", "1:*", "1 to many", "one to many", "1-to-many", "1:many", "one-many", "1:N", "1-N"],
+      "rationale": "One department relates to many employees, and each employee relates to one department, so Department to Employee is one-to-many (1:N). The foreign key sits on the 'many' side (Employee). An answer of many-to-many or one-to-one misreads the foreign key's side."
+    },
+    {
+      "id": "q5",
+      "answer": 2,
+      "tolerance": 0,
+      "rationale": "Book and Author are entities. Writes only holds the two foreign keys, so it is the many-to-many relationship between them, drawn as a diamond rather than a rectangle. An answer of 3 shows the belief that every table becomes an entity.",
+      "distractors": {}
+    },
+    {
+      "id": "q6",
+      "answer": "d",
+      "rationale": "Student and Course are entities. Enrolls has a composite key made of two foreign keys, so it is a many-to-many relationship, and Grade depends on both a student and a course, so it is an attribute of the relationship. Options a, b and c put Grade on a single entity, but a grade belongs to one student in one course; a also turns the junction table into an entity, and b makes the relationship one-to-many.",
+      "distractors": {"a": "M4", "b": "M4", "c": "M4"}
+    }
+  ]
+}

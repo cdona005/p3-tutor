@@ -1,0 +1,50 @@
+{
+  "id": "0002",
+  "objective": "O2",
+  "title": "SELECT, WHERE and JOINs",
+  "items": [
+    {
+      "id": "q1",
+      "type": "numeric",
+      "objective": "O2",
+      "stem": "A library has two tables. authors(id, name) holds: 1 Ito, 2 Roy, 3 Sol. books(id, title, author_id) holds: 10 Tides (author 1), 11 Maps (author 1), 12 Salt (author 2), 13 Echo (author_id is NULL). How many rows does this return? SELECT authors.name, books.title FROM authors LEFT JOIN books ON books.author_id = authors.id;",
+      "unit": "rows"
+    },
+    {
+      "id": "q2",
+      "type": "mcq",
+      "objective": "O2",
+      "stem": "Using the same authors and books tables, which FROM clause makes the result include every author, even an author with no books?",
+      "options": [
+        {"id": "a", "text": "FROM authors INNER JOIN books ON books.author_id = authors.id"},
+        {"id": "b", "text": "FROM books LEFT JOIN authors ON books.author_id = authors.id"},
+        {"id": "c", "text": "FROM authors LEFT JOIN books ON books.author_id = authors.id"},
+        {"id": "d", "text": "FROM authors RIGHT JOIN books ON books.author_id = authors.id"}
+      ]
+    },
+    {
+      "id": "q3",
+      "type": "short",
+      "objective": "O2",
+      "stem": "Using the same tables, the query SELECT authors.name, books.title FROM authors RIGHT JOIN books ON books.author_id = authors.id returns a row for the book Echo. What value does the name column show in that row?"
+    },
+    {
+      "id": "q4",
+      "type": "mcq",
+      "objective": "O2",
+      "stem": "Which query returns the titles of books written by the author named Ito?",
+      "options": [
+        {"id": "a", "text": "SELECT title FROM books WHERE name = 'Ito';"},
+        {"id": "b", "text": "SELECT title FROM books INNER JOIN authors ON books.author_id = authors.id WHERE name = 'Ito';"},
+        {"id": "c", "text": "SELECT title FROM authors WHERE name = 'Ito';"},
+        {"id": "d", "text": "SELECT title FROM books INNER JOIN authors ON books.id = authors.id WHERE name = 'Ito';"}
+      ]
+    },
+    {
+      "id": "q5",
+      "type": "short",
+      "objective": "O2",
+      "stem": "Using the same tables, which author name does this return? SELECT authors.name FROM authors LEFT JOIN books ON books.author_id = authors.id WHERE books.id IS NULL;"
+    }
+  ]
+}

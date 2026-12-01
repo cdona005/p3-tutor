@@ -1,0 +1,35 @@
+{
+  "id": "0002",
+  "items": [
+    {
+      "id": "q1",
+      "answer": 4,
+      "tolerance": 0.5,
+      "rationale": "Ito matches two books, Roy matches one, and Sol has none but is kept by LEFT JOIN with NULL book columns: 2 + 1 + 1 = 4. Echo is not returned because it belongs to the right table. An answer of 3 is the inner join count and shows M3; 5 shows the unmatched right-hand book was counted as well (M4)."
+    },
+    {
+      "id": "q2",
+      "answer": "c",
+      "rationale": "Authors must be the protected side, so authors goes on the left of a LEFT JOIN. Option a drops authors without books (M3). Options b and d protect books instead of authors (M4).",
+      "distractors": {"a": "M3", "b": "M4", "d": "M4"}
+    },
+    {
+      "id": "q3",
+      "answer": "NULL",
+      "accepted": ["null", "NULL value", "it is NULL", "no value", "empty"],
+      "rationale": "RIGHT JOIN keeps every book. Echo has no matching author, so the columns from authors are NULL. An answer naming an author shows M4 or a misunderstanding of NULL."
+    },
+    {
+      "id": "q4",
+      "answer": "b",
+      "rationale": "The name is in authors and the title is in books, so a join on author_id = id is needed, then WHERE filters to Ito. Option a and c use a column that is not in the table (a missing join). Option d joins on the wrong columns (book id to author id), so its pairs are meaningless (M5).",
+      "distractors": {"a": "M6", "c": "M6", "d": "M5"}
+    },
+    {
+      "id": "q5",
+      "answer": "Sol",
+      "accepted": ["sol", "Sol only", "the author Sol"],
+      "rationale": "LEFT JOIN keeps all authors; those with no matching book have NULL book columns, so books.id IS NULL leaves only Sol. Answering Ito or Roy treats IS NULL as keeping authors that have books."
+    }
+  ]
+}

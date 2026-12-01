@@ -36,6 +36,8 @@ Updated 2026-11-16. Written by the Builder session.
 
 - final: REMOVED subagent lesson-writer (file deleted) at the student's request; the teach skill writes the draft lesson itself again (step 4 now holds the writer's rules and a restored 'The voice of a lesson' section). Teach pipeline in tutor/: lesson-planner -> teach writes the draft (figures included) -> lesson-reviewer loop -> final lesson. configs/c3-split still holds writer and designer. The lesson-writer entry in reviews/components.md stays for the student.
 
+- final ABLATION (not a quick round; nothing written in reviews/): removed subagent grade-reviewer (file deleted). Grade skill now: grader writes grades/NNNN-sN.json directly, no draft, no review loop, no review-records; main reads the file, writes the learning record and NOTES, offers the practice quiz. Intended for a snapshot like final-minus-grade-reviewer, run on the grade scenarios (--only grade-s1,grade-s2), then `git restore tutor/` brings final back, but only to what is committed: the earlier final changes are committed, only this ablation edit is not, so snapshot final-minus-grade-reviewer from this state and then restore.
+
 ## Open points
 - The student's PREFERENCES.md asks for concise feedback; their c1 review says short feedback on missed items was not enough. The checklist in grade-reviewer.md (check 11) encodes the c1 review's wish. PREFERENCES.md is the student's to edit.
 - reviews/components.md: the grade entry says Round 8 (with) but c1-skills.md has only Round 7; the student owns that line.

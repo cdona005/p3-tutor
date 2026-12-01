@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Cheat sheet: SELECT, WHERE and JOINs</title>
+  <style>
+    :root { --bg:#fffdf8; --text:#1f1d1a; --muted:#6b665e; --rule:#e4dfd4; --code-bg:#f3efe6; }
+    @media (prefers-color-scheme: dark) { :root { --bg:#171614; --text:#e9e5dc; --muted:#a49e93; --rule:#36332e; --code-bg:#23211e; } }
+    body { margin:0; background:var(--bg); color:var(--text); font-family:Charter,Georgia,serif; line-height:1.5; }
+    main { max-width:42rem; margin:0 auto; padding:2rem 1.25rem; }
+    h1 { font-size:1.6rem; } h2 { font-size:1.1rem; margin-top:1.8rem; }
+    pre, code { font-family:ui-monospace,Menlo,Consolas,monospace; background:var(--code-bg); border-radius:4px; font-size:0.85em; }
+    pre { padding:0.8rem; overflow-x:auto; }
+    table { width:100%; border-collapse:collapse; font-size:0.9rem; }
+    th, td { text-align:left; padding:0.35rem 0.5rem; border-bottom:1px solid var(--rule); vertical-align:top; }
+    p.muted { color:var(--muted); font-size:0.9rem; }
+  </style>
+</head>
+<body>
+<main>
+  <h1>SELECT, WHERE and JOINs</h1>
+  <p class="muted">From lesson 1 (objective O2). Clause order as you write it.</p>
+
+  <h2>Basic shape</h2>
+<pre>SELECT t1.col, t2.col      -- columns wanted
+FROM t1                    -- left table
+INNER JOIN t2              -- right table
+  ON t2.t1_id = t1.id      -- foreign key = primary key
+WHERE t1.col = 'text';     -- row filter (after the join)</pre>
+
+  <h2>Join types</h2>
+  <table>
+    <thead><tr><th>Join</th><th>Keeps</th></tr></thead>
+    <tbody>
+      <tr><td>INNER JOIN</td><td>only rows that match on both sides</td></tr>
+      <tr><td>LEFT JOIN</td><td>all left rows; right columns NULL if no match</td></tr>
+      <tr><td>RIGHT JOIN</td><td>all right rows; left columns NULL if no match</td></tr>
+      <tr><td>FULL JOIN</td><td>all rows of both; NULL where no match</td></tr>
+    </tbody>
+  </table>
+
+  <h2>Reminders</h2>
+  <ul>
+    <li>Text in single quotes; <code>=</code> compares.</li>
+    <li>Missing values: <code>IS NULL</code>, never <code>= NULL</code>.</li>
+    <li>Qualify columns (<code>customers.id</code>) when two tables share a name.</li>
+    <li>The table written before JOIN is the left one; swap order or use RIGHT to change which side is kept.</li>
+  </ul>
+
+  <h2>Rows with no match</h2>
+<pre>SELECT customers.name
+FROM customers
+LEFT JOIN orders ON orders.customer_id = customers.id
+WHERE orders.id IS NULL;</pre>
+</main>
+</body>
+</html>
