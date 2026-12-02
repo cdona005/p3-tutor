@@ -1,0 +1,10 @@
+{
+  "id": "0002",
+  "items": [
+    {"id": "q1", "answer": "b", "rationale": "Retrieval adds text to the context of a call; it does not train or change the model."},
+    {"id": "q2", "answer": 6000, "tolerance": 0, "rationale": "Inputs are 1,000, then 2,000, then 3,000, since each step adds 50 + 950. An answer of 3000 counts only the last call."},
+    {"id": "q3", "answer": "save it outside the model and load it back into the context in the later session", "accepted": ["store it and load it into the context later", "save it and put it back in the context next session"], "rationale": "Long-term memory needs both a write path and a read path; saving alone does nothing."},
+    {"id": "q4", "answer": "c", "rationale": "Open slots change and the booking calendar is their official record; the others are preferences or facts about the student with no other home."},
+    {"id": "q5", "answer": "meaning-based search", "accepted": ["semantic search", "meaning based search", "embedding search", "embeddings", "semantic", "meaning-based", "vector search"], "rationale": "Meaning-based search matches different wording with similar meaning; keyword search needs shared words."}
+  ]
+}

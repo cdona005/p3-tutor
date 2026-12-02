@@ -1,0 +1,10 @@
+{
+  "id": "0002",
+  "items": [
+    {"id": "q1", "answer": "b", "rationale": "Calls are stateless: the model has only what is sent. The other options assume the model or window stores text."},
+    {"id": "q2", "answer": 20, "tolerance": 0, "rationale": "20,000 - 6,000 - 4,000 = 10,000 tokens, and 10,000 / 500 = 20. An answer of 28 forgot to leave room for the output."},
+    {"id": "q3", "answer": "c", "rationale": "Information survives sessions only if saved outside the model and loaded into a later call."},
+    {"id": "q4", "answer": "compaction", "accepted": ["compacting", "context compaction", "history compaction", "compacting the history"], "rationale": "Summarizing a history and continuing from the summary is compaction."},
+    {"id": "q5", "answer": "just-in-time retrieval", "accepted": ["just-in-time", "just in time", "just in time retrieval", "JIT", "JIT retrieval"], "rationale": "The agent holds light references and loads content at run time."}
+  ]
+}

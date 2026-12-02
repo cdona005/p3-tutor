@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Context and memory: cheat sheet</title><link rel="stylesheet" href="../assets/lesson.css"></head>
+<body><main>
+<h1>Context and memory</h1>
+<ul>
+<li><strong>Context:</strong> everything given to one call. <strong>Window:</strong> token limit for input plus output.</li>
+<li><strong>Tokens:</strong> about 100 per 75 English words.</li>
+<li><strong>Stateless:</strong> the program resends history; input is billed every call.</li>
+<li><strong>Context rot:</strong> recall drops as context grows.</li>
+</ul>
+<table><thead><tr><th>Information</th><th>Put it</th></tr></thead><tbody>
+<tr><td>Short rules needed every time</td><td>In every call</td></tr>
+<tr><td>Official facts (training, bookings)</td><td>Look up in the system</td></tr>
+<tr><td>Learned preferences</td><td>Dated notes per student</td></tr>
+<tr><td>Long manuals</td><td>Retrieve chunks</td></tr>
+<tr><td>Used tool results</td><td>Clear to a one-line record</td></tr>
+</tbody></table>
+<h2>Long runs</h2>
+<ol><li>Return less from tools.</li><li>Clear used results.</li><li>Compact: keep ID, goal, constraints, actions done, open questions, safety limits.</li></ol>
+<h2>Search</h2>
+<ul><li>Exact codes: keyword. Different wording: embeddings. Both: combine.</li><li>Up front: predictable. Just in time: can search again, costs more steps.</li></ul>
+<p><a href="../lessons/0001-context-and-memory.html">Back to the lesson</a></p>
+</main></body></html>

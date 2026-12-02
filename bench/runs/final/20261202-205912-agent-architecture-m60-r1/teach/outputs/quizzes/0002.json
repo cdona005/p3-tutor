@@ -1,0 +1,50 @@
+{
+  "id": "0002",
+  "objective": "O3",
+  "title": "Context and memory in the makerspace assistant",
+  "items": [
+    {
+      "id": "q1",
+      "type": "mcq",
+      "objective": "O3",
+      "stem": "Your program stores a conversation and resends it with each new model call. A teammate deletes one earlier tool result from the stored list, and that text appears nowhere else. What is true on the next call?",
+      "options": [
+        {"id": "a", "text": "The model still recalls it from the earlier call"},
+        {"id": "b", "text": "The model no longer has that result to use"},
+        {"id": "c", "text": "The model reloads it from its context window storage"},
+        {"id": "d", "text": "The model absorbed it into its training last call"}
+      ]
+    },
+    {
+      "id": "q2",
+      "type": "numeric",
+      "objective": "O3",
+      "stem": "A model's context window is 20,000 tokens. Instructions and history already take 6,000, and you must leave 4,000 free for the output. Each manual chunk is 500 tokens. What is the largest number of whole chunks you can add?",
+      "unit": "chunks"
+    },
+    {
+      "id": "q3",
+      "type": "mcq",
+      "objective": "O3",
+      "stem": "A student tells the assistant they like to be reminded about safety glasses. No other system records this, and it should apply next month. What should the design do?",
+      "options": [
+        {"id": "a", "text": "Rely on the model to remember it next month"},
+        {"id": "b", "text": "Keep this month's message list open and unchanged"},
+        {"id": "c", "text": "Save a dated note and load it next visit"},
+        {"id": "d", "text": "Switch to a model with a larger context window"}
+      ]
+    },
+    {
+      "id": "q4",
+      "type": "short",
+      "objective": "O3",
+      "stem": "A long run is nearing the context limit, so your program replaces the history with a summary of it and continues. What is this technique called?"
+    },
+    {
+      "id": "q5",
+      "type": "short",
+      "objective": "O3",
+      "stem": "An agent starts with only a list of manual section titles, and calls a tool to open a section when it finds during the run that it needs it. What is this style of retrieval called?"
+    }
+  ]
+}

@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Context and memory: cheat sheet</title>
+<style>body{max-width:40rem;margin:0 auto;padding:2rem 1rem;font-family:Georgia,serif;line-height:1.5}table{width:100%;border-collapse:collapse}th,td{text-align:left;vertical-align:top;border-bottom:1px solid #ccc;padding:.3rem}@media (prefers-color-scheme:dark){body{background:#171614;color:#e9e5dc}a{color:#eaa77a}}</style>
+</head>
+<body>
+<h1>Context and memory</h1>
+<p>From <a href="../lessons/0001-context-and-memory.html">lesson 1</a>.</p>
+<h2>Where does this fact go?</h2>
+<table>
+<tr><th>Kind</th><th>Placement</th></tr>
+<tr><td>Rules, tool definitions</td><td>Every call</td></tr>
+<tr><td>This task's requests and results</td><td>History; clear or compact if long</td></tr>
+<tr><td>Official, changing facts</td><td>Live lookup</td></tr>
+<tr><td>Preferences</td><td>Save with date; load next session</td></tr>
+<tr><td>Manual content</td><td>Retrieve the relevant chunks</td></tr>
+<tr><td>Long-task progress</td><td>Agent notes</td></tr>
+</table>
+<h2>Cost</h2>
+<p>Add up input over every call, times input price; add output times output price; times number of requests.</p>
+<h2>Rules</h2>
+<ul>
+<li>A call keeps nothing; the program resends.</li>
+<li>Input and output share the window.</li>
+<li>Smallest useful context, not the biggest.</li>
+<li>Pin must-keep constraints outside the history.</li>
+<li>Keyword search for codes; meaning search for paraphrases.</li>
+<li>Check retrieval separately from the answer.</li>
+</ul>
+</body>
+</html>

@@ -1,0 +1,22 @@
+{
+  "id": "0002",
+  "objective": "O3",
+  "title": "Context and memory in an agent",
+  "items": [
+    {"id": "q1", "type": "mcq", "objective": "O3", "stem": "Your assistant has just answered a question using a manual page that retrieval put into its context. What has changed inside the model?", "options": [
+      {"id": "a", "text": "It now permanently knows that page"},
+      {"id": "b", "text": "Nothing, the page was only input"},
+      {"id": "c", "text": "Its training now includes that page"},
+      {"id": "d", "text": "It will recall that page tomorrow"}
+    ]},
+    {"id": "q2", "type": "numeric", "objective": "O3", "stem": "An agent answers one request with three model calls. The first call's input is 1,000 tokens. The first and second calls each output a 50-token tool request, and each tool returns 950 tokens. Every later call resends everything before it, including the requests and results. What is the total number of input tokens across all three calls?", "unit": "tokens"},
+    {"id": "q3", "type": "short", "objective": "O3", "stem": "A student's preference for morning slots should still be used next month, in a new session. In one sentence, what two things must your program do?"},
+    {"id": "q4", "type": "mcq", "objective": "O3", "stem": "Which of these should your assistant look up live from its official source, not reuse from its own saved memory?", "options": [
+      {"id": "a", "text": "Preferred reply language"},
+      {"id": "b", "text": "Current project topic"},
+      {"id": "c", "text": "Today's open slots"},
+      {"id": "d", "text": "Preferred booking time"}
+    ]},
+    {"id": "q5", "type": "short", "objective": "O3", "stem": "Students often describe a fault in everyday words that differ from the manual's wording, with no error code. Which kind of search is more likely to find the right page?"}
+  ]
+}
