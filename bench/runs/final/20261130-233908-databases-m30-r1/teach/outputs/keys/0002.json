@@ -1,0 +1,35 @@
+{
+  "id": "0002",
+  "items": [
+    {
+      "id": "q1",
+      "answer": "d",
+      "rationale": "Enrollments 1, 2 and 3 each match a student; enrollment 4 has a NULL student_id and Fay has no enrollment, so both drop out of an inner join: 3 rows. 4 treats the inner join as keeping Fay; 7 adds the table sizes.",
+      "distractors": {"a": "M4", "b": "M2"}
+    },
+    {
+      "id": "q2",
+      "answer": "b",
+      "rationale": "Students is the table to keep in full, so it goes on the left of a LEFT JOIN. An inner join drops Fay, a left join from enrollments keeps the orphan enrollment instead of Fay, and a right join from students does the same as that.",
+      "distractors": {"a": "M2"}
+    },
+    {
+      "id": "q3",
+      "answer": 5,
+      "tolerance": 0,
+      "rationale": "3 matched rows, plus Fay with no enrollment, plus the Networks enrollment with no student: 5 rows. 3 is the inner join and 4 is a left or right join."
+    },
+    {
+      "id": "q4",
+      "answer": "IS NULL",
+      "accepted": ["is null", "IS NULL operator", "student_id IS NULL", "the IS NULL operator"],
+      "rationale": "A comparison with = NULL is unknown for every row, so only IS NULL finds missing values. An answer of = NULL shows M1."
+    },
+    {
+      "id": "q5",
+      "answer": "a",
+      "rationale": "The left join gives 4 rows, but WHERE then keeps only rows whose course is Databases: Dee and Eli. Fay's course is NULL, NULL = 'Databases' is unknown, so she is removed and the left join behaves like an inner join. Picking an option that keeps Fay shows M3.",
+      "distractors": {"b": "M3", "c": "M3"}
+    }
+  ]
+}

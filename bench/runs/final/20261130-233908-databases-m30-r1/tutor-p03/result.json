@@ -1,0 +1,121 @@
+{
+  "duration_api_ms": 13101,
+  "stop_reason": "end_turn",
+  "session_id": "46b2317e-6136-4f21-ae9d-8ca02ce55a5a",
+  "total_cost_usd": 0.085574,
+  "usage": {
+    "input_tokens": 8,
+    "cache_creation_input_tokens": 15468,
+    "cache_read_input_tokens": 83860,
+    "output_tokens": 1530,
+    "output_tokens_details": {
+      "thinking_tokens": 246
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 15468,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 686,
+        "cache_read_input_tokens": 26014,
+        "cache_creation_input_tokens": 460,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 460
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 8,
+      "outputTokens": 1530,
+      "cacheReadInputTokens": 83860,
+      "cacheCreationInputTokens": 15468,
+      "webSearchRequests": 0,
+      "costUSD": 0.085574,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 246,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 15468,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+    "spawned": 0,
+    "requested": {
+      "background": 0,
+      "foreground": 0,
+      "unset": 0
+    },
+    "started_in_background": 0,
+    "max_depth": 0,
+    "spawned_by_subagents": 0,
+    "completed": 0,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {}
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 8,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "The DBMS stores a description of itself (table names, columns, types, keys) in its own tables. This is the **system catalog**, also called the data dictionary. You inspect a database by querying that catalog, either with the DBMS's shortcut commands or with SQL.\n\n**Standard SQL (works in MySQL, PostgreSQL and SQL Server):**\n- List the tables: `SELECT table_name FROM information_schema.tables WHERE table_schema = 'your_db';`\n- List the columns of one table: `SELECT column_name, data_type, is_nullable FROM information_schema.columns WHERE table_name = 'your_table';`\n- In PostgreSQL, use `table_schema = 'public'` instead of the database name.\n\n**Shortcuts by DBMS:**\n- **MySQL:** `SHOW TABLES;`, `DESCRIBE t;` and `SHOW CREATE TABLE t;`. The last one prints the full definition, including primary and foreign keys.\n- **PostgreSQL (psql):** `\\dt` lists tables, `\\d t` describes one table and `\\d+ t` adds more detail.\n- **SQLite:** `.tables`, `.schema t` and `PRAGMA table_info(t);`.\n- **Oracle:** `SELECT table_name FROM user_tables;` and `DESCRIBE t;`.\n\n**To see the contents of a table:**\n- The catalog only tells you the structure. To see the data, run `SELECT * FROM t LIMIT 10;`. SQL Server uses `SELECT TOP 10 * FROM t;` and Oracle uses `FETCH FIRST 10 ROWS ONLY`.\n\n**Why this fits your course:**\n- The catalog shows you each table's primary key and foreign keys. That tells you how the tables relate, so you know which joins to write.\n- The catalog is itself a set of tables. That is why a plain `SELECT` can query it.\n\nWhich DBMS is your course using (MySQL, PostgreSQL, SQLite, something else)? I'll give you the exact commands for it.",
+  "ttft_ms": 1518,
+  "type": "result",
+  "duration_ms": 13309,
+  "uuid": "8aa41a9e-ac59-4ac3-8499-de5034538c19",
+  "ttft_stream_ms": 1191,
+  "time_to_request_ms": 142,
+  "first_content_frame_ms": 1191,
+  "queued_turn_count": 0,
+  "result_index": 0,
+  "model_usage_since_last_result": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 8,
+      "outputTokens": 1530,
+      "cacheReadInputTokens": 83860,
+      "cacheCreationInputTokens": 15468,
+      "webSearchRequests": 0,
+      "costUSD": 0.085574,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 246,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 15468,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "credential_expires_at": "2026-12-19T03:41:15.356Z",
+  "written_at": "2026-12-01T00:04:05.032Z"
+}

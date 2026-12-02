@@ -1,0 +1,22 @@
+{
+  "id": "0002",
+  "objective": "O3",
+  "title": "Context and memory in an agent",
+  "items": [
+    {"id": "q1", "type": "numeric", "objective": "O3", "stem": "Answering one request takes three model calls, with 3,000, then 3,500, then 5,000 input tokens. Each call's count includes all the history it sends. With no caching, how many input tokens are you billed for in total?", "unit": "tokens"},
+    {"id": "q2", "type": "mcq", "objective": "O3", "stem": "A student says they want measurements in metric. What makes the assistant able to follow this in a new conversation next week?", "options": [
+      {"id": "a", "text": "Use a model with larger window"},
+      {"id": "b", "text": "Save it and load it later"},
+      {"id": "c", "text": "Trust the model to recall it"},
+      {"id": "d", "text": "Compact this conversation before it ends"}
+    ]},
+    {"id": "q3", "type": "short", "objective": "O3", "stem": "A long conversation is nearing the window limit, so the program summarizes it and continues from the summary. What is this technique called?"},
+    {"id": "q4", "type": "mcq", "objective": "O3", "stem": "A student asks about one error code, which is explained somewhere in a 300-page manual. Which approach fits a small model budget best?", "options": [
+      {"id": "a", "text": "Include the whole manual every call"},
+      {"id": "b", "text": "Rely on what training already covered"},
+      {"id": "c", "text": "Search it and include matching parts"},
+      {"id": "d", "text": "Save the manual in student notes"}
+    ]},
+    {"id": "q5", "type": "short", "objective": "O3", "stem": "The model API stores nothing between calls. After a tool runs, your program sends only the instructions and the tool's result on the next call. What important thing is the model missing, and why? Answer in one sentence."}
+  ]
+}

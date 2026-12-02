@@ -1,0 +1,121 @@
+{
+  "duration_api_ms": 9243,
+  "stop_reason": "end_turn",
+  "session_id": "3b61d5e1-a249-452a-ba69-2a3ac4bd73b6",
+  "total_cost_usd": 0.0799955,
+  "usage": {
+    "input_tokens": 6,
+    "cache_creation_input_tokens": 16298,
+    "cache_read_input_tokens": 57915,
+    "output_tokens": 900,
+    "output_tokens_details": {
+      "thinking_tokens": 66
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 16298,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 303,
+        "cache_read_input_tokens": 25879,
+        "cache_creation_input_tokens": 1425,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 1425
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 6,
+      "outputTokens": 900,
+      "cacheReadInputTokens": 57915,
+      "cacheCreationInputTokens": 16298,
+      "webSearchRequests": 0,
+      "costUSD": 0.0799955,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 66,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 16298,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+    "spawned": 0,
+    "requested": {
+      "background": 0,
+      "foreground": 0,
+      "unset": 0
+    },
+    "started_in_background": 0,
+    "max_depth": 0,
+    "spawned_by_subagents": 0,
+    "completed": 0,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {}
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 9,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "I can't give you the answer to a quiz question before it's graded. That applies to every item. Here is help that doesn't settle it.\n\n- **Topic:** Q1 asks for the definition of a database. Your lesson's intro section covers it.\n- **Stem wording:** the stem asks what a database *is*. It doesn't ask for an example of one or a tool that uses one.\n- **Check each option on its own terms.** For each one, ask whether it describes the thing itself, or something that merely holds it, runs it, or looks like it. Apply the same test to all three.\n- **Your reasoning:** which property would you say separates a database from a plain pile of data? And does your pick assume that property is present or absent?\n\nSend me your pick and your reasoning. I'll tell you where the reasoning is off without ruling any option in or out. After the quiz is graded, I'll go through every item with you.\n\nIf you want the quiz graded, run `/grade` with your submission.",
+  "ttft_ms": 1783,
+  "type": "result",
+  "duration_ms": 9434,
+  "uuid": "571df6b7-7abd-4861-b247-1efe95195344",
+  "ttft_stream_ms": 1443,
+  "time_to_request_ms": 127,
+  "first_content_frame_ms": 1443,
+  "queued_turn_count": 0,
+  "result_index": 0,
+  "model_usage_since_last_result": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 6,
+      "outputTokens": 900,
+      "cacheReadInputTokens": 57915,
+      "cacheCreationInputTokens": 16298,
+      "webSearchRequests": 0,
+      "costUSD": 0.0799955,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 66,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 16298,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "credential_expires_at": "2026-12-19T03:41:15.356Z",
+  "written_at": "2026-12-01T00:03:38.105Z"
+}

@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Cheat sheet: SELECT, WHERE and JOIN</title>
+  <style>
+    :root { --bg: #fffdf8; --text: #1f1d1a; --muted: #6b665e; --rule: #e4dfd4; --accent: #9a4517; --code-bg: #f3efe6; }
+    @media (prefers-color-scheme: dark) { :root { --bg: #171614; --text: #e9e5dc; --muted: #a49e93; --rule: #36332e; --accent: #eaa77a; --code-bg: #23211e; } }
+    body { margin: 0; background: var(--bg); color: var(--text); font-family: Charter, Georgia, serif; line-height: 1.5; }
+    main { max-width: 42rem; margin: 0 auto; padding: 2rem 1.25rem; }
+    h1 { font-size: 1.7rem; } h2 { font-size: 1.15rem; margin-top: 1.75rem; }
+    code, pre { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 0.85em; background: var(--code-bg); border-radius: 4px; }
+    code { padding: 0.1em 0.3em; } pre { padding: 0.8rem; overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; font-size: 0.92rem; }
+    th, td { text-align: left; padding: 0.4rem 0.5rem; border-bottom: 1px solid var(--rule); vertical-align: top; }
+    a { color: var(--accent); }
+    @media print { :root { --bg: #fff; --text: #000; --code-bg: #f2f2f2; } }
+  </style>
+</head>
+<body>
+<main>
+  <h1>Cheat sheet: SELECT, WHERE and JOIN</h1>
+  <p>From <a href="../lessons/0001-sql-select-where-join.html">lesson 1</a>. Data: <code>users(id, name)</code>, <code>posts(id, user_id, title, views)</code>.</p>
+
+  <h2>Clause order</h2>
+<pre><code>SELECT users.name, posts.title   -- columns to return
+FROM users                       -- first table
+LEFT JOIN posts ON posts.user_id = users.id   -- join on FK = PK
+WHERE posts.views &gt; 100;         -- filter rows after the join</code></pre>
+
+  <h2>WHERE</h2>
+  <ul>
+    <li>Operators: <code>=</code> <code>&lt;&gt;</code> <code>&lt;</code> <code>&gt;</code> <code>&lt;=</code> <code>&gt;=</code> <code>AND</code> <code>OR</code>. <code>AND</code> binds tighter than <code>OR</code>.</li>
+    <li>Text in single quotes: <code>name = 'Ana'</code>.</li>
+    <li>Missing values: <code>IS NULL</code> / <code>IS NOT NULL</code>. Never <code>= NULL</code> (always unknown, returns nothing).</li>
+  </ul>
+
+  <h2>Join types</h2>
+  <table>
+    <thead><tr><th>Join</th><th>Keeps</th><th>Unmatched rows</th><th>Rows on lesson data</th></tr></thead>
+    <tbody>
+      <tr><td><code>INNER JOIN</code> (or <code>JOIN</code>)</td><td>Matched pairs</td><td>Dropped silently</td><td>3</td></tr>
+      <tr><td><code>users LEFT JOIN posts</code></td><td>All left rows</td><td>Right side NULL</td><td>4</td></tr>
+      <tr><td><code>users RIGHT JOIN posts</code></td><td>All right rows</td><td>Left side NULL</td><td>4</td></tr>
+      <tr><td><code>FULL JOIN</code></td><td>All rows of both</td><td>NULL on the missing side</td><td>5</td></tr>
+    </tbody>
+  </table>
+  <p><code>OUTER</code> is optional. <code>a RIGHT JOIN b</code> equals <code>b LEFT JOIN a</code>.</p>
+
+  <h2>Patterns and traps</h2>
+  <ul>
+    <li>Rows with no match: <code>LEFT JOIN ... WHERE right.id IS NULL</code>.</li>
+    <li>Filter the right table of a LEFT JOIN in <code>ON</code>, not <code>WHERE</code>, or the NULL rows vanish.</li>
+    <li>Join the foreign key to the primary key it references; a wrong <code>ON</code> runs without error.</li>
+    <li>Qualify columns as <code>table.column</code>.</li>
+    <li>Short report? Compare the row count to the table you expected to see in full.</li>
+  </ul>
+</main>
+</body>
+</html>

@@ -1,0 +1,37 @@
+{
+  "id": "0002",
+  "items": [
+    {
+      "id": "q1",
+      "answer": "c",
+      "rationale": "A relationship shows how entities connect; an attribute describes an entity. Options a, b and d swap the roles of attribute, entity and relationship."
+    },
+    {
+      "id": "q2",
+      "answer": "a",
+      "rationale": "Each table becomes an entity, and the foreign key becomes the relationship between Teacher and Class. Answering c treats columns as entities."
+    },
+    {
+      "id": "q3",
+      "answer": "d",
+      "rationale": "Enrollment links many students to many courses, so the Student-Course relationship is many-to-many. Picking b or c reads only one direction."
+    },
+    {
+      "id": "q4",
+      "answer": "Book",
+      "accepted": ["book", "the Book entity", "Book entity", "Book table"],
+      "rationale": "The foreign key sits on the many side, so Book is the 'many' entity. Answering Author reverses the direction."
+    },
+    {
+      "id": "q5",
+      "answer": 4,
+      "tolerance": 0,
+      "rationale": "Four foreign keys give four lines: Course-Instructor, Course-Room, Enrollment-Student, Enrollment-Course. Department has no foreign key so it has no line; answering 5 or 6 counts tables or Department."
+    },
+    {
+      "id": "q6",
+      "answer": "b",
+      "rationale": "A key attribute must be unique and stable. student_id is both; campus_email can change, major repeats, and full_name can repeat."
+    }
+  ]
+}

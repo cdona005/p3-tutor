@@ -1,0 +1,14 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Context and memory: cheat sheet</title>
+<style>body{max-width:40rem;margin:0 auto;padding:2rem 1rem;font-family:Georgia,serif;line-height:1.5}</style></head>
+<body><h1>Context and memory</h1>
+<ul>
+<li><b>Context:</b> everything the model gets on one call. <b>Window:</b> its token limit, reply included.</li>
+<li><b>Between steps:</b> your program keeps the history and resends it.</li>
+<li><b>Long tasks:</b> clear used tool results or summarize (compaction); keep goals, decisions, IDs, times.</li>
+<li><b>Between sessions:</b> only saved and reloaded information.</li>
+<li><b>Include:</b> short, always needed. <b>Fetch:</b> large or changing. <b>Note:</b> learned, useful later.</li>
+<li><b>Input cost:</b> add up the input of every call, then multiply by the price per token.</li>
+</ul>
+<p><a href="../lessons/0001-context-and-memory.html">Full lesson</a></p>
+</body></html>

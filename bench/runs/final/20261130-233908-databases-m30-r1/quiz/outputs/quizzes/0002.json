@@ -1,0 +1,68 @@
+{
+  "id": "0002",
+  "objective": "O3",
+  "title": "Reading and drawing ER diagrams",
+  "items": [
+    {
+      "id": "q1",
+      "type": "mcq",
+      "objective": "O3",
+      "stem": "Which statement correctly matches a part of an ER diagram with what it shows?",
+      "options": [
+        {"id": "a", "text": "An attribute shows how two entities are connected"},
+        {"id": "b", "text": "An entity shows one single property, such as a title"},
+        {"id": "c", "text": "A relationship shows how two entities are connected"},
+        {"id": "d", "text": "A relationship shows one single property, such as a title"}
+      ]
+    },
+    {
+      "id": "q2",
+      "type": "mcq",
+      "objective": "O3",
+      "stem": "A schema has Teacher(teacher_id PK, name) and Class(class_id PK, room, teacher_id FK referencing Teacher). Which description of the ER diagram drawn from this schema is correct?",
+      "options": [
+        {"id": "a", "text": "Two entities, joined by one relationship line"},
+        {"id": "b", "text": "One entity, because the tables share a column"},
+        {"id": "c", "text": "Two entities, with no relationship drawn between them"},
+        {"id": "d", "text": "Two entities, with Class as an attribute of Teacher"}
+      ]
+    },
+    {
+      "id": "q3",
+      "type": "mcq",
+      "objective": "O3",
+      "stem": "A schema has Student(student_id PK, name), Course(course_id PK, title) and Enrollment(student_id FK, course_id FK, grade), where the primary key of Enrollment is (student_id, course_id). Ignoring how the tables are stored, what is the relationship between Student and Course?",
+      "options": [
+        {"id": "a", "text": "One-to-one: each student has one course"},
+        {"id": "b", "text": "One-to-many: one student has many courses"},
+        {"id": "c", "text": "One-to-many: one course has many students"},
+        {"id": "d", "text": "Many-to-many: each side has many of the other"}
+      ]
+    },
+    {
+      "id": "q4",
+      "type": "short",
+      "objective": "O3",
+      "stem": "A schema has Author(author_id PK, name) and Book(book_id PK, title, author_id FK referencing Author). In the ER diagram drawn from this schema, which entity is on the 'many' side of the relationship?"
+    },
+    {
+      "id": "q5",
+      "type": "numeric",
+      "objective": "O3",
+      "stem": "A schema has Student(student_id PK), Instructor(instructor_id PK), Room(room_id PK), Department(dept_id PK), Course(course_id PK, instructor_id FK referencing Instructor, room_id FK referencing Room) and Enrollment(student_id FK referencing Student, course_id FK referencing Course). Each foreign key is drawn as one relationship line between two entities. How many relationship lines does the diagram have?",
+      "unit": "lines"
+    },
+    {
+      "id": "q6",
+      "type": "mcq",
+      "objective": "O3",
+      "stem": "A Student entity has the attributes student_id, campus_email, full_name and major. The key attribute that identifies each student must be unique and must never change. Which attribute should be marked as the key?",
+      "options": [
+        {"id": "a", "text": "campus_email, which is reissued if a student changes names"},
+        {"id": "b", "text": "student_id, which is assigned once at admission"},
+        {"id": "c", "text": "major, which many students have in common"},
+        {"id": "d", "text": "full_name, which two students may happen to share"}
+      ]
+    }
+  ]
+}

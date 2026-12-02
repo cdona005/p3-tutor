@@ -1,0 +1,165 @@
+{
+  "duration_api_ms": 445084,
+  "stop_reason": "end_turn",
+  "session_id": "f8275e67-23fa-4f13-b030-33b2fee0fbcf",
+  "total_cost_usd": 1.5001332899999997,
+  "usage": {
+    "input_tokens": 22,
+    "cache_creation_input_tokens": 93306,
+    "cache_read_input_tokens": 621166,
+    "output_tokens": 35070,
+    "output_tokens_details": {
+      "thinking_tokens": 1670
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 93306,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 432,
+        "cache_read_input_tokens": 91507,
+        "cache_creation_input_tokens": 12805,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 12805
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 44,
+      "outputTokens": 58341,
+      "cacheReadInputTokens": 815124,
+      "cacheCreationInputTokens": 255868,
+      "webSearchRequests": 0,
+      "costUSD": 1.4446393999999998,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 11929,
+      "cacheCreationEphemeral5mInputTokens": 162562,
+      "cacheCreationEphemeral1hInputTokens": 93306,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    },
+    "claude-haiku-5-5": {
+      "inputTokens": 112627,
+      "outputTokens": 14237,
+      "cacheReadInputTokens": 3244,
+      "cacheCreationInputTokens": 56642,
+      "webSearchRequests": 3,
+      "costUSD": 0.055493890000000004,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 7197,
+      "cacheCreationEphemeral5mInputTokens": 56642,
+      "cacheCreationEphemeral1hInputTokens": 0,
+      "canonicalModel": "claude-haiku-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [
+    {
+      "tool_name": "Bash",
+      "tool_use_id": "toolu_01XGMLakcrw77HZSb8bRQoNB",
+      "tool_input": {
+        "command": "cat > /tmp/p3-x6v32egk/drafts/revise.py <<'EOF'\nimport re\np='drafts/lessons/0001-context-and-memory.html'\ns=open(p).read()\ndef rep(a,b):\n    global s\n    assert s.count(a)==1,a\n    s=s.replace(a,b)\ndef cut(a,b,new=''):\n    global s\n    i=s.index(a); j=s.index(b,i)\n    s=s[:i]+new+s[j:]\n# short answer at top (F13)\nrep('</header>','''<div class=\"box summary\"><span class=\"label\">The short answer</span>\n<ul>\n<li>The context window is limited; extra tokens cost money and can hurt recall.</li>\n<li>The model keeps nothing between calls. Your program resends history, and trims it.</li>\n<li>Across sessions, only saved and reloaded information carries over.</li>\n<li>Short and always needed: include it. Large or changing: fetch it. Learned and lasting: note it.</li>\n</ul></div>\n</header>''')\ncut('<div class=\"box summary\">\\n<ul>\\n<li>The context window is limited; extra tokens cost money and can hurt recall.</li>\\n<li>The model keeps nothing between calls. Your program resends history, and trims or','</section>\\n\\n<section id=\"further\"','''<p><strong>Say it in your own words:</strong> explain to a teammate why the assistant \"remembering\" a student is something your system does.</p>\n''')\n# F6, F4\nrep('If the input alone is too long, the request fails with an error.</p>','If the input alone is too long, the request fails. Say, with invented numbers, the window holds 200,000 tokens and your manual is 60,000: it fits, and takes 30% of the space before anyone asks anything.</p>')\nrep('counts too</a>','counts too (context windows docs)</a>')\nrep('smallest set of useful tokens</a>','smallest set of useful tokens (Anthropic\\'s context engineering article)</a>')\ncut('<div class=\"box misconception\"><span class=\"label\">Mix-up: \"The model remembers the last step\"','<div class=\"check\" data-check>','''<div class=\"box misconception\"><span class=\"label\">Mix-up: \"The model remembers the last step\"</span>\n<p>A chat window looks like one continuous mind, but software is resending the transcript. Some services store it for you; then the service does the remembering.</p></div>\n''')\n# F7\nrep('On call 3, your stateless program sends only the newest tool result. What does the model have?' if False else 'On call 3, your stateless program sends only the newest tool result. What conversation information does the model have?','Your program sends only the newest result, \"3 pm is free\", on call 3. What fixes the next reply?')\ncut('<li><button type=\"button\" data-correct=\"false\" data-why=\"It saw earlier text','</ul>\\n<p class=\"feedback\"','''<li><button type=\"button\" data-correct=\"false\" data-why=\"Earlier calls leave nothing in the model, so a reminder points at nothing.\">Ask the model to recall the question</button></li>\n<li><button type=\"button\" data-correct=\"true\" data-why=\"The model needs the question and earlier steps inside this call to know what 3 pm is for.\">Send the whole message list once again</button></li>\n<li><button type=\"button\" data-correct=\"false\" data-why=\"Caching changes the price of repeated input. You still have to send it.\">Turn on caching and send nothing</button></li>\n''')\nrep('<p>Only what this call contains. The model has no memory of earlier calls.</p>','<p>Send the whole list again. The model has no memory of earlier calls.</p>')\n# F3, F4, compress\ncut('<p>You have two main tools','<p>The risk: a summary','''<p>Your program, or the API service, can shrink it. The general name is <dfn>compaction</dfn>:</p>\n<ul>\n<li><strong>Light:</strong> clear old tool results. A used 300-line test log becomes \"test_booking fails: timezone mismatch\".</li>\n<li><strong>Heavier:</strong> near the limit, summarize the history and continue in a fresh context from the summary.</li>\n</ul>\n<p><a href=\"https://anthropic.com/engineering/effective-context-engineering-for-ai-agents\">Anthropic's context engineering article</a> describes both.</p>\n''')\ncut('<p>Compaction is also not free','<div class=\"check\" data-check>','<p>Writing a summary costs model work too, so a short booking chat may never need it.</p>\\n')\n# F5, F9\nrep('Read training status and bookings from the official records at the moment you need them.','Read bookings and the safety-training record (who is cleared to use a machine) from the official systems when you need them.</p>\\n<p>Privacy needs code, not a request to the model. If it can ask for any ID, one student\\'s notes can reach another. Your program should take the student ID from the login.')\nrep('and let each student\\'s session reach only their own. ','and keep them private. ')\nrep('where should training status come from?','where should safety-training status come from?')\nrep('>training</text></g>','>safety</text></g>') if '>training</text></g>' in s else None\nrep('Figure 1. Each call carries','Figure 1. \"safety\" is the safety-training record. Each call carries')\n# F10, F4, cuts\ncut('<figure>\\n<svg viewBox=\"0 0 640 220\"','<p>Retrieval and notes are both','<p>Your program runs the search, and only the results enter the context.</p>\\n')\nrep('and the search can miss. So','the search can miss, and passages cut too short can lose a needed step or safety warning. So')\nrep('retrieve the rest</a>','retrieve the rest (the context engineering article)</a>')\nrep('<p>How the search ranks pages is a topic for a later lesson.</p>\\n','')\n# F2, F8, F11\nrep('training 200. That means four calls.','safety-training record 200. That means four calls, ending by asking the student which Friday time to book (booking would add a call).')\nrep('Fetched when needed: manual passages, Friday\\'s calendar, training record.','Fetched when needed: manual passages, Friday\\'s calendar, safety-training record.')\nrep('This is your design review argument.</p>','At an invented price of $1 per million input tokens, 100 such requests cost about $1.82 against $18.92. This is your design review argument.</p>')\nrep('<p>a. Call 1 is 1,500.','<p>First, place these as include, fetch or save: the safety rules, the nozzle instructions, Saturday\\'s calendar, and the student saying \"I always print in PETG\".</p>\\n<p>a. Call 1 is 1,500.')\nrep('<li>a. Call 2','<li>Include the rules. Fetch the instructions and calendar. Save the PETG preference as a dated note for this student.</li>\\n<li>a. Call 2')\n# F12 go further\ncut('<ul>\\n<li><a href=\"https://platform.claude.com/docs/en/build-with-claude/context-windows\">Context windows</a>','<p><strong>Test your design','''<p>Also cited: <a href=\"https://platform.claude.com/docs/en/build-with-claude/context-windows\">context windows</a>, <a href=\"https://platform.claude.com/docs/en/build-with-claude/working-with-messages\">working with messages</a>, <a href=\"https://platform.claude.com/docs/en/agents-and-tools/tool-use/memory-tool\">memory tool</a> and <a href=\"https://platform.claude.com/docs/en/about-claude/glossary\">glossary</a>.</p>\n''')\nopen(p,'w').write(s)\nbody=re.sub(r'<(script|style)[\\s\\S]*?</\\1>','',s); body=body.split('<body>')[1]\nprint(len(re.sub(r'<[^>]+>',' ',body).split()))\nEOF\npython3 -I drafts/revise.py"
+      }
+    }
+  ],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+    "spawned": 4,
+    "requested": {
+      "background": 0,
+      "foreground": 4,
+      "unset": 0
+    },
+    "started_in_background": 0,
+    "max_depth": 1,
+    "spawned_by_subagents": 0,
+    "completed": 4,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {
+      "web-fetch": 1,
+      "lesson-planner": 1,
+      "lesson-reviewer": 2
+    }
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 47,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "Your lesson on O3 is ready: `lessons/0001-context-and-memory.html`.\n\nIt covers:\n- the context window and why to keep it small\n- what your program resends between steps, and how to trim it\n- notes as memory between sessions\n- retrieving pages from long manuals\n- deciding whether to include, fetch or save each piece of information, and what that does to input cost\n\n**Before you rely on it:**\n- **Length:** it's probably longer than 10 minutes. I cut some material, but the review fixes added more, and I didn't get a word count.\n- **Review:** the draft went through two review passes. My fixes after the second pass weren't re-reviewed.\n- **Uncited part:** the general description of how manuals are split into passages and searched has no source linked.\n- **Numbers:** the token counts and prices in the examples are invented, so don't quote them at your design review.\n\nI also made a one-page cheat sheet (`cheatsheets/context-and-memory.html`). A five-item quiz (quiz 0002) is ready when you are. Your two attempts at quiz 0001 are still ungraded, and I can grade them if you like.\n\nAsk me about anything in the lesson that's unclear.",
+  "ttft_ms": 1598,
+  "type": "result",
+  "duration_ms": 426396,
+  "uuid": "a5a181fa-b464-48e2-a329-b18e091ab824",
+  "ttft_stream_ms": 923,
+  "time_to_request_ms": 298,
+  "first_content_frame_ms": 923,
+  "queued_turn_count": 0,
+  "result_index": 0,
+  "model_usage_since_last_result": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 44,
+      "outputTokens": 58341,
+      "cacheReadInputTokens": 815124,
+      "cacheCreationInputTokens": 255868,
+      "webSearchRequests": 0,
+      "costUSD": 1.4446393999999998,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 11929,
+      "cacheCreationEphemeral5mInputTokens": 162562,
+      "cacheCreationEphemeral1hInputTokens": 93306,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    },
+    "claude-haiku-5-5": {
+      "inputTokens": 112627,
+      "outputTokens": 14237,
+      "cacheReadInputTokens": 3244,
+      "cacheCreationInputTokens": 56642,
+      "webSearchRequests": 3,
+      "costUSD": 0.055493890000000004,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 7197,
+      "cacheCreationEphemeral5mInputTokens": 56642,
+      "cacheCreationEphemeral1hInputTokens": 0,
+      "canonicalModel": "claude-haiku-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "credential_expires_at": "2026-12-19T03:41:15.293Z",
+  "written_at": "2026-12-02T20:21:55.846Z"
+}

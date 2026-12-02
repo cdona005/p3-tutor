@@ -1,0 +1,43 @@
+{
+  "quiz": "0001",
+  "submission": "s1",
+  "items": [
+    {
+      "id": "q1",
+      "verdict": "wrong",
+      "misconception": "M1",
+      "feedback": "- You chose 'any folder of files'. That is wrong: a database is an organized collection of data built so it can be stored, searched and updated easily. A plain folder has no structure for any of that.\n- Misconception M1: treating a database as any stored data. It is tempting because a database does live in files on disk, but the organization and the ability to search and update are what make it a database.\n- Read more: not taught yet, since no lesson or cheat sheet exists in the workspace. Ask for a lesson on database basics."
+    },
+    {
+      "id": "q2",
+      "verdict": "wrong",
+      "misconception": null,
+      "feedback": "- You answered 75. The answer is 25 rows.\n- You multiplied 25 students by 3 columns. One row holds one student, so 25 students means 25 rows. Columns (id, name, major) set how much each row stores, not how many rows exist.\n- Think of a list of 25 objects, each with 3 fields: the list has 25 elements, not 75.\n- Read more: not taught yet. Ask for a lesson on tables, rows and columns."
+    },
+    {
+      "id": "q3",
+      "verdict": "partial",
+      "misconception": null,
+      "feedback": "- Right: a primary key uniquely identifies each row in its table.\n- Missing: 'a key that's from another table' is too vague. A foreign key is a column that references the primary key of another table, and that reference is what links the two tables.\n- This matters because the question asks for the difference. The difference is that a primary key identifies rows in its own table, while a foreign key points to rows in a different table.\n- Read more: not taught yet. Ask for a lesson on keys and relationships."
+    },
+    {
+      "id": "q4",
+      "verdict": "correct",
+      "misconception": null,
+      "feedback": "- Correct. A row is one record. A column is one attribute across all records. In CS terms, a row is like one object and the columns are its fields."
+    },
+    {
+      "id": "q5",
+      "verdict": "correct",
+      "misconception": null,
+      "feedback": "- Correct. SQL is the language you use to query and modify a database."
+    },
+    {
+      "id": "q6",
+      "verdict": "wrong",
+      "misconception": null,
+      "feedback": "- You chose 'less disk space than any file'. That is wrong. Databases do not always use less space, and 'any file' makes the claim false anyway.\n- The real reason is concurrency and safety: a database lets many users find and update the same data at the same time without overwriting each other's changes. With separate files, two programs writing the same file can clobber each other, like a race condition with no locks.\n- Read more: not taught yet. Ask for a lesson on why databases are used."
+    }
+  ],
+  "summary": "Wrong: q1 (what a database is), q2 (counting rows) and q6 (why use a database). Partial: q3 (foreign key). Fix first: a foreign key is a column that references another table's primary key, and the number of rows equals the number of records, whatever the column count. You picked the right definition of a row in q4 but did not apply it to count rows in q2. Next step: ask for a lesson on database basics, then redo q1, q2, q3 and q6 in your own words."
+}

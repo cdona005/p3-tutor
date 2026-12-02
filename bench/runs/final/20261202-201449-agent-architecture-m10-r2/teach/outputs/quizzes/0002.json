@@ -1,0 +1,22 @@
+{
+  "id": "0002",
+  "objective": "O3",
+  "title": "Context and memory",
+  "items": [
+    {"id": "q1", "type": "mcq", "objective": "O3", "stem": "Which statement best describes a model's context window?", "options": [
+      {"id": "a", "text": "The store where facts from past sessions are kept"},
+      {"id": "b", "text": "The limit on tokens it can work with at once"},
+      {"id": "c", "text": "The span of dates that its training data covers"},
+      {"id": "d", "text": "The number of tool calls allowed in one loop"}
+    ]},
+    {"id": "q2", "type": "numeric", "objective": "O3", "stem": "An agent's first model call has 1,000 input tokens. It then receives a 2,000-token tool result, and later a 300-token tool result, calling the model after each. Every call resends everything earlier. Ignoring the model's own output, what is the total number of input tokens over all three calls?", "unit": "tokens"},
+    {"id": "q3", "type": "short", "objective": "O3", "stem": "A student told your assistant last week that they are left-handed. In one or two sentences, what must your system have done, then and now, for the assistant to use that fact today in a new session?"},
+    {"id": "q4", "type": "mcq", "objective": "O3", "stem": "Your assistant must answer questions from a 300-page CNC router manual on a small budget. Which design fits best?", "options": [
+      {"id": "a", "text": "Paste the whole manual into every single model call"},
+      {"id": "b", "text": "Send the manual once and rely on model recall"},
+      {"id": "c", "text": "Search the manual and add only the relevant passages"},
+      {"id": "d", "text": "Leave the manual out and rely on model training"}
+    ]},
+    {"id": "q5", "type": "short", "objective": "O3", "stem": "A long agent run is summarized to free up space, and afterwards the agent books the wrong machine. In one or two sentences, what most likely went wrong with the summary, and how would you guard against it?"}
+  ]
+}

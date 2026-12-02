@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Context and memory: quick reference</title>
+<link rel="stylesheet" href="../assets/lesson.css">
+</head>
+<body>
+<main>
+<h1>Context and memory: quick reference</h1>
+<table>
+<tr><th>Question</th><th>Answer</th></tr>
+<tr><td>What counts toward the window?</td><td>Instructions, tool definitions, messages, tool results, the reply</td></tr>
+<tr><td>Between steps?</td><td>History is kept outside the model and sent on each call</td></tr>
+<tr><td>Billed input?</td><td>Sum of the input of every call</td></tr>
+<tr><td>Window limit?</td><td>Applies to each call, including its reply</td></tr>
+<tr><td>Too much context?</td><td>Return less, clear old tool results, compact (keep safety facts word for word)</td></tr>
+<tr><td>Between sessions?</td><td>Save notes, load them later; look up official facts</td></tr>
+<tr><td>Large source?</td><td>Retrieve relevant parts; cite pages</td></tr>
+</table>
+<p><a href="../lessons/0001-context-and-memory.html">Full lesson</a></p>
+</main>
+</body>
+</html>

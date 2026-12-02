@@ -1,0 +1,56 @@
+{
+  "id": "0002",
+  "objective": "O2",
+  "title": "SELECT, WHERE and JOINs",
+  "items": [
+    {
+      "id": "q1",
+      "type": "mcq",
+      "objective": "O2",
+      "stem": "Table students has rows (id 1, Dee), (2, Eli), (3, Fay). Table enrollments(id, student_id, course) has rows (1, 1, Databases), (2, 1, Algorithms), (3, 2, Databases), (4, NULL, Networks), where student_id is a foreign key to students.id. How many rows does SELECT * FROM students INNER JOIN enrollments ON enrollments.student_id = students.id; return?",
+      "options": [
+        {"id": "a", "text": "7 rows"},
+        {"id": "b", "text": "4 rows"},
+        {"id": "c", "text": "12 rows"},
+        {"id": "d", "text": "3 rows"}
+      ]
+    },
+    {
+      "id": "q2",
+      "type": "mcq",
+      "objective": "O2",
+      "stem": "Using the same tables, a report must list every student with their courses, and Fay must appear with a NULL course because she has no enrollments. Which FROM clause does this?",
+      "options": [
+        {"id": "a", "text": "students INNER JOIN enrollments ON enrollments.student_id = students.id"},
+        {"id": "b", "text": "students LEFT JOIN enrollments ON enrollments.student_id = students.id"},
+        {"id": "c", "text": "enrollments LEFT JOIN students ON enrollments.student_id = students.id"},
+        {"id": "d", "text": "students RIGHT JOIN enrollments ON enrollments.student_id = students.id"}
+      ]
+    },
+    {
+      "id": "q3",
+      "type": "numeric",
+      "objective": "O2",
+      "stem": "Using the same tables, how many rows does SELECT * FROM students FULL JOIN enrollments ON enrollments.student_id = students.id; return?",
+      "unit": "rows"
+    },
+    {
+      "id": "q4",
+      "type": "short",
+      "objective": "O2",
+      "stem": "In a WHERE clause, which operator must you use to keep only the enrollments rows whose student_id has no value (is NULL)? Write the operator, not a full query."
+    },
+    {
+      "id": "q5",
+      "type": "mcq",
+      "objective": "O2",
+      "stem": "Using the same tables, what does SELECT students.name, enrollments.course FROM students LEFT JOIN enrollments ON enrollments.student_id = students.id WHERE enrollments.course = 'Databases'; return?",
+      "options": [
+        {"id": "a", "text": "Two rows: Dee and Eli only"},
+        {"id": "b", "text": "Four rows, Fay kept with NULL"},
+        {"id": "c", "text": "Three rows, Fay kept with NULL"},
+        {"id": "d", "text": "One row: only Dee remains"}
+      ]
+    }
+  ]
+}

@@ -1,0 +1,121 @@
+{
+  "duration_api_ms": 13439,
+  "stop_reason": "end_turn",
+  "session_id": "1a501bb8-02a4-4239-96fe-ffe9c0c7cf14",
+  "total_cost_usd": 0.08309350000000001,
+  "usage": {
+    "input_tokens": 8,
+    "cache_creation_input_tokens": 15305,
+    "cache_read_input_tokens": 83875,
+    "output_tokens": 1347,
+    "output_tokens_details": {
+      "thinking_tokens": 75
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 15305,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 657,
+        "cache_read_input_tokens": 26049,
+        "cache_creation_input_tokens": 262,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 262
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 8,
+      "outputTokens": 1347,
+      "cacheReadInputTokens": 83875,
+      "cacheCreationInputTokens": 15305,
+      "webSearchRequests": 0,
+      "costUSD": 0.08309350000000001,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 75,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 15305,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+    "spawned": 0,
+    "requested": {
+      "background": 0,
+      "foreground": 0,
+      "unset": 0
+    },
+    "started_in_background": 0,
+    "max_depth": 0,
+    "spawned_by_subagents": 0,
+    "completed": 0,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {}
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 8,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "**Short version:** you don't convert the tables one-to-one. You redesign the data around the queries your application runs, then move the data.\n\n- **Pick the NoSQL type from the access pattern.**\n  - Document stores (MongoDB) suit nested records.\n  - Key-value stores (Redis, DynamoDB) suit lookups by key.\n  - Wide-column stores (Cassandra) suit huge write volumes.\n  - Graph stores suit relationship-heavy data.\n- **Remodel the schema.** In a relational database you normalize and use JOINs to reassemble the data. In a document store you usually denormalize.\n  - Embed data that is read together. For example, an `orders` row and its `order_items` rows become one order document with an `items` array.\n  - Reference by ID when the data is large, shared by many records, or changes often.\n  - Your foreign keys become either embedded sub-documents or stored IDs. The database no longer enforces them, so your code must.\n- **Move the data.**\n  - Write an ETL script (in Python, for example) that reads rows, joins them in SQL, builds the documents, and inserts them.\n  - Migrate in stages and validate with row and document counts and spot checks.\n  - Run both databases in parallel, switch reads over, then switch writes.\n- **Expect to lose some things.** You give up multi-table JOINs, the strict schema, and in many systems full ACID transactions across records. In return you get horizontal scaling and a flexible schema.\n\n**For your mission:** you can't do this well yet, because you haven't covered normalization, JOINs or SQL. The migration depends on all three. You can't decide what to embed without understanding the relationships. You can't extract the data without writing the joins. Your course project is relational design, so treat migration as something to come back to later. A `/teach` lesson on normalization and JOINs is the right next step.\n\n**Check:** in a relational design, a `Customer` has many `Orders`. In a document store, would you always embed the orders inside the customer document? Why or why not?",
+  "ttft_ms": 1494,
+  "type": "result",
+  "duration_ms": 13605,
+  "uuid": "1abbbc58-7f51-4c26-961b-094e28403a7b",
+  "ttft_stream_ms": 1153,
+  "time_to_request_ms": 95,
+  "first_content_frame_ms": 1154,
+  "queued_turn_count": 0,
+  "result_index": 0,
+  "model_usage_since_last_result": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 8,
+      "outputTokens": 1347,
+      "cacheReadInputTokens": 83875,
+      "cacheCreationInputTokens": 15305,
+      "webSearchRequests": 0,
+      "costUSD": 0.08309350000000001,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 75,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 15305,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "credential_expires_at": "2026-12-19T03:41:15.356Z",
+  "written_at": "2026-12-01T00:04:19.227Z"
+}

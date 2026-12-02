@@ -1,0 +1,181 @@
+{
+  "duration_api_ms": 534928,
+  "stop_reason": "end_turn",
+  "session_id": "74baf05d-66ed-4461-a9a7-15836331bcd9",
+  "total_cost_usd": 1.6998367900000004,
+  "usage": {
+    "input_tokens": 32,
+    "cache_creation_input_tokens": 117929,
+    "cache_read_input_tokens": 1151783,
+    "output_tokens": 47104,
+    "output_tokens_details": {
+      "thinking_tokens": 2461
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 117929,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 500,
+        "cache_read_input_tokens": 117542,
+        "cache_creation_input_tokens": 11393,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 11393
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 56,
+      "outputTokens": 70474,
+      "cacheReadInputTokens": 1327783,
+      "cacheCreationInputTokens": 247380,
+      "webSearchRequests": 0,
+      "costUSD": 1.6329738000000003,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 13851,
+      "cacheCreationEphemeral5mInputTokens": 129451,
+      "cacheCreationEphemeral1hInputTokens": 117929,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    },
+    "claude-haiku-5-5": {
+      "inputTokens": 101564,
+      "outputTokens": 19637,
+      "cacheReadInputTokens": 3284,
+      "cacheCreationInputTokens": 54842,
+      "webSearchRequests": 4,
+      "costUSD": 0.06686299000000001,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 10386,
+      "cacheCreationEphemeral5mInputTokens": 54842,
+      "cacheCreationEphemeral1hInputTokens": 0,
+      "canonicalModel": "claude-haiku-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [
+    {
+      "tool_name": "Bash",
+      "tool_use_id": "toolu_016i7HKuWE1cPR1vkV8fCrJK",
+      "tool_input": {
+        "command": "mkdir -p /tmp/p3-q_5ymq0k/drafts/lessons && cd /tmp/p3-q_5ymq0k && cat > drafts/build.py <<'EOF'\nimport re\nt=open('.claude/skills/teach/references/lesson-template.html').read()\nstyle=t[t.index('  <style>'):t.index('</style>')+8]\nscript=t[t.index('<script>\\n  //'):t.index('</body>')]\n\ndef check(q,opts,ans,label=\"Check yourself\"):\n    lis=\"\".join(f'<li><button type=\"button\" data-correct=\"{\"true\" if c else \"false\"}\" data-why=\"{w}\">{o}</button></li>\\n' for o,c,w in opts)\n    return f'<div class=\"check\" data-check><span class=\"label\">{label}</span><p>{q}</p><ul class=\"choices\">\\n{lis}</ul><p class=\"feedback\" aria-live=\"polite\"></p><details><summary>Show the answer</summary><p>{ans}</p></details></div>\\n'\n\nCE=\"https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents\"\nCW=\"https://platform.claude.com/docs/en/build-with-claude/context-windows\"\nMA=\"https://platform.claude.com/docs/en/build-with-claude/working-with-messages\"\nLC=\"https://docs.langchain.com/oss/python/concepts/memory\"\nCR=\"https://www.anthropic.com/news/contextual-retrieval\"\n\ndef box(x,y,w,h,extra=\"\"): return f'<rect x=\"{x}\" y=\"{y}\" width=\"{w}\" height=\"{h}\" rx=\"6\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" {extra}/>'\ndef txt(x,y,s,a=\"middle\"): return f'<text x=\"{x}\" y=\"{y}\" text-anchor=\"{a}\" fill=\"currentColor\" font-family=\"system-ui, sans-serif\" font-size=\"18\">{s}</text>'\ndef fig(n,h,title,inner,cap): return f'<figure><svg viewBox=\"0 0 640 {h}\" role=\"img\" aria-labelledby=\"f{n}\"><title id=\"f{n}\">{title}</title>{inner}</svg><figcaption>Figure {n}. {cap}</figcaption></figure>\\n'\n\nf1=box(10,20,620,110)+\"\".join(box(x,45,w,60)+txt(x+w/2,81,s) for x,w,s in [(20,115,\"instructions\"),(140,70,\"tools\"),(215,110,\"messages\"),(330,130,\"tool results\"),(465,155,\"room for reply\")])+txt(320,155,\"one context window: one shared limit\")\nf1=fig(1,170,\"One context window shared by instructions, tools, messages, tool results and the reply\",f1,\"Every part competes for the same space.\")\nf2=\"\"\nfor i,(new,old,total) in enumerate([(2000,0,\"2,000\"),(4050,2000,\"6,050\"),(150,6050,\"6,200\")]):\n    y=15+i*50; s=0.065\n    f2+=txt(10,y+24,f\"Call {i+1}\",\"start\")\n    if old: f2+=f'<rect x=\"90\" y=\"{y}\" width=\"{old*s:.0f}\" height=\"34\" fill=\"var(--rule)\" stroke=\"currentColor\"/>'\n    f2+=f'<rect x=\"{90+old*s:.0f}\" y=\"{y}\" width=\"{max(new*s,4):.0f}\" height=\"34\" fill=\"var(--accent)\" stroke=\"currentColor\"/>'\n    f2+=txt(90+total_w if False else 90+(old+new)*s+10,y+24,total,\"start\")\nf2+=txt(10,185,\"Gray: sent again. Colored: new in this call.\",\"start\")\nf2=fig(2,200,\"Input tokens for three calls: 2,000, then 6,050, then 6,200\",f2,\"Old content is sent, and paid for, again.\")\ndefs='<defs><marker id=\"ar\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto\"><path d=\"M0,0 L10,5 L0,10 z\" fill=\"currentColor\"/></marker></defs>'\ndef line(a,b,c,d): return f'<line x1=\"{a}\" y1=\"{b}\" x2=\"{c}\" y2=\"{d}\" stroke=\"currentColor\" stroke-width=\"1.5\" marker-end=\"url(#ar)\"/>'\nf3=defs+box(200,20,240,80,'style=\"stroke:var(--accent)\"')+txt(320,55,\"Context window\")+txt(320,80,\"(what the model sees)\")+box(20,200,240,60)+txt(140,236,\"Saved notes\")+box(380,200,240,60)+txt(500,236,\"Machine manuals\")\nf3+=line(110,198,230,104)+line(290,104,180,198)+line(500,198,405,104)\nf3+=txt(150,135,\"program loads\",\"end\")+txt(248,175,\"agent writes\",\"start\")+txt(465,145,\"search returns\",\"start\")+txt(485,170,\"a few pages\",\"start\")\nf3=fig(3,275,\"Saved notes and manuals sit outside the context window until brought in\",f3,\"The model sees stored text only after it is brought in.\")\n\nbody=f'''<header><div class=\"kicker\">Lesson 1 &middot; 10 minutes</div>\n<h1>Context and memory: what your agent can see</h1>\n<p class=\"lead\">By the end of this lesson you can decide, for each piece of information your makerspace assistant handles, whether to put it in the context, save it, or fetch it when needed, and say what that does to cost.</p>\n<div class=\"meta\"><span>Objective O3: context and memory in an agent</span><span>About 10 minutes</span></div>\n<div class=\"box mission\"><span class=\"label\">Why this matters for you</span><p>Your assistant has to answer from long machine manuals and remember each student's training status between visits. You will have to defend how it does both, on a small budget, at your design review.</p></div></header>\n\n<section id=\"warm-up\"><h2>Warm-up</h2><div class=\"check\"><span class=\"label\">Recall</span>\n<p>A model can draw on two sources when it answers. What are they? How would it learn about a makerspace rule posted yesterday?</p>\n<details><summary>Check your answer</summary><p>What it learned in training, and the text it is given. A rule posted after training reaches it only if your program puts that text into its input. Today's lesson is about managing that input.</p></details></div></section>\n\n<section id=\"s1\"><h2>1. The context window</h2>\n<p>Why not paste every machine manual into the prompt and let the model sort it out? Because one call can only hold so much.</p>\n<p>Models measure text in <dfn>tokens</dfn>: small chunks, often a word or part of a word. The <dfn>context window</dfn> is all the text the model can reference while generating a response, <em>including the response itself</em> (<a href=\"{CW}\">context windows guide</a>). It has a fixed maximum that depends on the model.</p>\n<p>These all count toward it (<a href=\"{CW}\">same guide</a>):</p>\n<ul><li>your instructions (the system prompt)</li><li>your tool definitions</li><li>every message so far</li><li>every tool result, such as a manual page</li><li>the reply being written</li></ul>\n<p>Think of a function with a hard cap on the size of its argument and return value combined. If the input alone is too big, the API in that guide rejects the request. On its newer models, a reply that runs into the limit stops early (<a href=\"{CW}\">details</a>). Other services may handle overflow differently.</p>\n{f1}\n{check(\"Which of these takes up room in the window on a given call?\",[\n(\"A manual stored on your server\",False,\"Stored is not seen. It takes no room until your program puts some of it in the request.\"),\n(\"All text the model trained on\",False,\"Training shaped the model itself. It is not part of the request.\"),\n(\"A manual page a tool returned\",True,\"The result is added to the request, so the model can read it and it uses up space.\")],\n\"The returned manual page. Only what is in the request, plus the reply, occupies the window.\")}\n</section>\n\n<section id=\"s2\"><h2>2. Between steps: the program remembers</h2>\n<p>The model asks to search the manuals. On the next call, how does it still know the student's question?</p>\n<p>By itself, it does not. By default the API is <em>stateless</em>: you send the full conversation history with each request (<a href=\"{MA}\">Messages API guide</a>). Like a stateless HTTP server, it handles what arrives and relies on the caller for the rest.</p>\n<p>So your program keeps the history, for example a Python list called <code>messages</code>. After each step it appends the model's request and the tool's result, then sends the whole list again.</p>\n<p>Some services will store that history for you. The model still reads it as input on each call; you just are not the one resending it. LangChain calls this within-conversation state <dfn>short-term memory</dfn> (<a href=\"{LC}\">memory overview</a>).</p>\n<div class=\"box misconception\"><span class=\"label\">A common mix-up</span><p>\"The model remembers what I just said.\" Chat apps feel that way because they resend the conversation for you. Drop the question from <code>messages</code> and the model has no way to see it.</p></div>\n<div class=\"box worked\"><span class=\"label\">Worked example (token counts are made up)</span>\n<p>\"My print failed with a clogged nozzle. How do I fix it, and can you book the 3D printer Thursday?\"</p>\n<ol><li><strong>Call 1</strong> sends instructions, tool definitions and the question: 2,000 input tokens. The model asks for a manual search.</li>\n<li><strong>Call 2</strong> adds that request (50) and the manual pages it returned (4,000): 6,050. The model asks for a booking.</li>\n<li><strong>Call 3</strong> adds the booking request (50) and confirmation (100): 6,200. The model answers.</li>\n<li><strong>Window check:</strong> compare the limit with one call at a time. The largest is 6,200 plus room for the reply.</li>\n<li><strong>Bill:</strong> add all the calls: 2,000 + 6,050 + 6,200 = 14,250 input tokens. Output tokens cost extra.</li></ol></div>\n<p>Notice that you paid for the manual pages twice. Providers may discount repeated input (called caching), but it still takes up window space.</p>\n{f2}\n{check(\"The booking took one more step before answering. What happens to input cost?\",[\n(\"Only the newest tool result is billed\",False,\"The whole history is input again, not just the newest part.\"),\n(\"The whole history is billed once more\",True,\"Each call sends everything so far, so one more call pays for all of it again, plus the new part.\"),\n(\"Nothing, since the model already read it\",False,\"The model keeps nothing between calls. It reads the history afresh.\")],\n\"The whole history is sent, and billed, once more.\")}\n</section>\n\n<section id=\"s3\"><h2>3. Keep the window small</h2>\n<p>Everything fits in the window. Why care?</p>\n<p>First, cost: you saw that each extra token can be paid for on every later call. Second, quality: as the token count grows, the model gets worse at accurately recalling what is in there. This is called <dfn>context rot</dfn> (<a href=\"{CE}\">Anthropic on context engineering</a>). It is a gradual slope, not a cliff. So treat context as a budget and include the smallest set of useful text.</p>\n<table><tr><th>Remedy</th><th>Risk</th></tr>\n<tr><td>Make tools return less</td><td>The needed part is left out.</td></tr>\n<tr><td>Clear old tool results</td><td>You may have to fetch one again.</td></tr>\n<tr><td><dfn>Compaction</dfn>: summarize the history and continue from the summary (<a href=\"{CE}\">source</a>)</td><td>A detail, such as a safety condition, gets lost.</td></tr></table>\n<p>For your assistant, start by limiting what tools return. It is simple and saves money from the first long result. Add compaction only if conversations actually get long.</p>\n<div class=\"box misconception\"><span class=\"label\">A common mix-up</span><p>\"A bigger window solves memory, so put everything in.\" More room does raise the limit. You still pay for what you send, context rot still applies, and nothing carries over to a new conversation unless your program sends it.</p></div>\n{check(\"A long repair chat is compacted. What should you protect most carefully?\",[\n(\"The exact safety warnings already given\",True,\"A summary can blur or drop a condition. Keep critical facts word for word.\"),\n(\"Every raw search result ever returned\",False,\"Keeping all of them defeats the point. They are usually the bulkiest, most disposable part.\"),\n(\"The friendly greetings at the start\",False,\"Greetings carry nothing the next step needs.\")],\n\"The safety warnings: losing one can hurt someone, and they are short enough to keep verbatim.\")}\n<div class=\"check\"><span class=\"label\">Your turn: same print request</span>\n<p><code>search_manuals</code> now returns only the best section, 1,000 tokens instead of 4,000. Call 1 is still 2,000. Work out calls 2 and 3, the billed input total, and the saving. Then name one risk.</p>\n<details><summary>Show a solution</summary><p>Call 2: 2,000 + 50 + 1,000 = 3,050. Call 3: 3,050 + 150 = 3,200. Total: 2,000 + 3,050 + 3,200 = 8,250. Saving: 14,250 &minus; 8,250 = 6,000, which is 3,000 fewer tokens on each of two calls. The total is not 3,200 (that is only the last call). Risk: the fix, or a warning, is in a section that was not returned.</p></details></div>\n</section>\n\n<section id=\"s4\"><h2>4. Between sessions: save it, then load it</h2>\n<p>Sam told your assistant last week, \"I only print in PLA.\" Today Sam is back and the assistant has no idea. Why?</p>\n<p>The new conversation started with a new, empty history. Compare RAM with disk: <code>messages</code> is working state for one conversation, while a file or database lasts. The analogy stops here: nothing is paged back automatically. Your program or a tool must load saved text into the context.</p>\n<p>Information saved across conversations is <dfn>long-term memory</dfn> (<a href=\"{LC}\">memory overview</a>). One way to fill it is <dfn>note-taking</dfn>: the agent writes notes outside the context window and pulls them back in later (<a href=\"{CE}\">Anthropic</a>). Notes also help within a long task, because they survive compaction.</p>\n<p>With a <code>save_note</code> tool, a note might be:</p>\n<pre><code>{{\"student\": \"sam-01\",\n \"date\": \"2026-11-25\",\n \"note\": \"Prints only in PLA\"}}</code></pre>\n<p>Good rules for your design:</p>\n<ul><li><strong>Save little and specific.</strong> Whole transcripts are costly to reload.</li>\n<li><strong>Date notes.</strong> They go stale, and the model can write them wrongly.</li>\n<li><strong>Keep students separate.</strong> Load only the current student's notes.</li>\n<li><strong>Look up official facts.</strong> Training status should come from the makerspace's record each time it matters, not from a note the model wrote.</li></ul>\n<div class=\"box misconception\"><span class=\"label\">A common mix-up</span><p>\"The model learns from our chats, so it will remember Sam.\" Calling the model does not retrain it on the spot. Products that seem to remember you can do it by saving text and putting it back into the input.</p></div>\n{check(\"Where should the assistant get Sam's drill press certification?\",[\n(\"From a note the model saved\",False,\"A note can be stale or wrong. It should not authorize equipment use.\"),\n(\"From the official training records\",True,\"The record is the authority and reflects changes, such as an expired certification.\"),\n(\"From the model's own trained memory\",False,\"Training did not include your makerspace's records, and chats do not add them.\")],\n\"The official training records, looked up when needed.\")}\n</section>\n\n<section id=\"s5\"><h2>5. Retrieval: fetch only what you need</h2>\n<p>The CNC router manual is long, and the student's question needs one part of it. What do you send?</p>\n<p><dfn>Retrieval</dfn> means searching a stored source and putting only the matching parts into the context. It is like using a database index or <code>grep</code> instead of loading a whole file into your answer.</p>\n<p>It can happen before the model call: your program searches, then includes the results. Or the agent can do it <em>just in time</em>: it holds light references, such as file paths or links, and loads content with a tool while it works (<a href=\"{CE}\">Anthropic</a>). Your <code>search_manuals</code> tool is this second kind.</p>\n<p>A common setup splits documents into small chunks and searches them by exact words, by meaning, or both (<a href=\"{CR}\">Contextual Retrieval</a>).</p>\n<p>Search can miss. To limit the damage:</p>\n<ul><li>return page numbers with the text, so answers can be checked</li><li>have the assistant say when it found nothing relevant</li><li>always include the machine's safety page, since a warning may sit far from the matching text</li></ul>\n<p>Retrieval is not always worth it. For a small enough source, you can simply include all of it (<a href=\"{CR}\">same article</a>), if the cost per call is acceptable.</p>\n<div class=\"box misconception\"><span class=\"label\">A common mix-up</span><p>\"Once it has searched the manual, the model knows the manual.\" It saw a few pieces, as input, for that conversation. The rest it never read.</p></div>\n{f3}\n<table><tr><th>Information</th><th>Where it goes</th></tr>\n<tr><td>Today's question</td><td>In context</td></tr>\n<tr><td>Sam's material preference</td><td>Saved, loaded when Sam returns</td></tr>\n<tr><td>CNC router manual</td><td>Stored, retrieved in parts</td></tr></table>\n{check(\"The makerspace rules are half a page and apply to every request. Best choice?\",[\n(\"Search for rules only when asked\",False,\"The student may not ask, and a rule that applies would be missed. Searching adds little for something this small.\"),\n(\"Save rules inside each student's notes\",False,\"Rules are shared, not per student. Copies would go out of date separately.\"),\n(\"Include the rules in every call\",True,\"They are short and always relevant, so the cost is small and nothing depends on a search.\")],\n\"Include them in every call.\")}\n</section>\n\n<section id=\"summary\"><h2>Summary</h2><div class=\"box summary\"><ul>\n<li>The model sees only what is in the context window, which has a limit.</li>\n<li>Between steps, the history is kept outside the model and fed back in each call, so cost adds up.</li>\n<li>Smaller context is cheaper and often more reliable; trimming can lose details.</li>\n<li>Between sessions, only what was saved and loaded again is available.</li>\n<li>Retrieval brings in the relevant parts of a large source when needed.</li></ul>\n<p><strong>Say it in your own words:</strong> explain to a teammate why the assistant forgets Sam, what you would save, and what you would retrieve instead.</p></div></section>\n\n<section id=\"further\" class=\"go-further\"><h2>Go further</h2>\n<p><strong>Read next:</strong> <a href=\"{CE}\">Effective context engineering for AI agents</a>, which connects budgets, compaction, notes and just-in-time retrieval.</p>\n<ul><li><a href=\"{CW}\">Context windows</a>: what counts and what overflows.</li>\n<li><a href=\"{MA}\">Using the Messages API</a>: how history is sent.</li>\n<li><a href=\"{LC}\">Memory overview</a>: short-term and long-term memory.</li>\n<li><a href=\"{CR}\">Contextual Retrieval</a>: improving search over documents.</li></ul>\n<p><strong>Test it with others:</strong> the <a href=\"https://forum.langchain.com/c/forum-feedback/2\">LangChain Forum</a>; look for its agent discussions and ask for critique of your memory plan.</p></section>\n\n<footer class=\"closing\"><p>Anything unclear? Ask me in the chat; I can explain any part again or go deeper.</p>\n<p>A short quiz on this lesson is ready (quiz 0002): ask me for it when you want to check what stuck.</p></footer>'''\n\npage=f'''<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n<meta name=\"p3-minutes\" content=\"10\">\n<meta name=\"p3-objective\" content=\"O3\">\n<title>Context and memory: what your agent can see</title>\n{style}\n</head>\n<body>\n<main>\n{body}\n</main>\n{script}</body>\n</html>\n'''\nopen('drafts/lessons/0001-context-and-memory.html','w').write(page)\nv=re.sub(r'(?s)<(script|style)>.*?</\\1>','',page)\nprint(len(re.sub(r'<[^>]+>',' ',re.sub(r'data-why=\"[^\"]*\"','',v)).split()))\nEOF\npython3 -I drafts/build.py"
+      }
+    },
+    {
+      "tool_name": "Bash",
+      "tool_use_id": "toolu_014tyGR4y5UMB3jvBXNAZ3ay",
+      "tool_input": {
+        "command": "python3 -I drafts/build.py",
+        "description": "Build draft lesson and count words"
+      }
+    },
+    {
+      "tool_name": "Bash",
+      "tool_use_id": "toolu_0169WDUwaq3dgsBMuxcu8kDv",
+      "tool_input": {
+        "command": "cd /tmp/p3-q_5ymq0k/drafts && sed -i -f edit.sed lessons/0001-context-and-memory.html && grep -c . lessons/0001-context-and-memory.html && sed 's/<[^>]*>/ /g' lessons/0001-context-and-memory.html | wc -w",
+        "description": "Apply review edits and count words"
+      }
+    }
+  ],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+    "spawned": 4,
+    "requested": {
+      "background": 0,
+      "foreground": 4,
+      "unset": 0
+    },
+    "started_in_background": 0,
+    "max_depth": 1,
+    "spawned_by_subagents": 0,
+    "completed": 4,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {
+      "web-fetch": 1,
+      "lesson-planner": 1,
+      "lesson-reviewer": 2
+    }
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 49,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "Everything is written, and this is the wrap-up.\n\n**Lesson:** `lessons/0001-context-and-memory.html` (objective O3, planned for 10 minutes). It covers:\n- what fills the context window\n- why your program resends history between steps, and what that costs\n- how to keep the window small\n- saving and loading notes between sessions\n- retrieval from long manuals\n\nIt ties each to your makerspace assistant, with practice checks along the way.\n\n**Also ready:** quiz 0002 (five questions) whenever you want it, and a one-page reference at `cheatsheets/context-and-memory.html`.\n\n**Limits to know about:**\n- **Length:** it will probably take you longer than 10 minutes. The reviewer estimated about 14.5 minutes before my last round of cuts, and I couldn't recount because the shell command needed approval.\n- **Review:** the lesson had two review passes. The fixes from the second weren't reviewed again.\n- **Left out:** prompt caching and how to chunk manuals aren't taught yet, so don't count on caching savings in your budget.\n- **Community:** I didn't find a suitable forum I could verify, so the lesson doesn't recommend one.\n- **Leftover files:** `drafts/` contains an older draft and two unused helper scripts (`build.py`, `edit.sed`) that you can delete.\n\nQuiz 0001 also has two attempts that haven't been graded; I can grade them if you like. Ask me about anything in the lesson that isn't clear.",
+  "ttft_ms": 1542,
+  "type": "result",
+  "duration_ms": 500301,
+  "uuid": "26b51dcb-91e0-4725-bfa8-fa778a594341",
+  "ttft_stream_ms": 829,
+  "time_to_request_ms": 292,
+  "first_content_frame_ms": 830,
+  "queued_turn_count": 0,
+  "result_index": 0,
+  "model_usage_since_last_result": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 56,
+      "outputTokens": 70474,
+      "cacheReadInputTokens": 1327783,
+      "cacheCreationInputTokens": 247380,
+      "webSearchRequests": 0,
+      "costUSD": 1.6329738000000003,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 13851,
+      "cacheCreationEphemeral5mInputTokens": 129451,
+      "cacheCreationEphemeral1hInputTokens": 117929,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    },
+    "claude-haiku-5-5": {
+      "inputTokens": 101564,
+      "outputTokens": 19637,
+      "cacheReadInputTokens": 3284,
+      "cacheCreationInputTokens": 54842,
+      "webSearchRequests": 4,
+      "costUSD": 0.06686299000000001,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 10386,
+      "cacheCreationEphemeral5mInputTokens": 54842,
+      "cacheCreationEphemeral1hInputTokens": 0,
+      "canonicalModel": "claude-haiku-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "credential_expires_at": "2026-12-19T03:41:15.293Z",
+  "written_at": "2026-12-02T20:14:39.628Z"
+}

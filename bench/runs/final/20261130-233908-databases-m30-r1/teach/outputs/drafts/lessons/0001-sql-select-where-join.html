@@ -1,0 +1,641 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="p3-minutes" content="30">
+  <meta name="p3-objective" content="O2">
+  <title>Your first SQL queries: SELECT, WHERE and the four JOINs</title>
+  <style>
+    :root {
+      --bg: #fffdf8;
+      --text: #1f1d1a;
+      --muted: #6b665e;
+      --rule: #e4dfd4;
+      --accent: #9a4517;
+      --accent-soft: #f7ede4;
+      --warn: #8c2f39;
+      --warn-soft: #f9eaec;
+      --ok: #2f6b3a;
+      --ok-soft: #e7f2e9;
+      --code-bg: #f3efe6;
+      --serif: Charter, "Bitstream Charter", "Iowan Old Style", "Sitka Text", Cambria, Georgia, serif;
+      --sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      --mono: ui-monospace, "Cascadia Code", "SF Mono", Menlo, Consolas, monospace;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #171614;
+        --text: #e9e5dc;
+        --muted: #a49e93;
+        --rule: #36332e;
+        --accent: #eaa77a;
+        --accent-soft: #2c231d;
+        --warn: #f0a3ac;
+        --warn-soft: #2f1f22;
+        --ok: #9fd3a8;
+        --ok-soft: #1c2a1f;
+        --code-bg: #23211e;
+      }
+    }
+    * { box-sizing: border-box; }
+    html { font-size: 19px; -webkit-text-size-adjust: 100%; }
+    body { margin: 0; background: var(--bg); color: var(--text); font-family: var(--serif); line-height: 1.6; }
+    main { max-width: 40rem; margin: 0 auto; padding: 3rem 1.25rem 4rem; }
+    p, li { hyphens: auto; }
+    a { color: var(--accent); text-decoration-thickness: 1px; text-underline-offset: 2px; }
+    h1, h2, h3 { line-height: 1.25; font-weight: 600; }
+    h1 { font-size: 2.1rem; margin: 0.25rem 0 1rem; }
+    h2 { font-size: 1.45rem; margin: 3rem 0 0.75rem; }
+    h3 { font-size: 1.1rem; margin: 2rem 0 0.5rem; }
+    .kicker, .label, .meta, .section-time, figcaption, summary, th, nav.toc, footer.closing {
+      font-family: var(--sans);
+    }
+    .kicker { font-size: 0.78rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
+    .lead { font-size: 1.15rem; }
+    .meta { display: flex; flex-wrap: wrap; gap: 0.5rem 1.25rem; font-size: 0.85rem; color: var(--muted);
+            border-top: 1px solid var(--rule); border-bottom: 1px solid var(--rule); padding: 0.5rem 0; margin: 1.5rem 0; }
+    nav.toc { font-size: 0.9rem; margin: 1.5rem 0 2rem; }
+    nav.toc ol { padding-left: 1.2rem; margin: 0.4rem 0 0; }
+    .section-time { font-size: 0.8rem; font-weight: 400; color: var(--muted); margin-left: 0.4rem; white-space: nowrap; }
+    dfn { font-style: normal; font-weight: 600; }
+    aside.note { font-size: 0.9rem; color: var(--muted); border-left: 2px solid var(--rule); padding-left: 1rem; margin: 1.25rem 0; }
+    .box { border-radius: 6px; padding: 1rem 1.25rem; margin: 1.75rem 0; }
+    .box > :first-child { margin-top: 0; }
+    .box > :last-child { margin-bottom: 0; }
+    .label { display: block; font-size: 0.72rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; margin-bottom: 0.4rem; }
+    .mission { background: var(--accent-soft); }
+    .mission .label { color: var(--accent); }
+    .misconception { background: var(--warn-soft); border-left: 4px solid var(--warn); }
+    .misconception .label { color: var(--warn); }
+    .worked { border: 1px solid var(--rule); }
+    .worked ol { padding-left: 1.3rem; }
+    .summary { border: 1px solid var(--rule); }
+    figure { margin: 2rem 0; }
+    figure svg { display: block; width: 100%; height: auto; }
+    figcaption { font-size: 0.85rem; color: var(--muted); margin-top: 0.5rem; }
+    table { width: 100%; border-collapse: collapse; font-size: 0.92rem; margin: 1.5rem 0; }
+    th, td { text-align: left; vertical-align: top; padding: 0.45rem 0.6rem; border-bottom: 1px solid var(--rule); }
+    th { font-size: 0.78rem; letter-spacing: 0.05em; text-transform: uppercase; color: var(--muted); }
+    code, pre { font-family: var(--mono); font-size: 0.85em; background: var(--code-bg); border-radius: 4px; }
+    code { padding: 0.1em 0.3em; }
+    pre { padding: 1rem; overflow-x: auto; line-height: 1.45; }
+    pre code { padding: 0; background: none; font-size: 1em; }
+    .check { border: 1px solid var(--rule); border-radius: 6px; padding: 1rem 1.25rem; margin: 1.75rem 0; }
+    .check .label { color: var(--accent); }
+    .check p { margin: 0.25rem 0; }
+    .choices { list-style: none; padding: 0; margin: 0.75rem 0 0; display: grid; gap: 0.5rem; }
+    .choices button { width: 100%; text-align: left; font: inherit; font-size: 0.95rem; color: inherit; background: transparent;
+                      border: 1px solid var(--rule); border-radius: 6px; padding: 0.55rem 0.8rem; cursor: pointer; }
+    .choices button:hover { border-color: var(--accent); }
+    .choices button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+    .choices button.right { border-color: var(--ok); background: var(--ok-soft); }
+    .choices button.wrong { border-color: var(--warn); background: var(--warn-soft); }
+    .feedback { font-size: 0.95rem; margin: 0.6rem 0 0; }
+    .feedback:empty { margin: 0; }
+    details { margin-top: 0.75rem; }
+    summary { font-size: 0.85rem; color: var(--accent); cursor: pointer; }
+    details > :not(summary) { margin: 0.5rem 0 0; }
+    .go-further li { margin-bottom: 0.6rem; }
+    footer.closing { margin-top: 3rem; padding-top: 1rem; border-top: 1px solid var(--rule); font-size: 0.9rem; color: var(--muted); }
+    @media (max-width: 32rem) {
+      html { font-size: 17px; }
+      h1 { font-size: 1.75rem; }
+      main { padding-top: 2rem; }
+    }
+    @media print {
+      :root { --bg: #fff; --text: #000; --muted: #444; --rule: #ccc; --accent: #000; --accent-soft: #f2f2f2;
+              --warn: #000; --warn-soft: #f2f2f2; --ok: #000; --ok-soft: #fff; --code-bg: #f2f2f2; }
+      html { font-size: 11.5pt; }
+      main { max-width: none; padding: 0; }
+      nav.toc { display: none; }
+      a[href^="http"]::after { content: " (" attr(href) ")"; font-size: 0.8em; word-break: break-all; }
+      .box, .check, figure, table, pre { break-inside: avoid; }
+    }
+  </style>
+</head>
+<body>
+<main>
+
+  <header>
+    <div class="kicker">Lesson 1 &middot; 30 minutes</div>
+    <h1>Your first SQL queries: SELECT, WHERE and the four JOINs</h1>
+    <p class="lead">By the end of this lesson you can write a <code>SELECT ... FROM ... WHERE</code> query and a two-table <code>JOIN</code> on a foreign key, and you can say which join type (inner, left, right or full) answers a given question.</p>
+    <div class="meta">
+      <span>Objective O2: basic SQL queries and the types of JOIN</span>
+      <span>About 30 minutes</span>
+      <span>Builds on your first session: keys and records</span>
+    </div>
+    <div class="box mission">
+      <span class="label">Why this matters for you</span>
+      <p>Your mission is to design a database for your course project and pull data out of it with SQL. Every query in that project will be built from the clauses in this lesson. The mission also says you want to know when to use an inner join and when to use an outer join: that choice is the second half of this lesson, and a wrong choice silently drops rows from your results.</p>
+    </div>
+  </header>
+
+  <nav class="toc" aria-label="In this lesson">
+    <strong>In this lesson</strong>
+    <ol>
+      <li><a href="#warm-up">Warm-up</a></li>
+      <li><a href="#s1">SELECT and FROM</a></li>
+      <li><a href="#s2">WHERE</a></li>
+      <li><a href="#s3">JOIN ... ON and INNER JOIN</a></li>
+      <li><a href="#s4">LEFT and RIGHT joins</a></li>
+      <li><a href="#s5">FULL joins and choosing a join</a></li>
+      <li><a href="#practice">Worked example and practice</a></li>
+      <li><a href="#summary">Summary</a></li>
+      <li><a href="#further">Go further</a></li>
+    </ol>
+  </nav>
+
+  <section id="warm-up">
+    <h2>Warm-up <span class="section-time">2 min</span></h2>
+    <p>Joins rest on keys, so recall them first. Answer from memory, then check.</p>
+    <div class="check">
+      <span class="label">Recall 1</span>
+      <p>What is a primary key?</p>
+      <details>
+        <summary>Check your answer</summary>
+        <p>A column (or set of columns) whose value uniquely identifies each row in a table. In this lesson every table has an <code>id</code> column that does this job.</p>
+      </details>
+    </div>
+    <div class="check">
+      <span class="label">Recall 2</span>
+      <p>What is a foreign key, and which key does it point at?</p>
+      <details>
+        <summary>Check your answer</summary>
+        <p>A column that stores the primary key value of a row in another table, linking the two rows. A join uses that link: it pairs each row with the row its foreign key points at.</p>
+      </details>
+    </div>
+  </section>
+
+  <section id="s1">
+    <h2>SELECT and FROM: reading a table <span class="section-time">4 min</span></h2>
+    <p>In Python, to get the titles out of a list of post objects you would loop and pick the <code>title</code> field. SQL has a one-line version of that. Which columns do you want, and from which table?</p>
+    <p>A <dfn>query</dfn> is a request to the database for data. The simplest query has two clauses:</p>
+    <ul>
+      <li><code>SELECT</code> lists the columns you want, separated by commas. <code>*</code> means every column.</li>
+      <li><code>FROM</code> names the table to read.</li>
+      <li>A semicolon ends the statement. Keywords are not case-sensitive, but writing them in capitals makes queries easier to read.</li>
+    </ul>
+    <p>All the examples in this lesson use one small forum database. Figure 1 shows it. <code>users</code> has three rows. <code>posts</code> has four rows, and each post points at its author through <code>user_id</code>, a foreign key to <code>users.id</code>. Two details are deliberate: Cy has written no posts, and post 13 has no author (<code>user_id</code> is <code>NULL</code>, which means "no value"). They will matter later.</p>
+
+    <figure>
+      <svg viewBox="0 0 640 300" role="img" aria-labelledby="fig1-title">
+        <title id="fig1-title">The users table with 3 rows and the posts table with 4 rows</title>
+        <g fill="none" stroke="currentColor" stroke-width="1.5">
+          <rect x="10" y="50" width="190" height="130"/>
+          <line x1="10" y1="80" x2="200" y2="80"/>
+          <line x1="10" y1="110" x2="200" y2="110"/>
+          <line x1="10" y1="140" x2="200" y2="140"/>
+          <line x1="60" y1="50" x2="60" y2="180"/>
+          <rect x="260" y="50" width="370" height="160"/>
+          <line x1="260" y1="80" x2="630" y2="80"/>
+          <line x1="260" y1="110" x2="630" y2="110"/>
+          <line x1="260" y1="140" x2="630" y2="140"/>
+          <line x1="260" y1="170" x2="630" y2="170"/>
+          <line x1="300" y1="50" x2="300" y2="210"/>
+          <line x1="370" y1="50" x2="370" y2="210"/>
+          <line x1="540" y1="50" x2="540" y2="210"/>
+        </g>
+        <g fill="currentColor" font-family="system-ui, sans-serif" font-size="18">
+          <text x="10" y="30" font-weight="700">users</text>
+          <text x="260" y="30" font-weight="700">posts</text>
+          <text x="18" y="72" style="fill: var(--accent)">id</text>
+          <text x="68" y="72">name</text>
+          <text x="18" y="102">1</text><text x="68" y="102">Ana</text>
+          <text x="18" y="132">2</text><text x="68" y="132">Ben</text>
+          <text x="18" y="162">3</text><text x="68" y="162">Cy</text>
+          <text x="266" y="72" style="fill: var(--accent)">id</text>
+          <text x="308" y="72" style="fill: var(--warn)">user_id</text>
+          <text x="378" y="72">title</text>
+          <text x="548" y="72">views</text>
+          <text x="266" y="102">10</text><text x="318" y="102">1</text><text x="378" y="102">B-trees</text><text x="548" y="102">120</text>
+          <text x="266" y="132">11</text><text x="318" y="132">1</text><text x="378" y="132">Graphs 101</text><text x="548" y="132">45</text>
+          <text x="266" y="162">12</text><text x="318" y="162">2</text><text x="378" y="162">Hash maps</text><text x="548" y="162">300</text>
+          <text x="266" y="192">13</text><text x="308" y="192">NULL</text><text x="378" y="192">Anonymous tip</text><text x="548" y="192">8</text>
+          <text x="10" y="250" style="fill: var(--accent)">id = primary key</text>
+          <text x="260" y="250" style="fill: var(--warn)">user_id = foreign key to users.id</text>
+        </g>
+      </svg>
+      <figcaption>Figure 1. The data used in every example. Notice that no post has <code>user_id</code> 3 (Cy has no posts), and that post 13 has no author.</figcaption>
+    </figure>
+
+    <p>To list every title with its view count:</p>
+<pre><code>SELECT title, views
+FROM posts;</code></pre>
+    <p>The result has four rows and two columns: B-trees 120, Graphs 101 45, Hash maps 300, Anonymous tip 8. <code>SELECT * FROM users;</code> would return all three users with both columns.</p>
+    <p>SQL is <dfn>declarative</dfn>: you describe the result you want, and the database decides how to compute it. A Java loop is the opposite, because you write each step. This is why a query is so short, and why you will care later about how the database plans it.</p>
+    <aside class="note">Clause order matters. <code>SELECT</code> is written first but, conceptually, the database starts at <code>FROM</code>: it finds the table, then picks columns. You can run the examples yourself: paste the setup script at the end of the lesson into PostgreSQL.</aside>
+
+    <div class="check" data-check>
+      <span class="label">Check yourself</span>
+      <p>Which query returns only the names of the users?</p>
+      <ul class="choices">
+        <li><button type="button" data-correct="false" data-why="Here the table and the column are swapped. A table called name does not exist, and users is not a column.">SELECT users FROM name;</button></li>
+        <li><button type="button" data-correct="false" data-why="The clauses are in the wrong order. SQL expects SELECT first, then FROM.">FROM users SELECT name;</button></li>
+        <li><button type="button" data-correct="true" data-why="SELECT names the column (name) and FROM names the table (users), in that order.">SELECT name FROM users;</button></li>
+        <li><button type="button" data-correct="false" data-why="The star returns every column, and name is a column, not a table, so FROM name fails.">SELECT * FROM name;</button></li>
+      </ul>
+      <p class="feedback" aria-live="polite"></p>
+      <details>
+        <summary>Show the answer</summary>
+        <p><code>SELECT name FROM users;</code>. Columns go after SELECT, the table after FROM, and SELECT comes first.</p>
+      </details>
+    </div>
+  </section>
+
+  <section id="s2">
+    <h2>WHERE: keeping only some rows <span class="section-time">5 min</span></h2>
+    <p>A product manager wants only the popular posts, those with more than 100 views. In Python you would add an <code>if</code> inside the loop. In SQL the filter is a clause.</p>
+    <p><code>WHERE</code> keeps the rows for which a condition is true and drops the rest. It goes after <code>FROM</code>:</p>
+<pre><code>SELECT title
+FROM posts
+WHERE views &gt; 100;</code></pre>
+    <p>This returns two rows: B-trees and Hash maps. The rules for conditions:</p>
+    <ul>
+      <li>Comparison operators: <code>=</code>, <code>&lt;&gt;</code> (not equal), <code>&lt;</code>, <code>&gt;</code>, <code>&lt;=</code>, <code>&gt;=</code>.</li>
+      <li>Equality is a single <code>=</code>, not <code>==</code>.</li>
+      <li>Text goes in single quotes: <code>WHERE name = 'Ana'</code>.</li>
+      <li>Combine conditions with <code>AND</code> and <code>OR</code>. As in Java, <code>AND</code> binds tighter than <code>OR</code>, so use parentheses when you mix them.</li>
+    </ul>
+    <p>For example:</p>
+<pre><code>SELECT title, views
+FROM posts
+WHERE views &gt; 40 AND views &lt; 200;</code></pre>
+    <p>That returns B-trees (120) and Graphs 101 (45). The clause order is now fixed: <code>SELECT</code>, <code>FROM</code>, <code>WHERE</code>.</p>
+
+    <h3>NULL needs its own test</h3>
+    <p>Post 13 has no author, so its <code>user_id</code> is <dfn>NULL</dfn>: a marker for "no value here", not a number and not an empty string. To find that post you cannot write <code>= NULL</code>. A comparison with NULL gives neither true nor false but "unknown", and <code>WHERE</code> keeps only rows where the condition is true. So the correct test is:</p>
+<pre><code>SELECT title
+FROM posts
+WHERE user_id IS NULL;</code></pre>
+    <p>This returns Anonymous tip. Use <code>IS NOT NULL</code> for the opposite.</p>
+
+    <div class="box misconception">
+      <span class="label">A common mix-up</span>
+      <p>"<code>user_id = NULL</code> finds the rows with no value." It is tempting because Java has <code>x == null</code> and Python has <code>x is None</code>, and <code>=</code> looks like the same test. In SQL, <code>user_id = NULL</code> is unknown for every row, even the one whose <code>user_id</code> is NULL, so it returns zero rows and shows no error. Always write <code>IS NULL</code>. The same silent failure will bite you in the join sections.</p>
+    </div>
+
+    <div class="check" data-check>
+      <span class="label">Check yourself</span>
+      <p>What does <code>SELECT title FROM posts WHERE user_id = NULL;</code> return?</p>
+      <ul class="choices">
+        <li><button type="button" data-correct="false" data-why="This treats = like Java's == null. In SQL the comparison is unknown, even for the row that holds NULL.">Just the anonymous post row</button></li>
+        <li><button type="button" data-correct="true" data-why="Comparing anything to NULL with = gives unknown, which WHERE treats as not true, so no rows pass and no error is raised.">Zero rows and no error</button></li>
+        <li><button type="button" data-correct="false" data-why="The syntax is valid. SQL does not complain; it just returns nothing, which makes the bug easy to miss.">A syntax error at NULL</button></li>
+        <li><button type="button" data-correct="false" data-why="A WHERE condition is never ignored. Rows must make it true, and none do here.">All four rows of posts</button></li>
+      </ul>
+      <p class="feedback" aria-live="polite"></p>
+      <details>
+        <summary>Show the answer</summary>
+        <p>Zero rows. <code>= NULL</code> is never true, so use <code>IS NULL</code> to find the anonymous post.</p>
+      </details>
+    </div>
+  </section>
+
+  <section id="s3">
+    <h2>JOIN ... ON and INNER JOIN <span class="section-time">6 min</span></h2>
+    <p>You want each post with its author's name. But <code>title</code> lives in <code>posts</code> and <code>name</code> lives in <code>users</code>. One <code>SELECT ... FROM</code> reads one table, so how do you get both?</p>
+    <p>A <dfn>join</dfn> combines rows from two tables whenever a condition on them is true. You name the second table after <code>JOIN</code> and give the condition after <code>ON</code>. For tables linked by a foreign key, the condition is that the foreign key equals the primary key it points at:</p>
+<pre><code>SELECT users.name, posts.title
+FROM users
+INNER JOIN posts ON posts.user_id = users.id;</code></pre>
+    <p>The result has three rows: Ana with B-trees, Ana with Graphs 101, Ben with Hash maps. This is an <dfn>inner join</dfn>: it keeps only the pairs of rows that satisfy the condition. A bare <code>JOIN</code> means <code>INNER JOIN</code> (<a href="https://www.postgresql.org/docs/current/queries-table-expressions.html">PostgreSQL docs, joined tables</a>), so you will see both spellings.</p>
+    <p>If you know loops, a join is a nested loop with a filter:</p>
+<pre><code>result = []
+for u in users:            # left table
+    for p in posts:        # right table
+        if p.user_id == u.id:   # the ON condition
+            result.append((u.name, p.title))</code></pre>
+    <p>The analogy stops at speed: a database does not really run the double loop, and it can use indexes to find matches much faster. But the result is the same, and the loop shows why Cy and post 13 are missing. Cy matches no post, and post 13's <code>NULL</code> matches no user (<code>NULL = 1</code> is unknown, so the condition is never true). Figure 2 shows the matching.</p>
+
+    <figure>
+      <svg viewBox="0 0 640 270" role="img" aria-labelledby="fig2-title">
+        <title id="fig2-title">Arrows from each post's user_id to the user it matches; Cy and the anonymous post have no arrow</title>
+        <defs>
+          <marker id="arrow2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+            <path d="M0,0 L10,5 L0,10 z" fill="currentColor"/>
+          </marker>
+        </defs>
+        <g fill="none" stroke="currentColor" stroke-width="1.5">
+          <rect x="10" y="40" width="190" height="40"/>
+          <rect x="10" y="100" width="190" height="40"/>
+          <rect x="10" y="160" width="190" height="40" style="stroke: var(--warn)"/>
+          <rect x="400" y="40" width="230" height="40"/>
+          <rect x="400" y="100" width="230" height="40"/>
+          <rect x="400" y="160" width="230" height="40"/>
+          <rect x="400" y="220" width="230" height="40" style="stroke: var(--warn)"/>
+          <line x1="400" y1="60" x2="204" y2="60" marker-end="url(#arrow2)"/>
+          <line x1="400" y1="120" x2="204" y2="66" marker-end="url(#arrow2)"/>
+          <line x1="400" y1="180" x2="204" y2="116" marker-end="url(#arrow2)"/>
+        </g>
+        <g fill="currentColor" font-family="system-ui, sans-serif" font-size="18">
+          <text x="10" y="24" font-weight="700">users.id</text>
+          <text x="400" y="24" font-weight="700">posts.user_id</text>
+          <text x="20" y="67">1 Ana</text>
+          <text x="20" y="127">2 Ben</text>
+          <text x="20" y="187" style="fill: var(--warn)">3 Cy: no match</text>
+          <text x="410" y="67">post 10: 1</text>
+          <text x="410" y="127">post 11: 1</text>
+          <text x="410" y="187">post 12: 2</text>
+          <text x="410" y="247" style="fill: var(--warn)">post 13: NULL</text>
+        </g>
+      </svg>
+      <figcaption>Figure 2. Three arrows mean three result rows of the inner join. The two red boxes, Cy and post 13, have no arrow, so an inner join drops them without any warning.</figcaption>
+    </figure>
+
+    <h3>Qualify your columns</h3>
+    <p>Both tables have a column called <code>id</code>, so <code>SELECT id</code> would be ambiguous and fail. Writing <code>table.column</code> fixes that. The PostgreSQL tutorial goes further: it calls it widely considered good style to qualify all column names in a join query, so the query does not break later if someone adds a same-named column to one of the tables (<a href="https://postgresql.org/docs/18/tutorial-join.html">PostgreSQL tutorial, 2.6 Joins Between Tables</a>). Real queries often shorten table names with aliases, such as <code>FROM users u</code>, then write <code>u.name</code>; this lesson spells the names out, and aliases can wait.</p>
+    <p>Filters still use <code>WHERE</code>, after the join. To keep only Ana's posts:</p>
+<pre><code>SELECT posts.title
+FROM users
+INNER JOIN posts ON posts.user_id = users.id
+WHERE users.name = 'Ana';</code></pre>
+
+    <div class="box misconception">
+      <span class="label">A common mix-up</span>
+      <p>"A join glues two tables side by side, so the row counts add up." The output looks like one wide table, which makes this tempting. But a join pairs rows by the condition: 3 users and 4 posts gave 3 rows, not 7.</p>
+    </div>
+
+    <div class="box misconception">
+      <span class="label">Another common mix-up</span>
+      <p>"The join condition can be any column pair." It can be any true/false test, so <code>ON posts.id = users.id</code> runs without error, but it compares the wrong columns: no post id (10 to 13) equals any user id (1 to 3), so it silently returns zero rows. Join the foreign key to the primary key it references. A pairing of every row with every row is a different join, written <code>CROSS JOIN</code> (<a href="https://www.postgresql.org/docs/current/queries-table-expressions.html">PostgreSQL docs, joined tables</a>): 12 rows here. A plain <code>JOIN</code> without <code>ON</code> is a syntax error.</p>
+    </div>
+
+    <div class="check" data-check>
+      <span class="label">Check yourself</span>
+      <p>How many rows does <code>SELECT * FROM users INNER JOIN posts ON posts.user_id = users.id;</code> return?</p>
+      <ul class="choices">
+        <li><button type="button" data-correct="false" data-why="Seven is 3 users plus 4 posts. A join pairs rows by a condition; it does not stack the tables.">7 rows</button></li>
+        <li><button type="button" data-correct="false" data-why="Four counts every post, but post 13 has a NULL user_id that matches no user, so it drops out.">4 rows</button></li>
+        <li><button type="button" data-correct="false" data-why="Five is the full-join row count. An inner join never adds unmatched rows.">5 rows</button></li>
+        <li><button type="button" data-correct="true" data-why="Posts 10, 11 and 12 each match one user. Post 13 (NULL) and Cy (no posts) match nothing.">3 rows</button></li>
+      </ul>
+      <p class="feedback" aria-live="polite"></p>
+      <details>
+        <summary>Show the answer</summary>
+        <p>3 rows: one for each post that has an author.</p>
+      </details>
+    </div>
+    <div class="check">
+      <span class="label">Try it</span>
+      <p>Write a query that lists the titles of all posts written by Ben, using a join.</p>
+      <details>
+        <summary>Show a solution</summary>
+<pre><code>SELECT posts.title
+FROM users
+INNER JOIN posts ON posts.user_id = users.id
+WHERE users.name = 'Ben';</code></pre>
+        <p>The join links rows through the key, and the <code>WHERE</code> filter comes after it. The result is one row: Hash maps.</p>
+      </details>
+    </div>
+  </section>
+
+  <section id="s4">
+    <h2>LEFT and RIGHT joins: keeping the unmatched <span class="section-time">7 min</span></h2>
+    <p>Your report should list every user with their posts. You run the inner join and Cy is missing. Did the query lose him?</p>
+    <p>No: the inner join threw him out by design. To keep unmatched rows you need an <dfn>outer join</dfn>. A <code>LEFT JOIN</code> keeps every row of the left table, meaning the one named before <code>JOIN</code>, and fills the right table's columns with <code>NULL</code> where nothing matches. In the PostgreSQL docs' terms, it is an inner join plus an extra row, with nulls in the right table's columns, for each left row that matches no right row (<a href="https://www.postgresql.org/docs/current/queries-table-expressions.html">PostgreSQL docs, joined tables</a>). Their tutorial shows the same idea with a weather table left-joined to cities (<a href="https://postgresql.org/docs/18/tutorial-join.html">PostgreSQL tutorial, 2.6 Joins Between Tables</a>).</p>
+<pre><code>SELECT users.name, posts.title
+FROM users
+LEFT JOIN posts ON posts.user_id = users.id;</code></pre>
+    <p>Four rows: Ana B-trees, Ana Graphs 101, Ben Hash maps, and Cy with a <code>NULL</code> title. <code>OUTER</code> is optional, so <code>LEFT JOIN</code> and <code>LEFT OUTER JOIN</code> are the same.</p>
+    <p>A <code>RIGHT JOIN</code> is the mirror image: it keeps every row of the right table, with <code>NULL</code> on the left where there is no match. <code>users RIGHT JOIN posts</code> returns four rows, and the anonymous post gets a <code>NULL</code> name. Any right join can be rewritten as a left join by swapping the tables: <code>posts LEFT JOIN users</code> keeps the same rows, and most people just write left joins.</p>
+
+    <div class="box misconception">
+      <span class="label">A common mix-up</span>
+      <p>"Left and right describe where a table sits on the screen, or which table is bigger." Left means the table written before the word <code>JOIN</code>, and right the one after it. Swap the order in <code>FROM</code> and you swap which side is kept.</p>
+    </div>
+
+    <h3>Pitfall: WHERE can undo a LEFT JOIN</h3>
+    <p>Suppose you left-join and then filter on the right table:</p>
+<pre><code>SELECT users.name, posts.title
+FROM users
+LEFT JOIN posts ON posts.user_id = users.id
+WHERE posts.views &gt; 100;</code></pre>
+    <p>Cy's row has <code>NULL</code> in <code>posts.views</code>. <code>NULL &gt; 100</code> is unknown, so <code>WHERE</code> drops him, and you are left with Ana B-trees and Ben Hash maps, exactly what an inner join would give. The docs explain why: the <code>ON</code> clause of an outer join is not equivalent to a <code>WHERE</code> condition (<a href="https://www.postgresql.org/docs/current/queries-table-expressions.html">PostgreSQL docs, table expressions</a>), because <code>ON</code> is applied while joining, and null-padded rows are added after it, whereas <code>WHERE</code> is applied to the finished result. To filter the right table and still keep every user, put the condition in <code>ON</code>:</p>
+<pre><code>FROM users
+LEFT JOIN posts ON posts.user_id = users.id AND posts.views &gt; 100</code></pre>
+    <p>Now Ana keeps B-trees, Ben keeps Hash maps, and Cy and every other unmatched user still appear with <code>NULL</code>. Ana's other post (45 views) no longer matches, so it is not paired.</p>
+
+    <h3>Finding rows with no match</h3>
+    <p>Which users have never posted? Left-join, then keep the rows where the right side is <code>NULL</code>:</p>
+<pre><code>SELECT users.name
+FROM users
+LEFT JOIN posts ON posts.user_id = users.id
+WHERE posts.id IS NULL;</code></pre>
+    <p>Only Cy comes back. How it works:</p>
+    <ul>
+      <li>The left join keeps Cy, with <code>NULL</code> in every <code>posts</code> column.</li>
+      <li>Test <code>posts.id</code>, the primary key: it is never <code>NULL</code> in a real row, so a <code>NULL</code> there can only mean "no match".</li>
+      <li>The pattern finds orphans and gaps in your own data, which will be useful in your project.</li>
+    </ul>
+
+    <div class="check" data-check>
+      <span class="label">Check yourself</span>
+      <p>Which approach lists the users who have never posted?</p>
+      <ul class="choices">
+        <li><button type="button" data-correct="true" data-why="The left join keeps Cy with a NULL post id, and IS NULL selects exactly the unmatched rows.">LEFT JOIN, then WHERE posts.id IS NULL</button></li>
+        <li><button type="button" data-correct="false" data-why="The inner join already removed Cy, so no row can have a NULL post id and the result is empty.">INNER JOIN, then WHERE posts.id IS NULL</button></li>
+        <li><button type="button" data-correct="false" data-why="= NULL is never true, so this returns zero rows, even though the join keeps Cy.">LEFT JOIN, then WHERE posts.id = NULL</button></li>
+        <li><button type="button" data-correct="false" data-why="This keeps every post, so it finds posts with no author, not users with no posts. It is the wrong side.">RIGHT JOIN, then WHERE users.id IS NULL</button></li>
+      </ul>
+      <p class="feedback" aria-live="polite"></p>
+      <details>
+        <summary>Show the answer</summary>
+        <p>LEFT JOIN with <code>WHERE posts.id IS NULL</code>. You need the unmatched left rows kept, then selected with IS NULL.</p>
+      </details>
+    </div>
+    <div class="check">
+      <span class="label">Try it</span>
+      <p>For the query above with <code>WHERE posts.views &gt; 100</code>, how many rows come back, and why is Cy not one of them?</p>
+      <details>
+        <summary>Show the answer</summary>
+        <p>Two rows (Ana with B-trees, Ben with Hash maps). Cy's <code>views</code> is <code>NULL</code>, <code>NULL &gt; 100</code> is unknown, and <code>WHERE</code> removes rows that are not true.</p>
+      </details>
+    </div>
+  </section>
+
+  <section id="s5">
+    <h2>FULL joins and choosing a join <span class="section-time">5 min</span></h2>
+    <p>An audit must list every user and every post, linked or not, so you can see where links are missing. Which join does that?</p>
+    <p>A <code>FULL JOIN</code> keeps the unmatched rows from both sides: an inner join, plus a null-padded row for each unmatched left row, plus one for each unmatched right row. On our data it returns five rows: the three matches, Cy with a <code>NULL</code> title, and the anonymous post with a <code>NULL</code> name.</p>
+<pre><code>SELECT users.name, posts.title
+FROM users
+FULL JOIN posts ON posts.user_id = users.id;</code></pre>
+    <p>Figure 3 puts the four join types side by side. Read it by row: each result row has one line, and a mark means that join returns it.</p>
+
+    <figure>
+      <svg viewBox="0 0 640 330" role="img" aria-labelledby="fig3-title">
+        <title id="fig3-title">Which result rows each join type returns: inner 3, left 4, right 4, full 5</title>
+        <g fill="none" stroke="currentColor" stroke-width="1.5">
+          <line x1="10" y1="52" x2="630" y2="52"/>
+          <line x1="10" y1="262" x2="630" y2="262"/>
+        </g>
+        <g fill="currentColor" font-family="system-ui, sans-serif" font-size="18">
+          <text x="10" y="38" font-weight="700">Result row</text>
+          <text x="290" y="38" font-weight="700">INNER</text>
+          <text x="380" y="38" font-weight="700">LEFT</text>
+          <text x="460" y="38" font-weight="700">RIGHT</text>
+          <text x="550" y="38" font-weight="700">FULL</text>
+          <text x="10" y="86">Ana, B-trees (matched)</text>
+          <text x="10" y="126">Ana, Graphs 101 (matched)</text>
+          <text x="10" y="166">Ben, Hash maps (matched)</text>
+          <text x="10" y="206" style="fill: var(--warn)">Cy, NULL (user, no post)</text>
+          <text x="10" y="246" style="fill: var(--warn)">NULL, Anonymous tip (no user)</text>
+          <text x="10" y="294" font-weight="700">Row count</text>
+          <text x="310" y="294" font-weight="700" text-anchor="middle">3</text>
+          <text x="395" y="294" font-weight="700" text-anchor="middle">4</text>
+          <text x="485" y="294" font-weight="700" text-anchor="middle">4</text>
+          <text x="570" y="294" font-weight="700" text-anchor="middle">5</text>
+          <g text-anchor="middle" style="fill: var(--ok)">
+            <text x="310" y="86">&#10003;</text><text x="395" y="86">&#10003;</text><text x="485" y="86">&#10003;</text><text x="570" y="86">&#10003;</text>
+            <text x="310" y="126">&#10003;</text><text x="395" y="126">&#10003;</text><text x="485" y="126">&#10003;</text><text x="570" y="126">&#10003;</text>
+            <text x="310" y="166">&#10003;</text><text x="395" y="166">&#10003;</text><text x="485" y="166">&#10003;</text><text x="570" y="166">&#10003;</text>
+            <text x="395" y="206">&#10003;</text><text x="570" y="206">&#10003;</text>
+            <text x="485" y="246">&#10003;</text><text x="570" y="246">&#10003;</text>
+          </g>
+        </g>
+      </svg>
+      <figcaption>Figure 3. Every join returns the three matched rows. LEFT adds Cy, RIGHT adds the anonymous post, FULL adds both. So inner is never larger than left or right, and those are never larger than full.</figcaption>
+    </figure>
+
+    <p>Choose the join by asking what should happen to a row with no partner:</p>
+    <table>
+      <thead><tr><th>The question sounds like</th><th>Join</th><th>On our data</th></tr></thead>
+      <tbody>
+        <tr><td>Only things that have both sides</td><td><code>INNER JOIN</code></td><td>Posts with authors: 3 rows</td></tr>
+        <tr><td>Everything from A, plus B's data if there is any</td><td><code>A LEFT JOIN B</code></td><td>All users and their posts: 4 rows</td></tr>
+        <tr><td>Everything from B, plus A's data if there is any</td><td><code>A RIGHT JOIN B</code> (or <code>B LEFT JOIN A</code>)</td><td>All posts and their authors: 4 rows</td></tr>
+        <tr><td>Everything from both, orphans included</td><td><code>FULL JOIN</code></td><td>Data audit: 5 rows</td></tr>
+      </tbody>
+    </table>
+    <p>Full joins are the rarest in practice. A typical use is an audit that lists every row from two tables and shows where links are missing. The inner-join default is the dangerous one: it never warns you that rows disappeared. When a report seems short, compare its row count with the table you expected to see in full.</p>
+
+    <div class="box misconception">
+      <span class="label">A common mix-up</span>
+      <p>"A join never loses rows." A bare <code>JOIN</code> is an inner join, and it silently drops every row with no partner. Cy vanished without an error in the first join of this lesson. When the question says "all" or "including those without", reach for an outer join.</p>
+    </div>
+
+    <div class="check" data-check>
+      <span class="label">Check yourself</span>
+      <p>You need every post, anonymous ones included, with the author's name when there is one. Which clause?</p>
+      <ul class="choices">
+        <li><button type="button" data-correct="false" data-why="Keeping all users and their posts drops the anonymous post, because it matches no user.">users LEFT JOIN posts ON posts.user_id = users.id</button></li>
+        <li><button type="button" data-correct="false" data-why="An inner join keeps only matched pairs, so the anonymous post disappears.">users INNER JOIN posts ON posts.user_id = users.id</button></li>
+        <li><button type="button" data-correct="true" data-why="Posts is the kept side, so every post appears, and the anonymous one gets a NULL name.">posts LEFT JOIN users ON posts.user_id = users.id</button></li>
+        <li><button type="button" data-correct="false" data-why="Full keeps the anonymous post, but also adds Cy, a user with no posts, which you did not ask for.">users FULL JOIN posts ON posts.user_id = users.id</button></li>
+      </ul>
+      <p class="feedback" aria-live="polite"></p>
+      <details>
+        <summary>Show the answer</summary>
+        <p><code>posts LEFT JOIN users ...</code>: the table you want all rows of goes on the kept side.</p>
+      </details>
+    </div>
+    <div class="check">
+      <span class="label">Try it</span>
+      <p>Which left join returns the same rows as <code>users RIGHT JOIN posts ON posts.user_id = users.id</code>?</p>
+      <details>
+        <summary>Show the answer</summary>
+        <p><code>posts LEFT JOIN users ON posts.user_id = users.id</code>. Both keep every post. Only the column order of <code>SELECT *</code> differs.</p>
+      </details>
+    </div>
+  </section>
+
+  <section id="practice">
+    <h2>Worked example and practice <span class="section-time">6 min</span></h2>
+    <div class="box worked">
+      <span class="label">Worked example</span>
+      <p><strong>Problem:</strong> list the title and author name of every post with fewer than 100 views, including posts that have no author.</p>
+      <ol>
+        <li><strong>Pick the join from the question.</strong> "Including posts that have no author" means posts is the side to keep in full, so use <code>posts LEFT JOIN users</code>.</li>
+        <li><strong>Write FROM and JOIN with the key condition.</strong> <code>FROM posts LEFT JOIN users ON posts.user_id = users.id</code>: the foreign key on one side, the primary key on the other.</li>
+        <li><strong>Write SELECT with qualified columns.</strong> <code>SELECT posts.title, users.name</code>.</li>
+        <li><strong>Add the filter.</strong> The filter is on <code>posts</code>, the kept side, so <code>WHERE posts.views &lt; 100</code> is safe: it tests a column of the kept side, so it cannot remove a row just for having no user.</li>
+        <li><strong>Predict the rows, then check.</strong> Posts under 100 views are 11 (45 views) and 13 (8 views): (Graphs 101, Ana) and (Anonymous tip, NULL). The anonymous post survives only because the join is a left join; an inner join would return one row.</li>
+      </ol>
+<pre><code>SELECT posts.title, users.name
+FROM posts
+LEFT JOIN users ON posts.user_id = users.id
+WHERE posts.views &lt; 100;</code></pre>
+    </div>
+
+    <div class="check">
+      <span class="label">Your turn</span>
+      <p>A new table holds comments. Each comment's <code>post_id</code> is a foreign key to <code>posts.id</code>:</p>
+<pre><code>comments(id, post_id, body)
+(1, 10, 'Nice')
+(2, 10, 'Thanks')
+(3, 12, '+1')</code></pre>
+      <p>Write a query that lists every post's title with the body of each of its comments, and still lists posts that have no comments. Step 1 is done for you: posts must be kept in full, so it is <code>posts LEFT JOIN comments</code>. Do the rest yourself:</p>
+      <ul>
+        <li>Step 2: finish the <code>ON</code> condition (the foreign key against the primary key).</li>
+        <li>Step 3: write the <code>SELECT</code> line with qualified columns.</li>
+        <li>Step 4: predict how many rows come back before you run anything.</li>
+      </ul>
+      <details>
+        <summary>Show a solution</summary>
+<pre><code>SELECT posts.title, comments.body
+FROM posts
+LEFT JOIN comments ON comments.post_id = posts.id;</code></pre>
+        <p>Prediction: 5 rows. Post 10 appears twice (two comments), post 12 once, and posts 11 and 13 once each with a <code>NULL</code> body. Common errors: using <code>INNER JOIN</code> (only 3 rows, no uncommented posts), starting from <code>comments</code> (it drops posts with none), adding <code>WHERE comments.body = 'Nice'</code> (removes the NULL rows), or writing <code>= NULL</code> to find uncommented posts instead of <code>IS NULL</code>.</p>
+      </details>
+    </div>
+
+    <details>
+      <summary>Setup script to run the lesson's data in PostgreSQL</summary>
+<pre><code>CREATE TABLE users (id INT PRIMARY KEY, name TEXT);
+CREATE TABLE posts (id INT PRIMARY KEY, user_id INT REFERENCES users(id), title TEXT, views INT);
+CREATE TABLE comments (id INT PRIMARY KEY, post_id INT REFERENCES posts(id), body TEXT);
+INSERT INTO users VALUES (1,'Ana'),(2,'Ben'),(3,'Cy');
+INSERT INTO posts VALUES (10,1,'B-trees',120),(11,1,'Graphs 101',45),(12,2,'Hash maps',300),(13,NULL,'Anonymous tip',8);
+INSERT INTO comments VALUES (1,10,'Nice'),(2,10,'Thanks'),(3,12,'+1');</code></pre>
+    </details>
+  </section>
+
+  <section id="summary">
+    <h2>Summary <span class="section-time">3 min</span></h2>
+    <div class="box summary">
+      <ul>
+        <li><code>SELECT</code> picks columns, <code>FROM</code> names the table, <code>WHERE</code> keeps the rows whose condition is true. Use <code>IS NULL</code>, never <code>= NULL</code>.</li>
+        <li><code>JOIN ... ON</code> pairs rows from two tables where the condition holds; join a foreign key to the primary key it references, and qualify columns as <code>table.column</code>.</li>
+        <li>An inner join keeps matched pairs only (3 rows on our data). Unmatched rows vanish without a warning.</li>
+        <li>LEFT keeps all rows of the table before <code>JOIN</code>, RIGHT all rows of the table after it, FULL both (4, 4 and 5 rows). Unmatched sides show as <code>NULL</code>.</li>
+        <li>Filter the right table of a LEFT JOIN in <code>ON</code>, not <code>WHERE</code>, if unmatched rows must survive.</li>
+      </ul>
+      <p><strong>Say it in your own words:</strong> without looking back, explain when a LEFT JOIN is the right choice instead of an INNER JOIN, and give an example from your course project.</p>
+    </div>
+    <p>Next lesson candidates: counting and grouping rows (<code>GROUP BY</code>), joining three tables, and joining a table to itself.</p>
+  </section>
+
+  <section id="further" class="go-further">
+    <h2>Go further</h2>
+    <p><strong>Read next:</strong> <a href="https://postgresql.org/docs/18/tutorial-join.html">PostgreSQL documentation, 2.6 Joins Between Tables</a>. It is short, official, and contains an exercise: find out what right and full joins do, which you can now answer.</p>
+    <ul>
+      <li><a href="https://www.postgresql.org/docs/current/queries-table-expressions.html">PostgreSQL documentation, 7.2 Table Expressions</a>: exact definitions of every join type and the <code>ON</code> versus <code>WHERE</code> rule for outer joins.</li>
+      <li><a href="https://dev.to/luoyao_dev/sql-join-tutorial-inner-left-right-full-outer-explained-10i">SQL JOIN tutorial: inner, left, right, full outer</a>: a beginner blog post with more examples. It is not official documentation, so check it against the PostgreSQL pages.</li>
+    </ul>
+    <p><strong>Test it with others:</strong> do you want a community to practice with, such as your course forum or instructor office hours? Tell me and I will add one to your resources.</p>
+  </section>
+
+  <footer class="closing">
+    <p>Anything unclear? Ask me in the chat; I can explain any part again, another way, or go deeper.</p>
+    <p>A short quiz on this lesson is ready (quiz 0002): ask me for it when you want to check what stuck.</p>
+  </footer>
+
+</main>
+<script>
+  document.querySelectorAll("[data-check]").forEach(function (box) {
+    var buttons = box.querySelectorAll("button[data-correct]");
+    var out = box.querySelector(".feedback");
+    buttons.forEach(function (button) {
+      button.addEventListener("click", function () {
+        buttons.forEach(function (b) { b.classList.remove("right", "wrong"); });
+        var right = button.getAttribute("data-correct") === "true";
+        button.classList.add(right ? "right" : "wrong");
+        if (out) { out.textContent = (right ? "Yes. " : "Not quite. ") + (button.getAttribute("data-why") || ""); }
+      });
+    });
+  });
+</script>
+</body>
+</html>

@@ -1,0 +1,10 @@
+{
+  "id": "0002",
+  "items": [
+    {"id": "q1", "answer": "b", "rationale": "The window limits the tokens handled in one call. It is not long-term storage, a training date range or a step limit."},
+    {"id": "q2", "answer": 7300, "tolerance": 0, "rationale": "1,000 + 3,000 + 3,300 = 7,300. 3,300 counts only the last call or each piece once."},
+    {"id": "q3", "answer": "It saved the fact to storage outside the model and loaded it back into today's context.", "rationale": "Both halves are needed: saved then, and put into the context now. Saying the model remembered it is wrong."},
+    {"id": "q4", "answer": "c", "rationale": "Retrieval keeps input small and grounded in the manual. The model keeps nothing between calls."},
+    {"id": "q5", "answer": "The summary dropped or distorted the machine's identity; require exact details like machine IDs to be kept and test summaries on long runs.", "rationale": "Needs both the lost or wrong detail and a safeguard, such as keeping exact IDs, saving them as notes, or testing or checking them before booking."}
+  ]
+}

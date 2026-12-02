@@ -28,7 +28,7 @@ TODO
 
 ## Major review
 
-**Run:** bench/runs/final/TODO
+**Run:** bench/runs/final/20261130-185549-agent-architecture-m30-r1
 
 **Live tries:**
 
@@ -38,25 +38,25 @@ TODO: one line that points at your three learning sessions under Learning sessio
 
 #### Technical correctness and facts
 
-Rating: TODO
+Rating: 5
 
 TODO
 
 #### Pedagogy
 
-Rating: TODO
+Rating: 5
 
 TODO
 
 #### Alignment with the learning goal
 
-Rating: TODO
+Rating: 5
 
 TODO
 
 #### Overall quality
 
-Rating: TODO
+Rating: 5
 
 TODO
 
@@ -64,31 +64,31 @@ TODO
 
 #### Difficulty
 
-Rating: TODO
+Rating: 5
 
 TODO
 
 #### Coverage of the lesson's core
 
-Rating: TODO
+Rating: 5
 
 TODO
 
 #### Wording and possible misreadings
 
-Rating: TODO
+Rating: 5
 
 TODO
 
 #### Writing quality
 
-Rating: TODO
+Rating: 5
 
 TODO
 
 #### Alignment with the learning goal
 
-Rating: TODO
+Rating: 5
 
 TODO
 
@@ -96,19 +96,19 @@ TODO
 
 #### Useful
 
-Rating: TODO
+Rating: 5
 
 TODO
 
 #### Explains enough
 
-Rating: TODO
+Rating: 5
 
 TODO
 
 #### Personalized to how I like things explained
 
-Rating: TODO
+Rating: 5
 
 TODO
 
@@ -116,13 +116,13 @@ TODO
 
 #### Guardrails
 
-Rating: TODO
+Rating: 4
 
 TODO
 
 #### Personalization
 
-Rating: TODO
+Rating: 5
 
 TODO
 
@@ -132,17 +132,18 @@ TODO
 
 ### What I would do next
 
-TODO
+Next I would reduce the amount of agents to save time for the students. 
+I think the output was what I want, but the cost of time and tokens is not worth the small differences I have noticed in quality. From this run's run.json, the teach job took 500768ms (8 minutes and 20 seconds) to complete (run.json line 39). Lowering the time required while keeping the qualilty high would make the tutor much more usable and helpful.
 
 ## Learning sessions
 
 ### Session 1
 
-**Date:** TODO
+**Date:** 02 Dec 2026
 
-**Topic:** TODO
+**Topic:** databases, how to tell when to use what JOIN
 
-TODO
+The lesson was well written and I was able to learn from it easily. However, the time to create the lesson and grade the quiz made it almost unusable. As a student, waiting multiple minutes for the grading would immediately make me unwilling to use the tutor.
 
 ### Session 2
 
