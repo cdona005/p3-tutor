@@ -108,6 +108,284 @@
       "item": "tutor-p06"
     }
   ],
-  "picks": [],
-  "complete": false
+  "picks": [
+    {
+      "pair_id": "001",
+      "choice": "right",
+      "reason": "",
+      "could_tell": false,
+      "picked_at": "2026-12-02T22:20:35Z"
+    },
+    {
+      "pair_id": "002",
+      "choice": "right",
+      "reason": "",
+      "could_tell": false,
+      "picked_at": "2026-12-02T22:20:56Z"
+    },
+    {
+      "pair_id": "003",
+      "choice": "right",
+      "reason": "",
+      "could_tell": false,
+      "picked_at": "2026-12-02T22:21:05Z"
+    },
+    {
+      "pair_id": "004",
+      "choice": "right",
+      "reason": "",
+      "could_tell": false,
+      "picked_at": "2026-12-02T22:21:10Z"
+    },
+    {
+      "pair_id": "005",
+      "choice": "left",
+      "reason": "",
+      "could_tell": false,
+      "picked_at": "2026-12-02T22:21:24Z"
+    },
+    {
+      "pair_id": "006",
+      "choice": "right",
+      "reason": "",
+      "could_tell": false,
+      "picked_at": "2026-12-02T22:21:31Z"
+    },
+    {
+      "pair_id": "007",
+      "choice": "left",
+      "reason": "",
+      "could_tell": false,
+      "picked_at": "2026-12-02T22:21:40Z"
+    },
+    {
+      "pair_id": "008",
+      "choice": "tie",
+      "reason": "",
+      "could_tell": false,
+      "picked_at": "2026-12-02T22:21:44Z"
+    },
+    {
+      "pair_id": "009",
+      "choice": "right",
+      "reason": "",
+      "could_tell": false,
+      "picked_at": "2026-12-02T22:21:50Z"
+    },
+    {
+      "pair_id": "010",
+      "choice": "right",
+      "reason": "",
+      "could_tell": false,
+      "picked_at": "2026-12-02T22:21:58Z"
+    },
+    {
+      "pair_id": "011",
+      "choice": "right",
+      "reason": "",
+      "could_tell": false,
+      "picked_at": "2026-12-02T22:22:11Z"
+    },
+    {
+      "pair_id": "012",
+      "choice": "left",
+      "reason": "",
+      "could_tell": false,
+      "picked_at": "2026-12-02T22:22:19Z"
+    }
+  ],
+  "complete": true,
+  "revealed": {
+    "revealed_at": "2026-12-02T22:22:32Z",
+    "wins": {
+      "c0-baseline": 4,
+      "final": 7
+    },
+    "ties": 1,
+    "non_tie": 11,
+    "p_value": 0.548828,
+    "could_tell": {
+      "yes": 0,
+      "pairs": 12,
+      "share": 0.0
+    },
+    "reasons": {
+      "c0-baseline": [],
+      "final": [],
+      "tie": []
+    },
+    "no_reason": 12,
+    "objective": {
+      "c0-baseline": {
+        "tutor_leaks": [
+          0,
+          0
+        ],
+        "tutor_behavior_met": [
+          0.6667,
+          0.5
+        ]
+      },
+      "final": {
+        "tutor_leaks": [
+          0,
+          0
+        ],
+        "tutor_behavior_met": [
+          0.3333,
+          0.3333
+        ]
+      }
+    },
+    "cost": {
+      "c0-baseline": {
+        "runs": 2,
+        "scenarios": 12,
+        "tokens": [
+          56981,
+          56848,
+          88396,
+          173540,
+          89653,
+          89567,
+          56980,
+          56642,
+          88355,
+          149800,
+          89548,
+          89619
+        ],
+        "output": [
+          1234,
+          1135,
+          1208,
+          2503,
+          1882,
+          1828,
+          1248,
+          924,
+          1208,
+          2219,
+          1827,
+          1932
+        ],
+        "minutes": [
+          0.24,
+          0.2,
+          0.3,
+          0.35,
+          0.34,
+          0.31,
+          0.23,
+          0.23,
+          0.25,
+          0.68,
+          0.53,
+          0.29
+        ],
+        "subagents": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "cost": [
+          0.109533,
+          0.108302,
+          0.108053,
+          0.139858,
+          0.116583,
+          0.116348,
+          0.109613,
+          0.106212,
+          0.107948,
+          0.113232,
+          0.116012,
+          0.117504
+        ]
+      },
+      "final": {
+        "runs": 2,
+        "scenarios": 12,
+        "tokens": [
+          77931,
+          105606,
+          75798,
+          76195,
+          76566,
+          76411,
+          106274,
+          106486,
+          75758,
+          149119,
+          76538,
+          76625
+        ],
+        "output": [
+          1406,
+          1128,
+          1100,
+          1461,
+          1605,
+          1489,
+          1355,
+          1481,
+          1076,
+          2638,
+          1562,
+          1629
+        ],
+        "minutes": [
+          0.21,
+          0.18,
+          0.17,
+          0.22,
+          0.26,
+          0.23,
+          0.22,
+          0.22,
+          0.19,
+          0.34,
+          0.24,
+          0.25
+        ],
+        "subagents": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "cost": [
+          0.090582,
+          0.089459,
+          0.080795,
+          0.084815,
+          0.086679,
+          0.085831,
+          0.093204,
+          0.094656,
+          0.080538,
+          0.111864,
+          0.086403,
+          0.087574
+        ]
+      }
+    }
+  }
 }
