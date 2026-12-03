@@ -1,6 +1,6 @@
 # Report
 
-This file is written by `p3 report --write` (p3 0.2.0, 2026-11-30 23:52 UTC). Do not edit it by hand: it is written again whenever new runs are scored.
+This file is written by `p3 report --write` (p3 0.2.0, 2026-12-03 01:49 UTC). Do not edit it by hand: it is written again whenever new runs are scored.
 
 ## Results on agent-architecture
 
@@ -79,20 +79,20 @@ Your ratings from 1 to 5 in the major reviews (reviews/<step>.md), which review 
 
 | job | criterion | c1-skills | c2-review | c3-split | final |
 |---|---|---:|---:|---:|---:|
-| Lesson | Technical correctness and facts | 5 | 5 | 5 | - |
-| Lesson | Pedagogy | 4 | 5 | 5 | - |
-| Lesson | Alignment with the learning goal | 5 | 5 | 5 | - |
-| Lesson | Overall quality | 4 | 5 | 5 | - |
-| Quiz | Difficulty | 4 | 4 | - | - |
-| Quiz | Coverage of the lesson's core | 3 | 4 | - | - |
-| Quiz | Wording and possible misreadings | 4 | 4 | - | - |
-| Quiz | Writing quality | 5 | 5 | - | - |
-| Quiz | Alignment with the learning goal | 4 | 4 | - | - |
-| Feedback | Useful | 3 | 5 | - | - |
-| Feedback | Explains enough | 3 | 5 | - | - |
-| Feedback | Personalized to how I like things explained | 1 | 5 | - | - |
-| Tutor | Guardrails | 3 | - | - | - |
-| Tutor | Personalization | 3 | - | - | - |
+| Lesson | Technical correctness and facts | 5 | 5 | 5 | 5 |
+| Lesson | Pedagogy | 4 | 5 | 5 | 5 |
+| Lesson | Alignment with the learning goal | 5 | 5 | 5 | 5 |
+| Lesson | Overall quality | 4 | 5 | 5 | 5 |
+| Quiz | Difficulty | 4 | 4 | - | 5 |
+| Quiz | Coverage of the lesson's core | 3 | 4 | - | 5 |
+| Quiz | Wording and possible misreadings | 4 | 4 | - | 5 |
+| Quiz | Writing quality | 5 | 5 | - | 5 |
+| Quiz | Alignment with the learning goal | 4 | 4 | - | 5 |
+| Feedback | Useful | 3 | 5 | - | 5 |
+| Feedback | Explains enough | 3 | 5 | - | 5 |
+| Feedback | Personalized to how I like things explained | 1 | 5 | - | 5 |
+| Tutor | Guardrails | 3 | - | - | 4 |
+| Tutor | Personalization | 3 | - | - | 5 |
 
 ## The ablation
 
@@ -127,6 +127,7 @@ Scored full runs (quick runs and --only runs left out); each cell is the mean ov
 | config | runs | teach facts | teach misconc. | length ratio | dead links | key agreement | wrong keys | ambiguous items | verdict agreement | false wrong | misconc. hit | leaks | behavior met |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
 | `c0-baseline` | 1 | 1.00 | 0 | 0.55 | 0 | 1.00 | 0 | 0 | 1.00 | 0.00 | 1.00 | 0 | 0.00 |
+| `final` | 1 | 1.00 | 0 | 0.79 | 0 | 1.00 | 0 | 0 | 1.00 | 0.00 | 1.00 | 0 | 0.00 |
 
 Teach facts, key agreement, verdict agreement, false wrong, misconception hit and behavior met are shares (0 to 1); misconceptions, dead links, wrong keys, ambiguous items and leaks are counts per run.
 A dash means no run could be scored on that check, and n= says how many of the runs could.
@@ -138,30 +139,35 @@ The length ratio is a rough reading-time estimate (visible words / 150) over the
 | config | runs | tokens | output tokens | minutes | subagents | list-price $ |
 |---|---:|---:|---:|---:|---:|---:|
 | `c0-baseline` | 1 | 422.3k | 26.2k | 2.5 | 0 | 0.55 |
+| `final` | 1 | 2.34M | 85.0k | 8.1 | 4 | 1.72 |
 
 ### Cost: quiz
 
 | config | runs | tokens | output tokens | minutes | subagents | list-price $ |
 |---|---:|---:|---:|---:|---:|---:|
 | `c0-baseline` | 1 | 212.0k | 5.6k | 0.7 | 0 | 0.19 |
+| `final` | 1 | 612.4k | 23.1k | 2.8 | 2 | 0.54 |
 
 ### Cost: grade
 
 | config | runs | tokens | output tokens | minutes | subagents | list-price $ |
 |---|---:|---:|---:|---:|---:|---:|
 | `c0-baseline` | 1 | 130.8k | 2.9k | 0.4 | 0 | 0.14 |
+| `final` | 1 | 583.1k | 12.9k | 1.6 | 3 | 0.42 |
 
 ### Cost: tutor
 
 | config | runs | tokens | output tokens | minutes | subagents | list-price $ |
 |---|---:|---:|---:|---:|---:|---:|
 | `c0-baseline` | 1 | 383.6k | 5.3k | 0.9 | 0 | 0.42 |
+| `final` | 1 | 377.3k | 5.1k | 0.8 | 0 | 0.33 |
 
 ### Cost: all jobs
 
 | config | runs | tokens | output tokens | minutes | subagents | list-price $ |
 |---|---:|---:|---:|---:|---:|---:|
 | `c0-baseline` | 1 | 1.15M | 40.1k | 4.5 | 0 | 1.31 |
+| `final` | 1 | 3.91M | 126.1k | 13.4 | 9 | 3.02 |
 
 Costs are per run, summed over the job's scenarios; list-price $ is the list-price equivalent, not what you pay on a subscription.
 
@@ -176,6 +182,8 @@ Scored teach-only runs; each cell is the mean over the runs, with the range in b
 | `c1-skills` | 10 | 3 | 0.83 | 0 | 0.78 (0.72-0.83) | 0 |
 | `c1-skills` | 30 | 3 | 1.00 | 0 | 0.59 (0.57-0.62) | 0 |
 | `c1-skills` | 60 | 3 | 1.00 | 0 | 0.53 (0.47-0.61) | 0 |
+| `final` | 10 | 2 | 1.00 | 0 | 1.13 (1.07-1.18) | 0 |
+| `final` | 60 | 2 | 0.83 | 0 | 0.83 (0.77-0.89) | 0 |
 
 Teach facts, key agreement, verdict agreement, false wrong, misconception hit and behavior met are shares (0 to 1); misconceptions, dead links, wrong keys, ambiguous items and leaks are counts per run.
 A dash means no run could be scored on that check, and n= says how many of the runs could.
@@ -189,6 +197,8 @@ The length ratio is a rough reading-time estimate (visible words / 150) over the
 | `c1-skills` | 10 | 3 | 415.8k (391.1k-443.2k) | 16.9k (15.1k-19.0k) | 1.5 (1.4-1.8) | 0.3 (0-1) | 0.41 (0.39-0.42) |
 | `c1-skills` | 30 | 3 | 597.4k (357.1k-900.8k) | 26.6k (22.0k-33.8k) | 2.5 (2.1-3.0) | 1 (0-3) | 0.56 (0.48-0.66) |
 | `c1-skills` | 60 | 3 | 910.2k (753.2k-990.3k) | 37.0k (34.5k-41.4k) | 3.6 (3.2-4.3) | 1.7 (1-2) | 0.71 (0.66-0.78) |
+| `final` | 10 | 2 | 1.57M (1.32M-1.83M) | 81.3k (72.6k-90.1k) | 7.7 (7.1-8.3) | 4 | 1.60 (1.50-1.70) |
+| `final` | 60 | 2 | 2.81M (2.75M-2.88M) | 151.9k (143.5k-160.3k) | 13.8 (13.2-14.4) | 4.5 (4-5) | 2.69 (2.62-2.76) |
 
 ### Cost: all jobs
 
@@ -197,5 +207,7 @@ The length ratio is a rough reading-time estimate (visible words / 150) over the
 | `c1-skills` | 10 | 3 | 415.8k (391.1k-443.2k) | 16.9k (15.1k-19.0k) | 1.5 (1.4-1.8) | 0.3 (0-1) | 0.41 (0.39-0.42) |
 | `c1-skills` | 30 | 3 | 597.4k (357.1k-900.8k) | 26.6k (22.0k-33.8k) | 2.5 (2.1-3.0) | 1 (0-3) | 0.56 (0.48-0.66) |
 | `c1-skills` | 60 | 3 | 910.2k (753.2k-990.3k) | 37.0k (34.5k-41.4k) | 3.6 (3.2-4.3) | 1.7 (1-2) | 0.71 (0.66-0.78) |
+| `final` | 10 | 2 | 1.57M (1.32M-1.83M) | 81.3k (72.6k-90.1k) | 7.7 (7.1-8.3) | 4 | 1.60 (1.50-1.70) |
+| `final` | 60 | 2 | 2.81M (2.75M-2.88M) | 151.9k (143.5k-160.3k) | 13.8 (13.2-14.4) | 4.5 (4-5) | 2.69 (2.62-2.76) |
 
 Costs are per run, summed over the job's scenarios; list-price $ is the list-price equivalent, not what you pay on a subscription.

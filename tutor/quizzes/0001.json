@@ -1,44 +1,50 @@
 {
   "id": "0001",
   "objective": "O1",
-  "title": "How an agent decides it is done",
+  "title": "Choosing the right JOIN",
   "items": [
     {
       "id": "q1",
-      "type": "mcq",
+      "type": "numeric",
       "objective": "O1",
-      "stem": "A harness exits its loop as soon as the reply text contains the word \"done\". The model replies: \"Done reading the file, now fixing the typo\", and the reply includes an edit_file tool call. What happens?",
-      "options": [
-        {"id": "a", "text": "The loop raises an error for mixed text and tool call"},
-        {"id": "b", "text": "The loop ignores the word and runs until max_turns"},
-        {"id": "c", "text": "The loop exits early and the edit never gets run"},
-        {"id": "d", "text": "The loop runs the edit and then exits on the next"}
-      ]
+      "stem": "Tables: customers(id, name) with rows (1, 'Ana'), (2, 'Raj'), (3, 'Li'); orders(id, customer_id, status) with rows (10, 1, 'paid'), (11, 1, 'refunded'), (12, 2, 'paid'). How many rows does this query return? SELECT c.name, o.id FROM customers c LEFT JOIN orders o ON o.customer_id = c.id WHERE o.status = 'refunded';",
+      "unit": "rows"
     },
     {
       "id": "q2",
-      "type": "numeric",
+      "type": "mcq",
       "objective": "O1",
-      "stem": "In the Agent SDK, a task needs 6 turns that each contain tool calls, and then one final text-only reply. Each tool-call turn and the final text-only reply count toward max_turns. What is the smallest max_turns that lets the run finish with subtype success?",
-      "unit": "turns"
+      "stem": "Tables customers c and orders o, linked by o.customer_id = c.id, with c on the left. Which query lists the customers who have never placed an order?",
+      "options": [
+        {"id": "a", "text": "INNER JOIN orders, WHERE o.id IS NULL"},
+        {"id": "b", "text": "LEFT JOIN orders, WHERE o.id IS NULL"},
+        {"id": "c", "text": "LEFT JOIN orders, WHERE o.id = NULL"},
+        {"id": "d", "text": "RIGHT JOIN orders, WHERE o.id IS NULL"}
+      ]
     },
     {
       "id": "q3",
       "type": "short",
       "objective": "O1",
-      "stem": "A result message has subtype error_max_budget_usd. Which field, present on a success result, is missing from it?"
+      "stem": "A table files(id, name, parent_id) stores a file system: parent_id is the id of the folder, another row of files, that contains the file, and it is NULL for top-level files. You join files f to files p ON f.parent_id = p.id to list every file with its parent folder's name, including top-level files. Which join keyword goes between the two copies: INNER, LEFT, FULL or CROSS?"
     },
     {
       "id": "q4",
       "type": "mcq",
       "objective": "O1",
-      "stem": "A Messages API call returns stop_reason max_tokens, and the reply ends in the middle of a sentence. What should the loop conclude?",
+      "stem": "An auth service has accounts(user_id) and a profile service has profiles(user_id). Both should hold the same users. You need one result that shows the users missing from either system. Which join do you use?",
       "options": [
-        {"id": "a", "text": "Done: return the reply as the finished answer"},
-        {"id": "b", "text": "Cut off: raise max_tokens or ask it to continue"},
-        {"id": "c", "text": "Refused: retry the same request on another model"},
-        {"id": "d", "text": "Tool call: run the tool and send back the result"}
+        {"id": "a", "text": "accounts LEFT JOIN profiles"},
+        {"id": "b", "text": "accounts INNER JOIN profiles"},
+        {"id": "c", "text": "accounts CROSS JOIN profiles"},
+        {"id": "d", "text": "accounts FULL JOIN profiles"}
       ]
+    },
+    {
+      "id": "q5",
+      "type": "short",
+      "objective": "O1",
+      "stem": "In customers c LEFT JOIN orders o ON o.customer_id = c.id, you want the result to hold only the customer named 'Ana', listed even if she has no orders. Does the condition c.name = 'Ana' go in ON or in WHERE?"
     }
   ]
 }

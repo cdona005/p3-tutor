@@ -4,28 +4,34 @@
   "items": [
     {
       "id": "q1",
-      "verdict": "correct",
-      "misconception": null,
-      "feedback": "Correct. The loop tests wording, so it exits on \"done\" while the edit_file call is still pending. Control flow should read structure (tool calls), not prose."
+      "verdict": "wrong",
+      "misconception": "M1",
+      "feedback": "- You answered 3, one row per customer, as if the LEFT JOIN still keeps Ana, Raj and Li.\n- The join does produce 4 rows (Ana-10, Ana-11, Raj-12, Li-NULL), but WHERE runs after the join and deletes every row where o.status = 'refunded' is not true. Raj's row is 'paid' and Li's status is NULL, so both go; only Ana-11 survives: 1 row.\n- Why M1 is tempting: the word LEFT reads like a promise to keep every left row. It only governs the join step; a WHERE test on a right-table column can delete those rows afterwards. To keep Raj and Li, move the status test into ON: SELECT c.name, o.id FROM customers c LEFT JOIN orders o ON o.customer_id = c.id AND o.status = 'refunded'; returns 3 rows (Ana-11, Raj-NULL, Li-NULL).\n- Read: lesson 0001, section 'ON or WHERE: the filter that changes your join' (Figure 3), and the first trap on cheatsheets/which-join.html."
     },
     {
       "id": "q2",
       "verdict": "correct",
       "misconception": null,
-      "feedback": "Correct: 6 tool-call turns plus 1 final text-only turn is 7. With 6, the run would end as error_max_turns with no final response, even though the work was done."
+      "feedback": "- Correct: b. LEFT JOIN creates the NULL rows for customers with no order, and IS NULL on the orders key keeps exactly those. Only an outer join makes NULL rows to find."
     },
     {
       "id": "q3",
-      "verdict": "correct",
+      "verdict": "wrong",
       "misconception": null,
-      "feedback": "Correct. Only the success variant carries result, so check the subtype before reading it."
+      "feedback": "- You answered FULL. FULL keeps too much.\n- Only the top-level files have no match, and they are on the left side (f). LEFT keeps exactly those. FULL also keeps unmatched rows from the right side (p): every file that is not a folder never appears as a parent, so each would add a junk row with a NULL file. Answer: LEFT.\n- Rule: ask which side's unmatched rows must appear. One side means LEFT with that table first; FULL only when both sides' orphans matter.\n- Read: lesson 0001, section 'CROSS joins and self joins' (Figure 4, the prereq_id example, same shape) and 'RIGHT and FULL'."
     },
     {
       "id": "q4",
+      "verdict": "wrong",
+      "misconception": null,
+      "feedback": "- You chose c, CROSS JOIN. CROSS has no ON: it pairs every account with every profile, so the row count is accounts x profiles and user_id is never compared. A missing user would not show up as anything.\n- The question needs unmatched rows from both systems, which is FULL JOIN (d): matched users once, accounts with no profile and profiles with no account with NULL on the missing side.\n- Rule: CROSS is only for 'every combination'. Any question about matching or missing rows needs a join with an ON condition.\n- Read: lesson 0001, section 'RIGHT and FULL' (the lab_signups example is this exact reconciliation) and the 'Wording to join' table on cheatsheets/which-join.html."
+    },
+    {
+      "id": "q5",
       "verdict": "correct",
       "misconception": null,
-      "feedback": "Correct. max_tokens means the reply was truncated, not finished, and a tool call inside it may be incomplete. Raise the limit or ask the model to continue."
+      "feedback": "- Correct: WHERE. The condition decides which left rows you report. In ON it would only stop other customers pairing with orders, and the LEFT JOIN would still list them with NULLs."
     }
   ],
-  "summary": "4 of 4 correct. You have down what ends an agent loop (no tool call), why wording is not the signal, how max_turns counts the final reply, and that max_tokens means truncated. Next: other stop_reason values (refusal, pause_turn, model_context_window_exceeded) and how a harness should handle each. Ask for a lesson on that when ready."
+  "summary": "- You have down: the LEFT JOIN plus IS NULL pattern for 'no match' (q2), and that a filter choosing which left rows to report goes in WHERE (q5). 2 of 5 correct.\n- Wrong: q1 (a right-table WHERE after a LEFT JOIN deletes the rows the join kept; M1), q3 (FULL instead of LEFT in a self join: only one side's orphans were needed) and q4 (CROSS instead of FULL for a two-sided mismatch).\n- Two gaps. q3 is the one you described: picking the join from the question's wording, specifically whose unmatched rows must appear. q4 is a related one: CROSS has no matching condition, so it cannot find missing rows at all. q1 is the ON vs WHERE timing: q5 shows you handle a left-table filter, q1 is the right-table case.\n- Work on first: q1, because it fails silently in real queries.\n- Next step: in lesson 0001, redo the 'Check yourself' in 'ON or WHERE' and the 'Your turn' task in 'The procedure', both with hidden answers, then the 'Check yourself' in 'RIGHT and FULL'. Before each, say out loud whose unmatched rows must appear."
 }

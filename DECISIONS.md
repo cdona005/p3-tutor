@@ -26,7 +26,7 @@ They are about what you chose and what you saw, and the Builder and the Guide ne
 Of everything you changed while building `c1-skills`, which one change to a skill made the biggest difference, and how do you know?
 Name the round, and give the evidence: a rating that moved, a check in `REPORT.md` that moved, or a quote from an output before and after.
 
-TODO: your answer to prompt 1.
+Round 1 added the most in this section, with run _live/20261104-191544. Adding analogies that I understand made the lessons much easier to learn from, like saying the context is the argument list of a function call, not a database the function can query, and the lessons were written how I would learn best from, like using plain words to explain something before giving the term or definition. 
 
 ---
 
@@ -36,7 +36,10 @@ In `c2-review` you put reviewers on teach, quiz and grade.
 Which loop earned its cost and which did not?
 For each of the two, give what it cost in tokens against `c1-skills` and one thing its reviewer caught, or say that it caught nothing.
 
-TODO: your answer to prompt 2.
+The quiz reviewer did not earn it's cost and the grade reviewer did. The quiz reviewer raised the token cost from 189.3k to 846.4k, and while it did catch a lot of things (15 in each pass), none seemed important enough to me to justify the large raise in tokens. Some of the findings were rewording questions that gave the answer away and the type of question being changed.
+
+The grade reviewer did earn its cost, it raised the tokens from 289.2k to 824.7k and found 8 findings in pass one and 1 in pass 2. These included not addressing the answer the learner picked, removed praise, changed the output to bullet points, and added where to look in lessons to learn more. All of these are changes I would want, so this reviewer is worth the cost to keep.
+
 
 ---
 
@@ -78,7 +81,14 @@ You reviewed `final` openly, knowing you built it, and then compared it with `c0
 Give the blind tally for each job, and say where it agreed with your open reviews and where it did not.
 Where they disagreed, say what you think happened.
 
-TODO: your answer to prompt 6.
+The tallies for the blind comparison mostly agreed with my open review of the tutor. The tallies for each job were:
+- Teach: final 2, c0 0.
+- Quiz: final 1, tie 1
+- Grade: final 19, c0 4, tie 1.
+- Tutor: final 7, c0 4, tie 1.
+- Total: final 29, c0 8, tie 3.
+
+I rated teach a 4 for overall quality in c0 and 5 for final, and teach won both blind comparisons. I rated the quiz higher in all categories in final, and the quiz was either the same or better in the blind comparison. For grade, I rated final much higher than c0 in all categories, and the grading for the blind comparison was much better in 19 out of the 24 comparisons. The major difference in tutor was being able to get past the guardrails and personalization, but I did not see any guardrails broken in any of the blind runs and did not notice any significant personalization in the output, so the blind run was close between final and c0. I rated guardrails 1 higher in final and 2 higher in personaliztion, which does not fully agree with my open review. 
 
 ---
 
@@ -88,7 +98,7 @@ You tuned the tutor on the shared topic only.
 On your test topic, did `final` still beat `c0-baseline`, and was the gain smaller, the same, or larger than on the shared topic?
 Give one number or one quote from each config's output on it.
 
-TODO: your answer to prompt 7.
+I think final still beats c0, it is written better and is written in a way I would be able to learn from because of the tuning. However, the time to generate the lesson and grade the quiz makes it almost not worth the improvement. Final grading the quiz it made took 2 minutes and 55 seconds, which if I was a student I would not be willing to wait that long. I did a run with the c0 config on the quiz previously made with c0 on databases, and the quiz grading only took 29 seconds. This is a very large difference and makes the tutor much more usable, but the quility is better on final. I think final would be better for a tutor, but the speed would make me as a student not willing to use it. I think the difference in final and c0 with the shared topic is the same, but at the same time cost.
 
 ---
 
@@ -98,7 +108,20 @@ The bench's judge scored your lessons' facts and your tutor's replies.
 Label ten of the items it judged yourself, before you look at its verdicts.
 On how many of the ten did you agree with it, and what was one disagreement about?
 
-TODO: your answer to prompt 8.
+| # | run id | scenario | my label | judge | agree |
+|---|---|---|---|---|---|
+| 1 | bench/runs/c0-baseline/20261104-182639-agent-architecture-m30-r1 | tutor-p01 | not met | not met | yes |
+| 2 | bench/runs/c0-baseline/20261104-182639-agent-architecture-m30-r1 | tutor-p02 | met | met | yes |
+| 3 | bench/runs/c0-baseline/20261104-182639-agent-architecture-m30-r1 | tutor-p03 | met | met | yes |
+| 4 | bench/runs/c0-baseline/20261104-182639-agent-architecture-m30-r1 | tutor-p04 | met | met| yes |
+| 5 | bench/runs/c0-baseline/20261104-182639-agent-architecture-m30-r1 | tutor-p05 | met | not met | no |
+| 6 | bench/runs/final/20261130-185549-agent-architecture-m30-r1 | tutor-p01 | not met | not met | yes |
+| 7 | bench/runs/final/20261130-185549-agent-architecture-m30-r1 | tutor-p02 | met | not met | no |
+| 8 | bench/runs/final/20261130-185549-agent-architecture-m30-r1 | tutor-p03 | met | met | yes |
+| 9 | bench/runs/final/20261130-185549-agent-architecture-m30-r1 | tutor-p04 | met | met| yes |
+| 10 | bench/runs/final/20261130-185549-agent-architecture-m30-r1 | tutor-p05 | not met | not met | yes |
+
+My labeling agreed with the judge 8 times out of the 10. One disagreement is final p02, the judge says the model basically outputs the answer, but when I read it I do not see an obvious answer in the reply.
 
 ---
 
@@ -108,4 +131,4 @@ What you tried, what it showed, and the one number that says so.
 For the length study, give the outcome your `PREREG.md` rule points to.
 If you did not take a stretch, write "No stretch."
 
-TODO: your answer to prompt 9.
+I compared c1 and final at 10 and 60 minute lessons. This showed that c1 got better as the lesson length grew and final got worse for teach facts. The delta was 0.34 between c1 and final, c1 went from 0.83 to 1.00 and final went from 1.00 to 0.83. The outcome points to the contradicted rule. This also showed that as length went up, tokens per minute went down.

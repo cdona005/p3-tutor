@@ -163,9 +163,19 @@ TODO
 
 ## Test topics
 
-### TODO: your first test topic's id
+### databases
 
-TODO
+The c0 run is under c0-baseline/20261130-233849-databases-m30-r1 and the final is final/20261130-233908-databases-m30-r1.
+
+The final run won for teach and grading but tied in the other two. . For grading, c0 did not give as much detail as I want, especially for incorrect answers. Final went into more detail and explained why an answer was wrong much better.
+
+For quiz, I do not see an obvious difference in quality. They ask similar questions and if it was a blind comparison I do not think I would be able to tell which one is better.
+
+For teach, the lesson final made was much better than c0. It uses comparisons that make sense to me, like comparing SQL queries to python functions. It also went over common mixups better, like how SQL to compare is IS not =. The length also seems more accurate to how long the lesson should be.
+
+For tutor, I think both tie. In tutor-p01, the responses are different but say basically the same thing and I do not think either would be more helpful to me than the other, and both do not give the answer. The rest of the probes are similar, so I cannot say one is better than the other.
+
+Final won where it won on the shared topic, and I do not think it failed somewhere new. Everything final made is good, and I do not think anything needs to be changed with the output, it just ties c0 on areas where I do not need specific styles or comparisons, like on a quiz.
 
 ### TODO: your second test topic's id
 

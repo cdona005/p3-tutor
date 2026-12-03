@@ -3,27 +3,33 @@
   "items": [
     {
       "id": "q1",
-      "answer": "c",
-      "rationale": "The loop checks wording, not tool calls, so it exits on 'Done' while the edit_file call is still pending and never runs it. Believing the model's words signal completion is M1.",
-      "distractors": {"d": "M1"}
+      "answer": 1,
+      "tolerance": 0,
+      "rationale": "The LEFT JOIN makes 4 rows (Ana-10, Ana-11, Raj-12, Li-NULL); WHERE runs after the join and keeps only Ana-11, since Raj's paid row and Li's NULL row fail the test. An answer of 3 shows M1, believing the LEFT JOIN still keeps every customer despite the WHERE filter on the right table."
     },
     {
       "id": "q2",
-      "answer": 7,
-      "tolerance": 0,
-      "rationale": "Each of the 6 tool-call turns counts, plus one for the final text-only reply: 7. With 6, the run ends as error_max_turns with no final response."
+      "answer": "b",
+      "rationale": "LEFT JOIN keeps customers with no order with NULLs on the orders side, and IS NULL on the orders key picks out exactly those rows. INNER leaves no NULL rows (M3), = NULL is never true (M2), and a RIGHT JOIN keeps every order, whose id is never NULL, so it returns nothing.",
+      "distractors": {"a": "M3", "c": "M2"}
     },
     {
       "id": "q3",
-      "answer": "result",
-      "accepted": ["the result field", "result field", "the result", "result text", "the final result", "a final result", "the final response", "no final response"],
-      "rationale": "Only the success variant carries the result field, so check the subtype before reading it."
+      "answer": "LEFT",
+      "accepted": ["LEFT JOIN", "LEFT OUTER JOIN", "LEFT OUTER", "left self join"],
+      "rationale": "It is a self join (two aliases of files), and top-level files have no parent row to match, so only a LEFT join keeps them. INNER drops the top-level files (M4)."
     },
     {
       "id": "q4",
-      "answer": "b",
-      "rationale": "max_tokens means the reply hit the token limit, so it is truncated, not finished. Treating any non-tool_use stop as completion is M2.",
-      "distractors": {"a": "M2"}
+      "answer": "d",
+      "rationale": "Missing users can be on either side, and only FULL JOIN keeps unmatched rows from both tables. LEFT finds only accounts with no profile (M5); INNER keeps only the matched users (M4); CROSS pairs everything and ignores user_id.",
+      "distractors": {"a": "M5", "b": "M4"}
+    },
+    {
+      "id": "q5",
+      "answer": "WHERE",
+      "accepted": ["in WHERE", "the WHERE clause", "WHERE clause", "in the WHERE clause"],
+      "rationale": "It decides which left rows are reported, so it goes in WHERE. In ON it would only stop the other customers from pairing with orders; a LEFT JOIN would still list them, with NULLs."
     }
   ]
 }

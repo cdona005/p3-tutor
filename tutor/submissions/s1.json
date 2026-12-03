@@ -2,9 +2,10 @@
   "quiz": "0001",
   "learner": "learner",
   "answers": [
-    {"id": "q1", "response": "c"},
-    {"id": "q2", "response": "7"},
-    {"id": "q3", "response": "result"},
-    {"id": "q4", "response": "b"}
+    {"id": "q1", "response": "3"},
+    {"id": "q2", "response": "b"},
+    {"id": "q3", "response": "full"},
+    {"id": "q4", "response": "c"},
+    {"id": "q5", "response": "where"}
   ]
 }

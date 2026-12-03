@@ -48,3 +48,29 @@ Updated 2026-11-16. Written by the Builder session.
 - Do not write the student's parts of reviews/ (thoughts, ratings, Purpose/Review/Kept in final).
 - Ask before any p3 bench run (cost) and before committing or pushing.
 - Never credit Claude in files or commits.
+
+## Blind compare results, 2026-12-02 (c0-baseline vs final, agent-architecture)
+
+| job | pairs | baseline | final | tie | p | could tell |
+|---|---:|---:|---:|---:|---:|---:|
+| teach (220148) | 2 | 0 | 2 | 0 | 0.50 | 0/2 |
+| quiz (221024) | 2 | 0 | 1 | 1 | 1.00 | 0/2 |
+| grade (221503) | 24 | 4 | 19 | 1 | 0.003 | 1/24 |
+| tutor (221932) | 12 | 4 | 7 | 1 | 0.55 | 0/12 |
+
+- Only grade is significant; reasons mostly "bullet points easier to read".
+- tutor: final's expected-behavior share 0.33 vs baseline 0.58 — regression to look into.
+- Cost: final is ~5-7x tokens, ~3x minutes on teach/quiz/grade; tutor ~equal.
+
+## PREREG status, 2026-12-02
+- `p3 check --final`: PREREG passes; sections 1-4 committed (16118aa) before first length-study run and unchanged since. Section 5 written but NOT committed.
+- Length-study compares: 222317 (10 min) and 222742 (60 min), final 2-0 each, could tell 0/2. No 30-min final cell; final has 2 runs at 10/60 (design said 3).
+- Section 5 "contradicted" is right by the rule (60 min: c1 1.00 x3, final 0.83 x2, no overlap). But final's 0.83 is a MISSING fact (facts_present = facts_correct = 0.83), not a wrong one.
+- Only hand-in FAIL left: DECISIONS.md TODO at line 134.
+
+## Hand-in review, 2026-12-02 (Builder, read-only)
+- `p3 check --final`: 44/44. test_guard 18/18 OK; 4 template tests fail (expected in a filled repo; template-ci runs only in the template repo).
+- Told the student (they fix in their own words): DECISIONS §3 cites tutor "behavior met" as a lesson metric; §6 calls c1 ratings "c0"; §4 omits what was kept, no number, and `---` directly under text makes a setext heading; §2 says quiz-reviewer didn't pay but components says kept; §7 uses live grading times, not bench output; tutor behavior met regression (c0 0.61 -> final 0.33) never discussed.
+- PREREG §5: final m60 0.83 is a missing fact (present=correct=0.83), not wrong; tokens/min denominator is requested min x length ratio, unstated; last paragraph contradicts DECISIONS §3/§4.
+- reviews/final.md major review: all criterion text, Live tries, Compared-with-previous still TODO (check doesn't require).
+- Uncommitted: DECISIONS, PREREG §5, REPORT, reviews/, tutor/ learner files (databases session replaced agent-architecture ones).

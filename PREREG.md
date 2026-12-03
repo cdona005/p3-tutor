@@ -127,7 +127,44 @@ Which row of the table in section 4 is it?
 Did the lessons meet their lengths, and what did the cost per minute of lesson do?
 What would you do next, and what would you want a reader to take from this?
 
-TODO: your outcome.
+### Quality
+
+| config | minutes | runs | teach facts | teach misconc. | length ratio | dead links |
+|---|---:|---:|---:|---:|---:|---:|
+| `c1-skills` | 10 | 3 | 0.83 | 0 | 0.78 (0.72-0.83) | 0 |
+| `c1-skills` | 30 | 3 | 1.00 | 0 | 0.59 (0.57-0.62) | 0 |
+| `c1-skills` | 60 | 3 | 1.00 | 0 | 0.53 (0.47-0.61) | 0 |
+| `final` | 10 | 2 | 1.00 | 0 | 1.13 (1.07-1.18) | 0 |
+| `final` | 60 | 2 | 0.83 | 0 | 0.83 (0.77-0.89) | 0 |
+
+### Cost: teach
+
+| config | minutes | runs | tokens | output tokens | minutes | subagents | list-price $ |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| `c1-skills` | 10 | 3 | 415.8k (391.1k-443.2k) | 16.9k (15.1k-19.0k) | 1.5 (1.4-1.8) | 0.3 (0-1) | 0.41 (0.39-0.42) |
+| `c1-skills` | 30 | 3 | 597.4k (357.1k-900.8k) | 26.6k (22.0k-33.8k) | 2.5 (2.1-3.0) | 1 (0-3) | 0.56 (0.48-0.66) |
+| `c1-skills` | 60 | 3 | 910.2k (753.2k-990.3k) | 37.0k (34.5k-41.4k) | 3.6 (3.2-4.3) | 1.7 (1-2) | 0.71 (0.66-0.78) |
+| `final` | 10 | 2 | 1.57M (1.32M-1.83M) | 81.3k (72.6k-90.1k) | 7.7 (7.1-8.3) | 4 | 1.60 (1.50-1.70) |
+| `final` | 60 | 2 | 2.81M (2.75M-2.88M) | 151.9k (143.5k-160.3k) | 13.8 (13.2-14.4) | 4.5 (4-5) | 2.69 (2.62-2.76) |
+
+For c1-skills, the 10 minute average length ratio was the best of any of the c1 skill runs. However, the teach facts was only at 0.83, while the longer lessons got 1.00 for teach facts. For the 30 and 60 minute runs of c1, the length ration was under 0.60 average, which per my rule means I will keep the results but consider it in the other results. Both runs of final had better length rations than the same length run of c1, but the 60 minute final run had a lower score for teach facts than the 10 minute final and 30 and 60 minute c1 runs. 
+
+Final had good length rations for all runs, but c1 only had a good length ration for the 10 minute lesson. 
+
+Cost per minute (tokens / minute):
+- c1 10 minutes: 53.3k 
+- c1 30 minutes: 33.8k
+- c1 60 minutes: 28.6k
+- final 10 minutes: 138.9k
+- final 60 minutes: 56.4k
+
+My hypothesis that final will grow faster as time increases was wrong. I believe this is from how many tokens are required to research and read files, so the tokens did not go up drastically as length went up and the ratio was much lower because the token usage is divided by estimated time, and the estimated time for the longer lessons is much higher. I was correct about final's tokens per minute being higher than c1's, but the results are skewed due to how low the length ration was for c1 30 and 60 minutes. The c1 60 minute length should be lower, but the lesson only being an estimated 53% of the requested length means that the tokens should have been divided by about twice as many minutes, which would have lowered it much more.
+
+The results land in the contradicted row of section 4. c1 gained 0.17 from 10 to 60 minutes, and final lost 0.17 for a delta of 0.34, which the opposite of what I expected. This means that the 60 minute c1 got one more fact correct and the 60 minute final got one fact incorrect. However, due to there only being 2 runs of final, I cannot say that c1 is better. With more runs, the results could change so these results are not definite.
+
+For the blind comparison, final won in every round (2/2 for 10 and 60 minutes). Final was clearly better than c1, and reading the lessons made it clear that everything added to the final version did improve the quality and readability of the lessons. 
+
+Next, I would try to lower the cost in time and tokens for the teach job while maintaining quality. I would want a reader to take from this that these results show that c1 could be better, but due to the limited runs and blind comparison, these results could be skewed. Looking at the lessons shows the opposite of what the numbers say.
 
 ---
 
